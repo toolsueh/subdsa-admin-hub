@@ -14,9 +14,11 @@ body{margin:0;color:var(--ink);font:15px/1.5 "Be Vietnam Pro","Segoe UI",system-
 .tabs button:hover{background:var(--soft)}
 .tabs button[aria-selected=true]{color:var(--teal);font-weight:700;border-bottom-color:var(--orange)}
 .tabs button.addb{color:var(--orange);font-weight:600}.tabs button.right{margin-left:auto}
-.app{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;padding:24px;max-width:1560px;margin:0 auto;align-items:start}
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;padding:20px;max-width:none;margin:0 auto;align-items:start}
+.noside .app{grid-template-columns:minmax(0,1fr)}.noside .side{display:none}
 .wrap{min-width:0}
 .side{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow-y:auto;overflow-x:hidden;background:var(--card);border-radius:12px;box-shadow:var(--shadow)}
+.side .h3b{border-radius:0;border-top:1px solid var(--line)}
 .side h3{margin:0;padding:13px 18px;background:linear-gradient(180deg,#0f6574,#0b4f5c);color:#fff;font-size:15px}
 .sbody{padding:16px;display:flex;flex-direction:column;gap:14px}
 .plist{display:flex;flex-direction:column;gap:8px}
@@ -60,7 +62,7 @@ button.x:hover{background:#fdeaea}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{background:var(--soft);color:var(--teal);font-size:12.5px;font-weight:700}
+th{background:var(--soft);color:var(--teal);font-size:12.5px;font-weight:700;white-space:normal;line-height:1.3;vertical-align:bottom;min-width:64px}
 tbody tr:hover{background:#f1f8f9}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 tbody tr[data-m],tbody tr[data-mm]{cursor:pointer}
@@ -80,25 +82,38 @@ details{margin-bottom:12px}summary{cursor:pointer;color:var(--teal);font-weight:
 .pager .pgs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;align-items:center}.pager button{padding:5px 12px}.pager button:disabled{opacity:.4;cursor:default}
 .cardh{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .xc{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:6px;padding:3px 12px;cursor:pointer;font:inherit;font-size:13px}.xc:hover{background:rgba(255,255,255,.3)}
-.mid{color:var(--orange-d);font-weight:600}
+.mid{color:var(--orange-d);font-weight:600}td .mid{display:block;font-size:12px;font-weight:500;line-height:1.3}
 .kpi small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 #hStb .sh{margin:0 0 10px;font-size:15px;color:var(--teal)}#hStb .note{margin:10px 0 26px}#hStb .note:last-child{margin-bottom:0}.tot td{font-weight:700;background:#f4fafb}
 .top .tb2{margin-left:10px}.top .warnc{background:var(--orange);border-color:var(--orange)}
 .fsbar{position:sticky;top:58px;z-index:19;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 20px;background:#fff3ea;border-bottom:2px solid var(--orange);font-size:14px}
 .fsbar button{padding:6px 14px}
 .home{color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border:1px solid rgba(255,255,255,.4);border-radius:8px;white-space:nowrap}.home:hover{background:rgba(255,255,255,.16)}
+th.fh{cursor:pointer;user-select:none}th.fh:hover{background:#cfe6ea}
+th.fh .fi{font-size:11px;opacity:.55;white-space:nowrap}th.fh.on{color:var(--orange-d)}th.fh.on .fi{opacity:1;color:var(--orange)}
+.tfpop{position:absolute;z-index:60;width:320px;background:#fff;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:14px;border:1px solid var(--line)}
+.tfh{font-weight:700;color:var(--teal);margin-bottom:10px}.tfs{display:flex;gap:6px;margin-bottom:10px}.tfs button{flex:1;padding:6px 8px;font-size:13px}
+.tfpop .search{max-width:none;width:100%}
+.tfall{display:flex!important;gap:8px;align-items:center;margin:10px 0 4px!important;color:var(--ink)!important;font-size:14px}
+.tfl{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.tfl label{display:flex;gap:8px;align-items:center;margin:0;padding:4px 0;color:var(--ink);font-size:14px;cursor:pointer}.tfl label span:nth-child(2){flex:1;overflow-wrap:anywhere}
+.tfnote{color:var(--orange-d);font-weight:600}
+.sideT{background:none;cursor:pointer;font:inherit;font-size:14px}
+.cntR{margin-left:auto;text-align:right}
 </style>
 </head><body>
-<div class="top"><a class="home" href="index.html" title="Về trang quản lý">← Trang chủ</a><div class="logo">ĐIỂM SHCD (HỌC BÙ)<small>SINH HOẠT CÔNG DÂN</small></div><button class="tb" id="fsChip" data-go="data">Dữ liệu: chỉ trên máy này</button><button class="tb tb2" data-go="data">Sao lưu / Khôi phục</button></div>
+<div class="top"><a class="home" href="index.html" title="Về trang quản lý">← Trang chủ</a><button class="home sideT" id="sideT" title="Ẩn hoặc hiện cột danh sách đợt để bảng rộng hơn">◧ Ẩn cột đợt</button><div class="logo">ĐIỂM SHCD (HỌC BÙ)<small>SINH HOẠT CÔNG DÂN</small></div><button class="tb" id="fsChip" data-go="data">Dữ liệu: chỉ trên máy này</button><button class="tb tb2" data-go="data">Sao lưu / Khôi phục</button></div>
 <div class="fsbar" id="fsBar" hidden></div>
 <div class="app">
 <aside class="side"><h3>Danh sách đợt</h3><div class="sbody">
 <button class="b wide" id="pNew">+ Tạo đợt</button>
 <input class="search" id="pSearch" placeholder="Tìm đợt...">
-<div class="plist" id="pList"></div></div></aside>
+<div class="plist" id="pList"></div></div>
+<h3 class="h3b">Tính điểm template</h3><div class="sbody"><div class="pi" id="tItem"><button class="pbtn" data-gotpl="1"><strong>Điền điểm vào file mẫu</strong><span class="badge" id="tBadge"></span></button></div></div></aside>
 <div class="wrap"><header class="ph"><div class="phr"><div><h1 id="pTitle"></h1><div class="mute" id="pSub"></div></div><div class="pact" id="pAct"></div></div>
 <nav class="tabs" role="tablist" id="tabs"></nav></header>
 <main id="main"></main></div></div>
+<div class="tfpop" id="tfPop" hidden></div>
 <dialog id="pDlg"><div class="dh">Tạo đợt mới</div><div class="db">
 <label for="pName">Tên đợt</label><input id="pName" placeholder="Ví dụ: Đợt 01/2027">
 <label for="pCopy" style="margin-top:12px">Sao chép thiết lập học bù từ đợt cũ (không kèm dữ liệu)</label><select id="pCopy"></select>
@@ -111,7 +126,8 @@ const fmt=n=>Math.round(n*100)/100,key=s=>String(s).trim().toUpperCase();
 const nat=(a,b)=>String(a).localeCompare(String(b),"vi",{numeric:true});
 const YRS=[1,2,3,4];
 let db={students:[],cols:[],extra:[],stOk:[],stSeen:[],periods:[],curP:null};
-let cur="home",selM="",selS="",hxSig="";
+let cur="home",selM="",selS="",hxSig="",mode="p";
+const tplRes={};
 const hideSet=new Set(),pg={};let psz=20;
 const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open("shcd",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 async function idbGet(){const d=await idb();return new Promise(res=>{const q=d.transaction("kv").objectStore("kv").get("db");q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}
@@ -178,6 +194,7 @@ async function fsAct(a){
 document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!="visible"||!FS.h||!FS.ok||FS.stop||FS.busy)return;try{const f=await FS.h.getFile();if(FS.mod&&f.lastModified!==FS.mod){FS.stop=true;fsUI()}}catch(e){}});
 window.addEventListener("beforeunload",e=>{if(FS.h&&FS.ok&&!FS.stop&&(FS.busy||FS.tm&&Date.now()-(db.savedAt||0)<1500)){e.preventDefault();e.returnValue=""}});
 
+function download2(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click()}
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 const slug=s=>String(s).replace(/[\\/:*?"<>|\s]+/g,"-");
 /*CORE*/
@@ -189,6 +206,7 @@ const learning=s=>{const t=stOf(s);return t===null||!db.stOk.length||db.stOk.inc
 function stVals(){const i=iST(),c=new Map();if(i<0)return c;db.students.forEach(s=>{const v=((s.x||[])[i]||"").trim();if(v)c.set(v,(c.get(v)||0)+1)});return c}
 function syncSt(){stVals().forEach((n,v)=>{if(!db.stSeen.includes(v)){db.stSeen.push(v);if(norm(v).startsWith("dang hoc")&&!db.stOk.includes(v))db.stOk.push(v)}})}
 const newBw=()=>({year:0,ks:[],pa:[],pr:[],eh:[],er:[],tp:{a:[],k:{}},te:{a:[],k:{}}});
+const newTw=()=>({year:0,src:"",col:null,ow:false,file:null,meta:null});
 function newPeriod(name,from){
   const bw={};
   if(from)Object.keys(from.bw).forEach(k=>{const w=from.bw[k];bw[k]=Object.assign(newBw(),{year:w.year,ks:[...w.ks],pa:[...w.pa],eh:[...w.eh],tp:JSON.parse(JSON.stringify(w.tp)),te:JSON.parse(JSON.stringify(w.te))})});
@@ -202,6 +220,7 @@ function fix(){
     if(has&&!db.periods.length)db.periods.push({id:"p"+Date.now(),name:"Đợt hiện tại",created:new Date().toISOString(),status:"open",bw:db.bw,snap:null});
     delete db.bw}
   db.periods.forEach(p=>{p.bw=p.bw||{};Object.keys(p.bw).forEach(k=>{const w=p.bw[k]=Object.assign(newBw(),p.bw[k]);if(!Array.isArray(w.ks))w.ks=w.year?defKs(w.year):[]})});
+  db.tpl=db.tpl||{tabs:{}};if(!Object.keys(db.tpl.tabs).length)db.tpl.tabs[1]=newTw();
   if(!db.periods.some(p=>p.id===db.curP))db.curP=db.periods.length?db.periods[db.periods.length-1].id:null;
 }
 const P=()=>db.periods.find(p=>p.id===db.curP)||null;
@@ -292,9 +311,10 @@ async function unzip(buf){
   for(let i=0;i<n;i++){const nl=v.getUint16(p+28,true);
     F[td.decode(u.subarray(p+46,p+46+nl))]={m:v.getUint16(p+10,true),cs:v.getUint32(p+20,true),lo:v.getUint32(p+42,true)};
     p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
-  return{names:Object.keys(F),get:async k=>{const f=F[k];if(!f)return null;
+  const getB=async k=>{const f=F[k];if(!f)return null;
     const st=f.lo+30+v.getUint16(f.lo+26,true)+v.getUint16(f.lo+28,true),d=u.subarray(st,st+f.cs);
-    return td.decode(f.m==0?d:await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer())}};
+    return f.m==0?d.slice():new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer())};
+  return{names:Object.keys(F),getB,get:async k=>{const b=await getB(k);return b==null?null:td.decode(b)}};
 }
 async function xlsxToText(file){
   const z=await unzip(await file.arrayBuffer());
@@ -331,6 +351,66 @@ const TH=a=>"<thead><tr>"+a.map(x=>`<th${x[0]=="#"?' class="n"':""}>${esc(x.repl
 const okSp=t=>t=="Hợp lệ"?'<span class="ok">Hợp lệ</span>':'<span class="no">'+esc(t)+'</span>';
 const fv=v=>v===undefined?"—":fmt(v);
 const resSp=(done,t)=>{t=resFix(t);const m=t.match(/^(Đạt|Chưa đạt)( \(.*\))?$/),w=m?m[1]:t,x=m&&m[2]?' <span class="mid">'+esc(m[2].trim())+'</span>':"";return '<span class="'+(done?"ok":"no")+'">'+esc(w)+'</span>'+x};
+
+/* ---- lọc và sắp xếp theo cột (bấm vào tiêu đề bảng) ---- */
+const TF={},TFB={};let tfOpen=null;
+const tfS=k=>TF[k]||(TF[k]={f:{},s:null});
+const tfVal=(c,r)=>{const v=c.v(r);return v===undefined||v===null||v===""?"(Trống)":String(v)};
+function tfApply(k,rows,cols){
+  const st=tfS(k),fs=Object.entries(st.f);
+  let r=fs.length?rows.filter(x=>fs.every(([ci,set])=>!cols[ci]||set.has(tfVal(cols[ci],x)))):rows;
+  if(st.s&&cols[st.s.c]){const c=cols[st.s.c],g=c.sv||c.v,d=st.s.d,E=v=>v===undefined||v===null||v==="";r=r.slice().sort((a,b)=>{const x=g(a),y=g(b);if(E(x)&&E(y))return 0;if(E(x))return 1;if(E(y))return -1;return(typeof x=="number"&&typeof y=="number"?x-y:nat(x,y))*d})}
+  return r;
+}
+function tfHead(k,cols,base){
+  TFB[k]={cols,base};const st=tfS(k);
+  return "<thead><tr>"+cols.map((c,i)=>{if(!c.v)return `<th${c.num?' class="n"':""}>${esc(c.l)}</th>`;const on=!!st.f[i],so=st.s&&st.s.c==i;
+    return `<th class="fh${c.num?" n":""}${on||so?" on":""}" data-fh="${k}|${i}" title="Bấm để sắp xếp hoặc lọc">${esc(c.l)}<span class="fi">${so?(st.s.d>0?"↑":"↓"):""}${on?" ●":" ▾"}</span></th>`}).join("")+"</tr></thead>";
+}
+function tfNote(k){const st=tfS(k),n=Object.keys(st.f).length;return n||st.s?` <span class="tfnote">${n?`Đang lọc ${n} cột`:""}${n&&st.s?", ":""}${st.s?"đang sắp xếp":""} <button class="x" data-tfclr="${k}">Bỏ lọc và sắp xếp</button></span>`:""}
+function tfShow(th,k,ci){
+  const B=TFB[k];if(!B)return;const c=B.cols[ci],st=tfS(k),cnt=new Map();
+  B.base.forEach(r=>{const v=tfVal(c,r);cnt.set(v,(cnt.get(v)||0)+1)});
+  const vals=[...cnt.keys()].sort((a,b)=>a=="(Trống)"?1:b=="(Trống)"?-1:c.sv&&c.num?(parseFloat(a)||0)-(parseFloat(b)||0)||nat(a,b):nat(a,b));
+  tfOpen={k,ci,vals,cnt,chk:new Set(st.f[ci]?[...st.f[ci]].filter(v=>cnt.has(v)):vals)};
+  const pop=$("#tfPop");
+  pop.innerHTML=`<div class="tfh">${esc(c.l)}</div><div class="tfs"><button class="g" data-tfs="1">Sắp xếp tăng dần ↑</button><button class="g" data-tfs="-1">Giảm dần ↓</button></div>
+  <input class="search" id="tfq" placeholder="Tìm giá trị..."><label class="tfall"><input type="checkbox" id="tfAll"> <b>Chọn tất cả</b></label><div class="tfl" id="tfList"></div>
+  <div class="bar" style="margin:10px 0 0"><button class="b" data-tfok="1">Áp dụng</button><button class="g" data-tfno="1">Bỏ lọc cột này</button><button class="x" data-tfx="1">Đóng</button></div>`;
+  tfList();pop.hidden=false;
+  const rc=th.getBoundingClientRect(),w=pop.offsetWidth||320;
+  pop.style.left=Math.max(8,Math.min(document.documentElement.clientWidth-w-8,rc.left+window.scrollX))+"px";pop.style.top=(rc.bottom+window.scrollY+4)+"px";
+  $("#tfq").focus();
+}
+function tfList(){
+  const o=tfOpen;if(!o)return;const q=norm($("#tfq").value||""),L=o.vals.filter(v=>!q||norm(v).includes(q)),sh=L.slice(0,400);
+  $("#tfList").innerHTML=sh.map(v=>`<label><input type="checkbox" data-tfv="${esc(v)}"${o.chk.has(v)?" checked":""}><span>${esc(v)}</span><span class="mute">${o.cnt.get(v)}</span></label>`).join("")+(L.length>400?`<p class="mute">Còn ${L.length-400} giá trị khác, gõ vào ô tìm để thấy.</p>`:"")+(L.length?"":'<p class="mute">Không có giá trị nào.</p>');
+  $("#tfAll").checked=L.length>0&&L.every(v=>o.chk.has(v));
+}
+function tfClose(){const p=$("#tfPop");if(p)p.hidden=true;tfOpen=null}
+function tfDone(k){tfClose();pg[k]=1;rerender(k)}
+function tfClick(t){
+  const fh=t.closest("[data-fh]");if(fh){const[k,ci]=fh.getAttribute("data-fh").split("|");if(tfOpen&&tfOpen.k==k&&tfOpen.ci==+ci){tfClose();return true}tfShow(fh,k,+ci);return true}
+  const d=t.dataset;
+  if(d.tfclr){TF[d.tfclr]={f:{},s:null};tfDone(d.tfclr);return true}
+  if(!tfOpen)return false;
+  const o=tfOpen,st=tfS(o.k);
+  if(d.tfs){st.s={c:o.ci,d:+d.tfs};tfDone(o.k);return true}
+  if(d.tfok){if(o.chk.size==o.vals.length)delete st.f[o.ci];else st.f[o.ci]=new Set(o.chk);tfDone(o.k);return true}
+  if(d.tfno){delete st.f[o.ci];tfDone(o.k);return true}
+  if(d.tfx){tfClose();return true}
+  if(t.closest("#tfPop"))return true;
+  tfClose();return false;
+}
+function tfChange(t){
+  if(!tfOpen||!t.closest("#tfPop"))return false;const o=tfOpen;
+  if(t.dataset.tfv!==undefined){if(t.checked)o.chk.add(t.dataset.tfv);else o.chk.delete(t.dataset.tfv);tfList();return true}
+  if(t.id=="tfAll"){const q=norm($("#tfq").value||"");o.vals.filter(v=>!q||norm(v).includes(q)).forEach(v=>{if(t.checked)o.chk.add(v);else o.chk.delete(v)});tfList();return true}
+  return true;
+}
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&tfOpen)tfClose()});
+window.addEventListener("resize",()=>{if(tfOpen)tfClose()});
+
 function pagerHTML(key,total,size=psz,sel=true,unit="dòng"){
   const pages=Math.max(1,Math.ceil(total/size));pg[key]=Math.min(Math.max(1,pg[key]||1),pages);const c=pg[key];
   if(total<=(sel?20:size))return "";
@@ -340,24 +420,24 @@ function pagerHTML(key,total,size=psz,sel=true,unit="dòng"){
   return h+`<button class="g" data-pg="${key}|${c+1}"${c==pages?" disabled":""}>Sau ›</button></span>`;
 }
 const pageOf=(key,arr,size=psz)=>arr.slice((pg[key]-1)*size,pg[key]*size);
-function rerender(k){if(k=="ht"||k=="hc")renderHome();else if(k=="mt")renderMaster();else renderBuRes(+k.slice(1))}
+function rerender(k){if(k=="ht"||k=="hc")renderHome();else if(k=="mt")renderMaster();else if(k[0]=="t")renderTplRes(+k.slice(1));else renderBuRes(+k.slice(1))}
 
 /* ---- khung giao diện ---- */
 $("#main").innerHTML=`
 <section id="s-empty"><div class="card"><h2>Chưa có đợt nào</h2><p class="mute">Bấm "+ Tạo đợt" ở cột bên trái để bắt đầu. Mỗi đợt là một không gian làm việc riêng: Tổng quan và các tab Học bù với dữ liệu tải lên của riêng đợt đó. Dữ liệu gốc dùng chung cho mọi đợt, nằm ở góc phải thanh menu.</p></div></section>
 <section id="s-home"><div id="hBan"></div><div class="kpis" id="kpis"></div>
 <div class="card"><h2>Thống kê</h2><div id="hStb"></div></div><div id="hDet"></div>
-<div class="card"><h2>Danh sách sinh viên ghi danh</h2><div class="bar"><input class="search" id="hq" placeholder="Tìm MSSV, tên, lớp (hiện đủ các năm học bù)"><select id="hy" style="max-width:150px"></select><select id="hc" style="max-width:170px"><option value="">Mọi đối chiếu</option><option value="ok">Hợp lệ</option><option value="bad">Cần xem lại</option></select></div>
-<div class="bar" id="hDl"></div>
+<div class="card"><h2>Danh sách sinh viên ghi danh</h2><div class="bar"><input class="search" id="hq" placeholder="Tìm MSSV, tên, lớp (hiện đủ các năm học bù)"><span class="mute">Bấm tiêu đề cột để sắp xếp hoặc lọc. Bấm vào một dòng để xem chi tiết.</span></div>
+<div class="bar"><div class="bar" id="hDl" style="margin:0"></div><div class="mute cntR" id="hCnt"></div></div>
 <details class="live" style="margin-bottom:12px"><summary>Chọn thêm cột từ dữ liệu gốc để đưa vào file tải về</summary><input class="search" id="hxq" placeholder="Tìm cột..." style="max-width:280px;margin-bottom:8px"><div class="chk" id="hx" style="max-height:220px;overflow:auto;margin-top:8px"></div></details>
-<div class="tw"><table id="hTbl"></table></div><div class="pager" id="hPg"></div><div class="mute" id="hCnt" style="margin-top:8px"></div></div></section>
+<div class="tw"><table id="hTbl"></table></div><div class="pager" id="hPg"></div></div></section>
 <section id="s-master"><div class="card"><h2>Tải dữ liệu gốc sinh viên</h2>
 ${upBox("mUp","Tải file xuất từ hệ thống quản lý sinh viên, giữ nguyên toàn bộ cột (dòng đầu là tiêu đề). App tự nhận MASV, Họ và tên, Lớp SV, Khóa học và lưu đủ mọi cột. Khi có thay đổi, tải lại file mới ở đây.")}
 <div class="row" style="margin-top:12px"><div><label>Cách cập nhật</label><select id="mMode"><option value="merge">Ghép theo MSSV (giữ sinh viên cũ)</option><option value="replace">Thay toàn bộ danh sách</option></select></div>
 <div><label>Gán khóa nếu file không có cột Khóa học</label><input id="mYear" placeholder="Ví dụ: 2023"></div></div>
 <button class="b" id="mGo">Tải lên</button> <button class="g" id="mExp">Tải dữ liệu gốc (đủ cột)</button><div class="msg" id="mMsg"></div></div>
 <div class="card"><h2>Đối chiếu: tình trạng được coi là còn học</h2><p class="mute">Lấy từ cột "Tình trạng" của dữ liệu gốc. Tick các giá trị nghĩa là sinh viên còn học.</p><div class="chk" id="mSt"></div></div>
-<div class="card"><h2>Danh sách sinh viên trong dữ liệu gốc</h2><div class="bar"><input class="search" id="mFil" placeholder="Tìm MSSV, tên, lớp"><span class="mute" id="mCnt"></span></div><div class="tw"><table>${TH(["MSSV","Họ tên","Lớp","Khóa",""])}<tbody id="mBody"></tbody></table></div><div class="pager" id="mPg"></div></div><div id="mDet"></div></section>
+<div class="card"><h2>Danh sách sinh viên trong dữ liệu gốc</h2><div class="bar"><input class="search" id="mFil" placeholder="Tìm MSSV, tên, lớp"><span class="mute" id="mCnt"></span></div><div class="tw"><table id="mTbl"></table></div><div class="pager" id="mPg"></div></div><div id="mDet"></div></section>
 <section id="s-data"><div class="card"><h2>Dùng chung dữ liệu trên nhiều máy</h2>
 <p>Lưu dữ liệu vào <b>một file</b> đặt trong thư mục đồng bộ của bạn (OneDrive, Google Drive cho máy tính, Dropbox...). App tự ghi vào file mỗi khi có thay đổi. Ở máy khác, mở app và kết nối đúng file đó là có cùng dữ liệu.</p>
 <p id="fsState"></p>
@@ -384,22 +464,24 @@ ${upBox("up"+y,"File xuất từ LMS: mỗi dòng một sinh viên (cột đầu
 ${upBox("ue"+y,"File điểm bài kiểm tra (các cột Họ, Tên đệm và tên, Địa chỉ thư điện tử, Điểm/10, Q.1...). Sinh viên được nhận theo email hoặc họ tên.")}
 <div class="bar" style="margin-top:10px"><button class="b" data-upe="${y}">Tải lên điểm kiểm tra</button></div><div class="msg" id="em${y}"></div><div id="et${y}"></div></div>
 <div class="card"><h2>Kết quả theo ghi danh</h2>
-<div class="bar"><input class="search" id="bq${y}" placeholder="Tìm MSSV, tên, lớp..."><select id="bf${y}" style="max-width:190px"><option value="">Tất cả</option><option value="ok">Hợp lệ</option><option value="bad">Cần xem lại</option></select><button class="g" data-bdl="${y}">Tải kết quả (CSV)</button><button class="x live" data-clr="${y}">Xóa dữ liệu tab này</button><span class="mute" id="bs${y}"></span></div>
-<div class="tw"><table>${TH(["MSSV","Họ tên","Khóa","#Điểm quá trình (10)","#Điểm kiểm tra (10)","#Điểm kết quả (10)","#Điểm SHCD (tối đa 5)","Kết quả","Đối chiếu dữ liệu gốc"])}<tbody id="bt${y}"></tbody></table></div><div class="pager" id="bp${y}"></div></div></section>`;
-function buildBuSections(){document.querySelectorAll("section[id^=s-bu]").forEach(e=>e.remove());BWS().forEach(y=>$("#s-master").insertAdjacentHTML("beforebegin",buSection(y)))}
+<div class="bar"><input class="search" id="bq${y}" placeholder="Tìm MSSV, tên, lớp..."><button class="g" data-bdl="${y}">Tải kết quả (CSV)</button><button class="x live" data-clr="${y}">Xóa dữ liệu tab này</button><span class="mute" id="bs${y}"></span><div class="mute cntR" id="bn${y}"></div></div>
+<div class="tw"><table id="btb${y}"></table></div><div class="pager" id="bp${y}"></div></div></section>`;
+function buildBuSections(){document.querySelectorAll("section[id^=s-bu]").forEach(e=>e.remove());BWS().forEach(y=>$("#s-master").insertAdjacentHTML("beforebegin",buSection(y)));buildTplSections()}
 
 /* ---- khung: cột đợt, tiêu đề, tab ---- */
 const dstr=iso=>new Date(iso).toLocaleDateString("vi-VN"),dtstr=iso=>new Date(iso).toLocaleString("vi-VN");
 function renderSide(){
   const q=norm(($("#pSearch")||{}).value||""),L=db.periods.slice().reverse().filter(p=>!q||norm(p.name).includes(q));
-  $("#pList").innerHTML=L.map(p=>`<div class="pi"${p.id==db.curP?' aria-current="true"':""}><button class="pbtn" data-p="${p.id}"><strong>${esc(p.name)}</strong><span class="badge${p.snap?" lock":""}">${p.snap?"Đã chốt sổ":"Đang xử lý"}</span></button><button class="x" data-pdel="${p.id}" title="Xóa đợt">Xóa</button></div>`).join("")||`<p class="mute">${db.periods.length?"Không tìm thấy đợt nào.":"Chưa có đợt nào."}</p>`;
+  $("#pList").innerHTML=L.map(p=>`<div class="pi"${mode=="p"&&p.id==db.curP?' aria-current="true"':""}><button class="pbtn" data-p="${p.id}"><strong>${esc(p.name)}</strong><span class="badge${p.snap?" lock":""}">${p.snap?"Đã chốt sổ":"Đang xử lý"}</span></button><button class="x" data-pdel="${p.id}" title="Xóa đợt">Xóa</button></div>`).join("")||`<p class="mute">${db.periods.length?"Không tìm thấy đợt nào.":"Chưa có đợt nào."}</p>`;
+  const ti=$("#tItem");if(ti){if(mode=="t")ti.setAttribute("aria-current","true");else ti.removeAttribute("aria-current");const ys=TT().map(k=>TW(k).year).filter(Boolean);$("#tBadge").textContent=ys.length?"Năm "+ys.join(", "):"Chưa chọn năm"}
   $("#pCopy").innerHTML='<option value="">Không sao chép</option>'+db.periods.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");
 }
 function buildTabs(){
-  const p=P(),it=p?[["home","Tổng quan"],...BWS().map(y=>["bu"+y,lab(y)]),...(p.snap?[]:[["addbu","+ Thêm học bù"]])]:[];
-  $("#tabs").innerHTML=it.map(t=>`<button role="tab" data-t="${t[0]}"${t[0]==cur?' aria-selected="true"':""}${t[0]=="addbu"?' class="addb"':""}>${esc(t[1])}</button>`).join("")+`<button role="tab" class="right" data-t="master"${cur=="master"?' aria-selected="true"':""}>Dữ liệu gốc</button>`;
+  const p=P(),it=mode=="t"?[...TT().map(k=>["tp"+k,tlab(k)]),["addtp","+ Thêm năm"]]:p?[["home","Tổng quan"],...BWS().map(y=>["bu"+y,lab(y)]),...(p.snap?[]:[["addbu","+ Thêm học bù"]])]:[];
+  $("#tabs").innerHTML=it.map(t=>`<button role="tab" data-t="${t[0]}"${t[0]==cur?' aria-selected="true"':""}${t[0]=="addbu"||t[0]=="addtp"?' class="addb"':""}>${esc(t[1])}</button>`).join("")+`<button role="tab" class="right" data-t="master"${cur=="master"?' aria-selected="true"':""}>Dữ liệu gốc</button>`;
 }
 function head(){
+  if(mode=="t"&&cur!="master"&&cur!="data"){document.body.classList.remove("closed");$("#pTitle").textContent="Tính điểm template";$("#pSub").textContent="Điền điểm học bù của sinh viên đạt vào file mẫu, tải về để tải lên hệ thống";$("#pAct").innerHTML="";renderSide();buildTabs();return}
   const p=P(),g=cur=="master"||cur=="data";document.body.classList.toggle("closed",!!(p&&p.snap));
   $("#pTitle").textContent=cur=="master"?"Dữ liệu gốc":cur=="data"?"Sao lưu / Khôi phục":(p?p.name:"Điểm sinh hoạt công dân");
   $("#pSub").textContent=g?"Dùng chung cho mọi đợt":(p?`Tạo ngày ${dstr(p.created)} · ${p.snap?"Đã chốt sổ lúc "+dtstr(p.snap.at):"Đang xử lý"}`:"");
@@ -407,20 +489,25 @@ function head(){
   renderSide();buildTabs();
 }
 function show(id){
+  if(/^tp\d+$/.test(id)){if(!TW(+id.slice(2)))id="tp"+TT()[0];mode="t";cur=id;selM="";document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));head();render();return}
+  if(id!="master"&&id!="data")mode="p";
   const p=P();if(!p&&id!="master"&&id!="data")id="empty";if(p&&id=="empty")id="home";
   if(id.startsWith("bu")&&!(p&&p.bw[+id.slice(2)]))id="home";
   cur=id;selM="";document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));head();render();
 }
-function render(){if(cur=="home")renderHome();else if(cur=="master")renderMaster();else if(cur.startsWith("bu"))renderBu(+cur.slice(2))}
+function render(){if(/^tp\d+$/.test(cur))renderTpl(+cur.slice(2));else if(cur=="home")renderHome();else if(cur=="master")renderMaster();else if(cur.startsWith("bu"))renderBu(+cur.slice(2))}
 
 /* ---- Tổng quan đợt ---- */
 function renderHome(){
   const p=P();if(!p)return;
   const all=aggRows(),ys=BWS().filter(y=>all.some(r=>r.per&&r.per[y])),ks=[...new Set(all.map(r=>r.khoa).filter(Boolean))].sort(nat);
-  const hy=$("#hy"),hv=hy.value;hy.innerHTML='<option value="">Tất cả khóa</option>'+ks.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join("");hy.value=ks.includes(hv)?hv:"";
   $("#hDl").innerHTML='<span class="mute">Tải kết quả theo khóa:</span>'+ks.map(k=>`<button class="g" data-dl="${esc(k)}">${esc(k)}</button>`).join("")+'<button class="g" data-dl="">Tất cả khóa</button>';
   const sig=db.cols.join("|");if(sig!==hxSig){hxSig=sig;$("#hx").innerHTML=db.cols.length?db.cols.map(c=>`<label><input type="checkbox" value="${esc(c)}"${db.extra.includes(c)?" checked":""}>${esc(c)}</label>`).join(""):'<span class="mute">Chưa có dữ liệu gốc.</span>'}
-  const base=all.filter(r=>!hy.value||r.khoa==hy.value),fc=$("#hc").value,qs=$("#hq").value.trim(),sh=base.filter(r=>(fc==""||(fc=="ok")==(r.chk=="Hợp lệ"))&&match(r,qs));
+  const qs=$("#hq").value.trim(),base=all.filter(r=>match(r,qs));
+  const HC=[{l:"MSSV",v:r=>r.mssv},{l:"Họ tên",v:r=>r.name},{l:"Lớp",v:r=>r.cls},{l:"Khóa",v:r=>r.khoa},
+    ...ys.map(y=>({l:lab(y),num:1,v:r=>{const c=r.per[y];return c?(c.done?"Đạt":"Chưa đạt"):"Không ghi danh"},sv:r=>{const c=r.per[y];return c?c.fin:undefined}})),
+    {l:"Đạt (lượt)",num:1,v:r=>r.nd+"/"+r.nt,sv:r=>r.nt?r.nd/r.nt:0},{l:"Đối chiếu",v:r=>r.chk}];
+  const sh=tfApply("ht",base,HC);
   const lt=all.reduce((a,r)=>a+r.nt,0);
   $("#hBan").innerHTML=p.snap?`<div class="banner">Đợt đã chốt sổ lúc ${dtstr(p.snap.at)}. Kết quả được lưu cố định, không thay đổi khi Dữ liệu gốc hoặc đợt khác cập nhật.</div>`:(all.length?"":'<div class="banner">Đợt chưa có dữ liệu. Vào các tab Học bù để chọn năm học bù và tải 2 file (điểm quá trình, điểm kiểm tra).</div>');
   $("#kpis").innerHTML=`<div class="kpi"><b>${all.length}</b>Sinh viên ghi danh (SV)<small>mỗi sinh viên tính 1</small></div><div class="kpi"><b>${lt}</b>Lượt ghi danh (lượt)<small>mỗi sinh viên × mỗi học bù</small></div>`;
@@ -428,15 +515,14 @@ function renderHome(){
   const tr1=(label,t,sv,bold)=>`<tr${bold?' class="tot"':""}><td>${esc(label)}</td>${sv===undefined?"":`<td class="n">${sv}</td>`}<td class="n">${t.e}</td><td class="n">${t.d}</td><td class="n">${t.e-t.d}</td><td class="n">${t.b}</td></tr>`;
   const ra=ys.map(y=>tr1(lab(y),tally(all,[y]))).join("")+tr1("Tổng",tally(all,ys),undefined,1);
   const kg=new Map();all.forEach(r=>{const k=r.khoa||"Chưa rõ (không có trong dữ liệu gốc)";if(!kg.has(k))kg.set(k,[]);kg.get(k).push(r)});
-  const tr2=(label,rs,bold)=>{const n=rs.length,a=rs.filter(r=>r.nt&&r.nd==r.nt).length,b=rs.filter(r=>r.chk!="Hợp lệ").length;return `<tr${bold?' class="tot"':""}><td>${esc(label)}</td><td class="n">${n}</td><td class="n">${a}</td><td class="n">${n-a}</td><td class="n">${n-b}</td><td class="n">${b}</td></tr>`};
+  const tr2=(label,rs,bold)=>{const n=rs.length,a=rs.filter(r=>r.nt&&r.nd==r.nt).length,z=rs.filter(r=>r.nd==0).length,b=rs.filter(r=>r.chk!="Hợp lệ").length;return `<tr${bold?' class="tot"':""}><td>${esc(label)}</td><td class="n">${n}</td><td class="n">${a}</td><td class="n">${n-a-z}</td><td class="n">${z}</td><td class="n">${n-b}</td><td class="n">${b}</td></tr>`};
   const rb=[...kg.keys()].sort((a,b)=>a.startsWith("Chưa rõ")?1:b.startsWith("Chưa rõ")?-1:nat(a,b)).map(k=>tr2(k,kg.get(k))).join("")+tr2("Tổng",all,1);
   const lt2=tally(all,ys).e;
   $("#hStb").innerHTML=all.length?`<h3 class="sh">Theo lượt ghi danh · ${lt2} lượt</h3><div class="tw"><table>${TH(["Học bù","#Lượt ghi danh (lượt)","#Đạt (lượt)","#Chưa đạt (lượt)","#Cần xem lại (lượt)"])}<tbody>${ra}</tbody></table></div><p class="mute note">Đạt + Chưa đạt = Lượt ghi danh. Đạt tính cả "Đạt (thiếu ...)". Cần xem lại là số lượt có vấn đề khi đối chiếu dữ liệu gốc, tính riêng.</p>
-  <h3 class="sh">Theo sinh viên · ${all.length} SV</h3><div class="tw"><table>${TH(["Khóa","#Sinh viên (SV)","#Đạt (SV)","#Chưa đạt (SV)","#Hợp lệ (SV)","#Cần xem lại (SV)"])}<tbody>${rb}</tbody></table></div><p class="mute note">Đạt (SV): sinh viên đạt mọi học bù đã ghi danh trong đợt, tính cả "Đạt (thiếu ...)". Chưa đạt (SV): sinh viên có ít nhất 1 học bù chưa đạt. Đạt + Chưa đạt = Sinh viên. Hợp lệ + Cần xem lại = Sinh viên: Cần xem lại là SV có ít nhất một lượt có vấn đề khi đối chiếu dữ liệu gốc, Hợp lệ là SV còn lại. Hai cặp cột này đếm theo hai cách khác nhau trên cùng số sinh viên.</p>`:'<p class="mute">Chưa có dữ liệu.</p>';
+  <h3 class="sh">Theo sinh viên · ${all.length} SV</h3><div class="tw"><table>${TH(["Khóa","#Sinh viên (SV)","#Đạt tất cả (SV)","#Đạt một phần (SV)","#Chưa đạt (SV)","#Hợp lệ (SV)","#Cần xem lại (SV)"])}<tbody>${rb}</tbody></table></div><p class="mute note">Đạt tất cả: SV đạt mọi học bù đã ghi danh trong đợt. Đạt một phần: SV học bù từ 2 năm trở lên, có năm đạt, có năm chưa đạt. Chưa đạt: SV không đạt học bù nào đã ghi danh. Đạt tất cả + Đạt một phần + Chưa đạt = Sinh viên. Đạt tính cả "Đạt (thiếu ...)". Hợp lệ + Cần xem lại = Sinh viên: Cần xem lại là SV có ít nhất một lượt có vấn đề khi đối chiếu dữ liệu gốc, Hợp lệ là SV còn lại. Hai cặp cột này đếm theo hai cách khác nhau trên cùng số sinh viên.</p>`:'<p class="mute">Chưa có dữ liệu.</p>';
   $("#hPg").innerHTML=pagerHTML("ht",sh.length);
-  $("#hTbl").innerHTML=TH(["MSSV","Họ tên","Lớp","Khóa",...ys.map(y=>"#"+lab(y)),"#Tổng điểm","#Đạt (lượt)","Đối chiếu"])+"<tbody>"+(pageOf("ht",sh).map(r=>`<tr data-m="${esc(r.mssv)}"><td>${esc(r.mssv)}</td><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td>${esc(r.khoa||"—")}</td>${ys.map(y=>{const c=r.per[y];return `<td class="n">${c?fmt(c.fin)+(c.done?' <span class="ok">✓</span>':""):"—"}</td>`}).join("")}<td class="n"><strong>${fmt(r.tot)}</strong></td><td class="n">${r.nd}/${r.nt}</td><td>${okSp(r.chk)}</td></tr>`).join("")||`<tr><td colspan="${7+ys.length}" class="mute">Chưa có sinh viên ghi danh.</td></tr>`)+"</tbody>";
-  const badL=sh.reduce((a,r)=>a+ys.filter(y=>r.per[y]&&r.per[y].chk!="Hợp lệ").length,0);
-  $("#hCnt").textContent=`${sh.length} sinh viên theo bộ lọc hiện tại`+(fc=="bad"?` (tương ứng ${badL} lượt cần xem lại; một SV có thể có nhiều lượt)`:"")+". Bấm vào một dòng để xem chi tiết.";
+  $("#hTbl").innerHTML=tfHead("ht",HC,base)+"<tbody>"+(pageOf("ht",sh).map(r=>`<tr data-m="${esc(r.mssv)}"><td>${esc(r.mssv)}</td><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td>${esc(r.khoa||"—")}</td>${ys.map(y=>{const c=r.per[y];return `<td class="n">${c?fmt(c.fin)+(c.done?' <span class="ok">✓</span>':""):"—"}</td>`}).join("")}<td class="n">${r.nd}/${r.nt}</td><td>${okSp(r.chk)}</td></tr>`).join("")||`<tr><td colspan="${6+ys.length}" class="mute">${all.length?"Không có sinh viên nào khớp bộ lọc.":"Chưa có sinh viên ghi danh."}</td></tr>`)+"</tbody>";
+  $("#hCnt").innerHTML=`<b>${sh.length}</b> / ${all.length} SV`+tfNote("ht");
   const pool=(qs?sh:(selM?all.filter(r=>r.mssv===selM):[])).filter(r=>!hideSet.has(r.mssv));let ex="";
   if(qs&&!sh.length&&!p.snap){const m=db.students.filter(x=>match(x,qs)).slice(0,5);if(m.length)ex=`<div class="banner">${m.map(x=>`${esc(x.name)} (${esc(x.mssv)}, ${esc(x.khoa||"—")}) có trong dữ liệu gốc nhưng chưa ghi danh học bù nào trong đợt này.`).join("<br>")}</div>`}
   const cp=pagerHTML("hc",pool.length,20,false,"thẻ");
@@ -449,18 +535,190 @@ function stuCard(s,ys){
 }
 function dlAgg(k){
   const p=P(),rows=aggRows().filter(r=>!k||r.khoa===k),ys=BWS().filter(y=>rows.some(r=>r.per[y])),ex=exNames(),q=v=>'"'+String(v).replace(/"/g,'""')+'"';
-  const h=["MSSV","Họ tên","Lớp","Khóa"];ys.forEach(y=>h.push(lab(y)+" - Điểm quá trình",lab(y)+" - Điểm kiểm tra",lab(y)+" - Điểm kết quả (10)",lab(y)+" - Điểm SHCD",lab(y)+" - Kết quả"));h.push("Tổng điểm","Số lượt đạt","Đối chiếu dữ liệu gốc",...ex);
+  const h=["MSSV","Họ tên","Lớp","Khóa"];ys.forEach(y=>h.push(lab(y)+" - Điểm quá trình",lab(y)+" - Điểm kiểm tra",lab(y)+" - Điểm kết quả (10)",lab(y)+" - Điểm SHCD",lab(y)+" - Kết quả"));h.push("Số lượt đạt","Đối chiếu dữ liệu gốc",...ex);
   const out=[h.map(q).join(",")];
-  rows.forEach(r=>{const a=[q(r.mssv),q(r.name),q(r.cls),q(r.khoa)];ys.forEach(y=>{const c=r.per[y];a.push(...(c?[c.qt===undefined?"":fmt(c.qt),c.kt===undefined?"":fmt(c.kt),c.raw===undefined?"":fmt(c.raw),fmt(c.fin),q(resTxt(c))]:["","","","",""]))});a.push(fmt(r.tot),r.nd+"/"+r.nt,q(r.chk),...(r.xv||[]).map(q));out.push(a.join(","))});
+  rows.forEach(r=>{const a=[q(r.mssv),q(r.name),q(r.cls),q(r.khoa)];ys.forEach(y=>{const c=r.per[y];a.push(...(c?[c.qt===undefined?"":fmt(c.qt),c.kt===undefined?"":fmt(c.kt),c.raw===undefined?"":fmt(c.raw),fmt(c.fin),q(resTxt(c))]:["","","","",""]))});a.push(r.nd+"/"+r.nt,q(r.chk),...(r.xv||[]).map(q));out.push(a.join(","))});
   download("ket-qua-"+slug(p.name)+"-"+(k?slug(k):"tat-ca")+".csv","\ufeff"+out.join("\n"),"text/csv");
+}
+
+
+/* ================= TÍNH ĐIỂM TEMPLATE ================= */
+const TT=()=>Object.keys(db.tpl.tabs).map(Number).sort((a,b)=>a-b);
+const TW=k=>db.tpl.tabs[k];
+const tlab=k=>TW(k).year?String(TW(k).year):"20...";
+const colL=i=>{let s="";i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+const colI=L=>{let c=0;for(const ch of L)c=c*26+ch.charCodeAt(0)-64;return c-1};
+const b64e=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const b64d=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+async function deflate(u){try{return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer())}catch(e){return null}}
+async function zipStore(files){
+  const te=new TextEncoder(),parts=[],cd=[];let off=0;
+  for(const f of files){const nm=te.encode(f.name),raw=f.data,c=crc32(raw),z=raw.length>64?await deflate(raw):null,mt=z&&z.length<raw.length?8:0,d=mt?z:raw,h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,mt,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);
+    h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,raw.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nm,d);
+    const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(10,mt,true);e.setUint16(12,0,true);e.setUint16(14,0x21,true);
+    e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,raw.length,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);
+    cd.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+d.length}
+  const cs=cd.reduce((a,x)=>a+x.length,0),end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(end.buffer)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+async function xlsxSheetPath(z){
+  try{const wb=await z.get("xl/workbook.xml"),rl=await z.get("xl/_rels/workbook.xml.rels");
+    const id=(wb.match(/<(?:\w+:)?sheet\b[^>]*?\s(?:\w+:)id="([^"]+)"/)||[])[1];
+    const rel=[...rl.matchAll(/<(?:\w+:)?Relationship\b[^>]*>/g)].map(m=>m[0]).find(x=>new RegExp('\\bId="'+id+'"').test(x));
+    const tg=(rel.match(/\bTarget="([^"]+)"/)||[])[1];if(tg){const pth=tg.startsWith("/")?tg.slice(1):"xl/"+tg.replace(/^\.\//,"");if(z.names.includes(pth))return pth}}catch(e){}
+  const num=n=>parseInt(n.match(/\d+/g).pop());return z.names.filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>num(a)-num(b))[0];
+}
+function sheetRows(xml,ss){
+  const rows=[];
+  for(const rm of xml.matchAll(/<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g)){
+    const r=+((rm[1].match(/\br="(\d+)"/)||[])[1]||0),cells=new Map();let nx=0;
+    for(const c of (rm[2]||"").matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+      const at=c[1],ref=(at.match(/\br="([A-Z]+)\d*"/)||[])[1],t=(at.match(/\bt="(\w+)"/)||[])[1],b=c[2]||"",col=ref?colI(ref):nx;nx=col+1;
+      let val;if(t=="s")val=ss[+((b.match(/<v>(.*?)<\/v>/)||[])[1])]||"";else if(t=="inlineStr")val=ux([...b.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x=>x[1]).join(""));else val=ux((b.match(/<v>([\s\S]*?)<\/v>/)||[])[1]||"");
+      val=val.replace(/[\t\r\n]+/g," ").trim();if(val)cells.set(col,val)}
+    rows.push({r,cells})}
+  return rows;
+}
+async function tplLoad(w){
+  const u=b64d(w.file.b64);
+  if(w.file.kind=="csv"){const raw=parseTable(new TextDecoder().decode(u));return{kind:"csv",raw,rows:raw.map((r,i)=>({r:i+1,cells:new Map(r.map((v,j)=>[j,v]).filter(x=>x[1]))}))}}
+  const z=await unzip(u.buffer),path=await xlsxSheetPath(z);if(!path)throw new Error("Không thấy trang tính trong file.");
+  const ss=[],sx=await z.get("xl/sharedStrings.xml");
+  if(sx)for(const m of sx.matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g))ss.push(ux([...(m[1]||"").replace(/<rPh[\s\S]*?<\/rPh>/g,"").matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x=>x[1]).join("")));
+  const xml=await z.get(path);return{kind:"xlsx",z,path,xml,rows:sheetRows(xml,ss)};
+}
+const MSK=["ma so sinh vien","mssv","masv","ma sv","ma sinh vien"];
+function tplMeta(T){
+  const hi=T.rows.slice(0,30).findIndex(r=>[...r.cells.values()].some(v=>MSK.includes(norm(v))));
+  if(hi<0)throw new Error('Không thấy dòng tiêu đề có cột "Mã số sinh viên".');
+  const H=T.rows[hi],heads=[...H.cells].sort((a,b)=>a[0]-b[0]).map(([c,name])=>({c,name})),f=fn=>{const x=heads.find(h=>fn(norm(h.name)));return x?x.c:-1};
+  if(T.kind=="xlsx"&&T.rows.some(r=>!r.r))throw new Error("File thiếu số dòng. Hãy mở bằng Excel, lưu lại rồi tải lên lại.");
+  const data=T.rows.slice(hi+1).filter(r=>r.cells.has(f(n=>MSK.includes(n))));
+  return{hi,hr:H.r,heads,cM:f(n=>MSK.includes(n)),cN:f(n=>n=="ho va ten"||n=="ho ten"),cK:f(n=>n=="khoa"),auto:f(n=>n.includes("hoc bu dot 2")),aK:f(n=>n.startsWith("ket qua dot hoc")||n=="ket qua"),aD:f(n=>n.includes("diem ren luyen quy doi")),n:data.length};
+}
+function resultsFor(pid,year){const o=db.curP;db.curP=pid;try{const p=P();if(!p)return null;const k=BWS().find(k=>W(k).year==year);return k==null?null:buRows(k)}finally{db.curP=o}}
+const isDat=r=>/^Đạt/.test(resFix(r.res));
+const xe=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function patchCell(body,r,u){
+  const ref=colL(u.c)+r,cell=st=>u.str?`<c r="${ref}"${st} t="inlineStr"><is><t>${xe(u.v)}</t></is></c>`:`<c r="${ref}"${st}><v>${u.v}</v></c>`;
+  let found=false;const cells=[];
+  const out=body.replace(/<c\b([^>]*?)(\/>|>([\s\S]*?)<\/c>)/g,(cm,ca,_t,_b,idx)=>{const cr=(ca.match(/\br="([A-Z]+)\d*"/)||[])[1],ci=cr?colI(cr):-1,sa=(ca.match(/\ss="\d+"/)||[""])[0];cells.push({ci,sa,idx});if(ci===u.c){found=true;return cell(sa)}return cm});
+  if(found)return out;
+  const nx=cells.find(x=>x.ci>u.c),pv=[...cells].reverse().find(x=>x.ci>=0&&x.ci<u.c),nc=cell(pv?pv.sa:"");
+  return nx?body.slice(0,nx.idx)+nc+body.slice(nx.idx):body+nc;
+}
+function patchSheet(xml,upd){
+  return xml.replace(/<row\b([^>]*?)(\/>|>([\s\S]*?)<\/row>)/g,(m,a,tail,body)=>{
+    const r=+((a.match(/\br="(\d+)"/)||[])[1]||0),us=upd.get(r);if(!us)return m;
+    a=a.replace(/\sspans="[^"]*"/,"");let b=body||"";us.forEach(u=>{b=patchCell(b,r,u)});return `<row${a}>${b}</row>`;
+  });
+}
+async function buildXlsx(T,upd){
+  const te=new TextEncoder(),files=[];let ct=await T.z.get("[Content_Types].xml"),rl=await T.z.get("xl/_rels/workbook.xml.rels"),wb=await T.z.get("xl/workbook.xml");
+  const drop=T.z.names.includes("xl/calcChain.xml");
+  if(drop){ct=ct.replace(/<Override\b[^>]*PartName="\/xl\/calcChain\.xml"[^>]*\/>/,"");rl=rl.replace(/<Relationship\b[^>]*Target="[^"]*calcChain\.xml"[^>]*\/>/,"")}
+  if(/<calcPr\b/.test(wb)&&!/fullCalcOnLoad/.test(wb))wb=wb.replace(/<calcPr\b/,'<calcPr fullCalcOnLoad="1"');
+  for(const n of T.z.names){if(n.endsWith("/"))continue;if(drop&&n=="xl/calcChain.xml")continue;
+    let d;if(n==T.path)d=te.encode(patchSheet(T.xml,upd));else if(n=="[Content_Types].xml")d=te.encode(ct);else if(n=="xl/_rels/workbook.xml.rels")d=te.encode(rl);else if(n=="xl/workbook.xml")d=te.encode(wb);else d=await T.z.getB(n);
+    files.push({name:n,data:d})}
+  return await zipStore(files);
+}
+function buildCsv(T,upd){
+  const q=v=>/[",\n\r]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v;
+  const rows=T.raw.map((r,i)=>{const us=upd.get(i+1);if(!us)return r;const x=r.slice();us.forEach(u=>{while(x.length<=u.c)x.push("");x[u.c]=u.v});return x});
+  return new Blob(["﻿"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"});
+}
+async function upTpl(k){
+  const f=$("#tf"+k).files[0],msg=$("#tm"+k);if(!f){msg.textContent="Chọn file mẫu trước.";return}
+  const kind=/\.xlsx$/i.test(f.name)?"xlsx":/\.csv$/i.test(f.name)?"csv":"";if(!kind){msg.textContent="Chỉ nhận file .xlsx hoặc .csv. File .xls hãy lưu lại thành .xlsx.";return}
+  const w=TW(k),file={name:f.name,kind,b64:b64e(new Uint8Array(await f.arrayBuffer()))};
+  try{const m=tplMeta(await tplLoad({file}));w.file=file;w.meta=m;w.col=m.auto>=0?m.auto:null;w.colK=m.aK>=0?m.aK:null;w.colD=m.aD>=0?m.aD:null;delete tplRes[k];save();
+    msg.textContent=`Đã nhận file ${f.name}: ${m.n} sinh viên, dòng tiêu đề số ${m.hr}.`+([m.auto,m.aK,m.aD].some(x=>x<0)?" Có cột chưa tự nhận được, hãy chọn ở bên dưới.":" Đã tự nhận đủ 3 cột cần dùng.")}
+  catch(e){msg.textContent="Không đọc được file: "+(e.message||e)}
+  renderTpl(k);
+}
+async function calcTpl(k){
+  const w=TW(k),msg=$("#tm"+k),need=!w.year?"Chọn năm học bù.":!w.src?"Chọn đợt lấy kết quả.":!w.file?"Tải file mẫu lên.":w.col==null?"Chọn cột ghi điểm học bù.":w.colK==null?"Chọn cột Kết quả đợt học.":w.colD==null?"Chọn cột Điểm rèn luyện quy đổi.":"";
+  if(need){msg.textContent=need;return}
+  const R=resultsFor(w.src,w.year);if(!R){msg.textContent=`Đợt đã chọn không có Học bù ${w.year}.`;return}
+  try{
+    const T=await tplLoad(w),m=tplMeta(T),map=new Map(R.map(r=>[key(r.mssv),r])),upd=new Map(),items=[],seen=new Set();
+    T.rows.slice(m.hi+1).forEach(row=>{const id=row.cells.get(m.cM);if(!id)return;const kid=key(id),r=map.get(kid);seen.add(kid);
+      const old=row.cells.get(w.col)||"",kq=row.cells.get(w.colK)||"",it={mssv:id,name:row.cells.get(m.cN)||(r&&r.name)||"",khoa:row.cells.get(m.cK)||(r&&r.khoa)||"",kq,res:r?resFix(r.res):"",fin:r?r.fin:undefined,chk:r?r.chk:"",old,nv:""};
+      if(norm(kq)=="dat")it.st=r?"Đã đạt từ trước (giữ nguyên)":"Không ghi danh học bù";
+      else if(!r)it.st="Không ghi danh học bù";else if(!isDat(r)){const v=fmt(r.fin);it.st="Ghi điểm chưa đạt";it.nv=v;upd.set(row.r,[{c:w.col,v}])}
+      else{const v=fmt(r.fin);it.st="Ghi điểm";it.nv=v;upd.set(row.r,[{c:w.col,v},{c:w.colK,v:"Đạt",str:true},{c:w.colD,v}])}
+      items.push(it)});
+    const extra=R.filter(r=>isDat(r)&&!seen.has(key(r.mssv)));
+    const blob=T.kind=="xlsx"?await buildXlsx(T,upd):buildCsv(T,upd);
+    tplRes[k]={items,extra,blob,name:w.file.name.replace(/(\.[^.]+)$/,"-da-dien$1"),at:Date.now(),sig:tsig(w)};pg["t"+k]=1;
+    msg.textContent=`Đã tính xong lúc ${tstr(Date.now())}. Bấm "Tải file đã điền" để tải về.`;
+  }catch(e){msg.textContent="Lỗi khi tính: "+(e.message||e)}
+  renderTpl(k);
+}
+const tsig=w=>[w.year,w.src,w.col,w.colK,w.colD,w.file&&w.file.b64.length,w.file&&w.file.name].join("|");
+const tplSection=k=>`<section id="s-tp${k}">
+<div class="card"><h2>Thiết lập</h2>
+<div class="row"><div><label>Năm học bù</label><select id="ty${k}"></select></div><div><label>Lấy kết quả từ đợt</label><select id="ts${k}"></select></div></div>
+<div class="mute" id="tsi${k}"></div><div class="bar" style="margin:12px 0 0"><button class="x" data-trm="${k}">Xóa tab này</button></div></div>
+<div class="card"><h2>File mẫu</h2><p class="mute">Tải file mẫu (.xlsx hoặc .csv) có cột "Mã số sinh viên", "Kết quả đợt học", "Điểm rèn luyện quy đổi" và "Điểm Sinh hoạt công dân (học bù đợt 2)". App chỉ sửa 3 cột này ở dòng của SV được ghi điểm, mọi thứ khác trong file giữ nguyên.</p>
+<div class="bar"><input type="file" id="tf${k}" accept=".xlsx,.csv" style="max-width:380px"><button class="b" data-tup="${k}">Tải lên file mẫu</button></div><div id="ti${k}"></div><div class="msg" id="tm${k}"></div></div>
+<div class="card"><h2>Kết quả</h2><div id="tr${k}"></div></div></section>`;
+function buildTplSections(){document.querySelectorAll("section[id^=s-tp]").forEach(e=>e.remove());TT().forEach(k=>$("#s-master").insertAdjacentHTML("beforebegin",tplSection(k)))}
+function renderTpl(k){
+  const w=TW(k);if(!w)return;const used=TT().filter(x=>x!=k).map(x=>TW(x).year);
+  $("#ty"+k).innerHTML='<option value="0">Chọn năm…</option>'+Array.from({length:21},(_,i)=>2020+i).map(v=>`<option value="${v}"${v==w.year?" selected":""}${used.includes(v)?" disabled":""}>${v}</option>`).join("");
+  if(!w.src&&db.periods.length){w.src=db.periods[db.periods.length-1].id}
+  $("#ts"+k).innerHTML='<option value="">Chọn đợt…</option>'+db.periods.slice().reverse().map(p=>`<option value="${p.id}"${p.id==w.src?" selected":""}>${esc(p.name)}${p.snap?" (đã chốt sổ)":""}</option>`).join("");
+  let info="";if(w.year&&w.src){const R=resultsFor(w.src,w.year);info=R?`Học bù ${w.year} của đợt này: ${R.length} SV ghi danh, <span class="ok">${R.filter(isDat).length} SV đạt</span>.`:`<span class="no">Đợt này chưa có tab Học bù ${w.year}.</span>`}else info="Chọn năm học bù và đợt để lấy kết quả.";
+  $("#tsi"+k).innerHTML=info;
+  $("#ti"+k).innerHTML=w.file&&w.meta?`<div class="banner" style="margin:14px 0">File: <b>${esc(w.file.name)}</b> · ${w.meta.n} SV · dòng tiêu đề số ${w.meta.hr} <button class="x" data-tdrop="${k}">Bỏ file</button></div>
+  <div class="row">${[["tc","col","Cột điểm học bù (ghi điểm)"],["tk","colK","Cột Kết quả đợt học"],["td","colD","Cột Điểm rèn luyện quy đổi"]].map(([id,f,l])=>`<div><label>${l}</label><select id="${id}${k}"><option value="">Chọn cột…</option>${w.meta.heads.map(h=>`<option value="${h.c}"${h.c===w[f]?" selected":""}>${colL(h.c)} · ${esc(h.name)}</option>`).join("")}</select></div>`).join("")}</div>
+  <p class="mute" style="margin:0 0 12px">Cách ghi: SV có <b>Kết quả đợt học = Đạt</b> thì giữ nguyên, không ghi gì. SV chưa đạt mà <b>đạt học bù</b> thì ghi điểm vào cột học bù, đổi Kết quả đợt học thành <b>Đạt</b> và cập nhật Điểm rèn luyện quy đổi bằng điểm học bù. SV <b>chưa đạt học bù</b> thì chỉ ghi điểm học bù (để SV biết đã học bù nhưng chưa đạt), Kết quả đợt học và Điểm rèn luyện quy đổi giữ nguyên.</p>
+  <button class="b" data-tcalc="${k}">Tính điểm</button>`:'<p class="mute" style="margin-top:10px">Chưa có file mẫu.</p>';
+  renderTplRes(k);
+}
+function renderTplRes(k){
+  const w=TW(k),R=tplRes[k],box=$("#tr"+k);if(!box)return;
+  if(!R){box.innerHTML='<p class="mute">Chưa tính. Chọn năm, đợt, tải file mẫu lên rồi bấm Tính điểm.</p>';return}
+  const stale=R.sig!==tsig(w),c=f=>R.items.filter(f).length,wr=c(i=>i.st=="Ghi điểm"),keep=c(i=>/giữ nguyên/.test(i.st)),nd=c(i=>i.st=="Ghi điểm chưa đạt"),ne=c(i=>i.st=="Không ghi danh học bù");
+  const FL={en:i=>i.st!="Không ghi danh học bù",w:i=>i.st=="Ghi điểm",nd:i=>i.st=="Ghi điểm chưa đạt",k:i=>/giữ nguyên/.test(i.st),ne:i=>i.st=="Không ghi danh học bù",all:()=>true};
+  const fl=($("#tfl"+k)||{}).value||"en",q=($("#tq"+k)||{}).value||"",Lb=R.items.filter(i=>FL[fl](i)&&(!q||norm(i.mssv+" "+i.name+" "+i.khoa).includes(norm(q))));
+  const wf=i=>i.st=="Ghi điểm"?"Ghi điểm đạt":i.st=="Ghi điểm chưa đạt"?"Ghi điểm chưa đạt":i.st;
+  const TC=[{l:"MSSV",v:i=>i.mssv},{l:"Họ và tên",v:i=>i.name},{l:"Khóa",v:i=>i.khoa},{l:"Kết quả đợt học (trong file)",v:i=>i.kq},{l:"Kết quả học bù",v:i=>i.res},{l:"Điểm quy đổi",num:1,v:i=>i.fin===undefined?undefined:+fmt(i.fin),sv:i=>i.fin},{l:"Điểm học bù cũ",num:1,v:i=>i.old},{l:"Ghi vào file",v:wf},{l:"Đối chiếu",v:i=>i.chk}],L=tfApply("t"+k,Lb,TC);
+  const op=(v,t)=>`<option value="${v}"${fl==v?" selected":""}>${t}</option>`;
+  box.innerHTML=(stale?'<div class="banner">Thiết lập đã thay đổi sau lần tính trước. Bấm <b>Tính điểm</b> lại để cập nhật file.</div>':"")+
+  `<div class="kpis" style="margin-bottom:16px"><div class="kpi"><b>${wr}</b>Đạt học bù, ghi điểm (SV)<small>ghi điểm học bù, đổi Kết quả sang Đạt, cập nhật ĐRL quy đổi</small></div><div class="kpi"><b>${keep}</b>Đã đạt từ trước, không ghi (SV)<small>có ghi danh học bù, nhưng Kết quả đợt học đã là Đạt</small></div><div class="kpi"><b>${nd}</b>Chưa đạt học bù, ghi điểm (SV)<small>chỉ ghi điểm học bù (dưới 4,5), giữ nguyên Kết quả và ĐRL quy đổi</small></div><div class="kpi"><b>${ne}</b>Không ghi danh học bù (SV)<small>có trong file mẫu, không học bù ${w.year} ở đợt này</small></div></div>
+  <div class="bar"><button class="b" data-tdl="${k}"${stale?" disabled":""}>Tải file đã điền</button><span class="mute">${esc(R.name)} · tính lúc ${tstr(R.at)}</span></div>
+  ${R.extra.length?`<details><summary>${R.extra.length} SV đạt học bù nhưng không có trong file mẫu</summary><div class="tw"><table>${TH(["MSSV","Họ tên","Khóa","#Điểm quy đổi","Đối chiếu"])}<tbody>${R.extra.map(r=>`<tr><td>${esc(r.mssv)}</td><td>${esc(r.name)}</td><td>${esc(r.khoa||"—")}</td><td class="n">${fmt(r.fin)}</td><td>${okSp(r.chk)}</td></tr>`).join("")}</tbody></table></div></details>`:""}
+  <div class="bar" style="margin-top:12px"><input class="search" id="tq${k}" placeholder="Tìm MSSV, tên, khóa..." value="${esc(q)}"><select id="tfl${k}" style="max-width:240px">${op("en","Có ghi danh học bù")}${op("w","Đạt học bù")}${op("nd","Chưa đạt học bù")}${op("k","Đã đạt từ trước")}${op("ne","Không ghi danh học bù")}${op("all","Tất cả dòng trong file")}</select><div class="mute cntR">${L.length} / ${R.items.length} dòng${tfNote("t"+k)}</div></div>
+  <div class="tw"><table>${tfHead("t"+k,TC,Lb)}<tbody>${(()=>{const ph=pagerHTML("t"+k,L.length);setTimeout(()=>{const e=$("#tp"+k+"pg");if(e)e.innerHTML=ph});return pageOf("t"+k,L).map(i=>`<tr><td>${esc(i.mssv)}</td><td>${esc(i.name)}</td><td>${esc(i.khoa)}</td><td>${esc(i.kq||"—")}</td><td>${i.res?resSp(/^Đạt/.test(i.res),i.res):'<span class="mute">—</span>'}</td><td class="n">${i.fin===undefined?"—":fmt(i.fin)}</td><td class="n">${esc(i.old||"—")}</td><td>${i.st=="Ghi điểm"?`<span class="ok">Ghi ${esc(i.nv)} · Đạt</span>`:i.st=="Ghi điểm chưa đạt"?`<span class="no">Ghi ${esc(i.nv)}</span> <span class="mute">(Kết quả, ĐRL giữ nguyên)</span>`:'<span class="mute">'+esc(i.st)+'</span>'}</td><td>${i.chk?okSp(i.chk):""}</td></tr>`).join("")||'<tr><td colspan="9" class="mute">Không có dòng nào.</td></tr>'})()}</tbody></table></div><div class="pager" id="tp${k}pg"></div>`;
+}
+function addTp(){const n=Math.max(0,...TT())+1;db.tpl.tabs[n]=newTw();save();buildTplSections();show("tp"+n)}
+function tplChange(t){
+  let m=t.id.match(/^(ty|ts|tc|tk|td|tfl)(\d+)$/);if(!m)return false;const k=+m[2],w=TW(k);if(!w)return true;
+  if(m[1]=="ty"){w.year=+t.value;save();buildTabs();renderSide()}
+  else if(m[1]=="ts"){w.src=t.value;save()}
+  else if(m[1]=="tc"){w.col=t.value===""?null:+t.value;save()}
+  else if(m[1]=="tk"){w.colK=t.value===""?null:+t.value;save()}
+  else if(m[1]=="td"){w.colD=t.value===""?null:+t.value;save()}
+  else if(m[1]=="tfl"){pg["t"+k]=1;renderTplRes(k);return true}
+  renderTpl(k);return true;
 }
 
 /* ---- tab Học bù ---- */
 function renderBuRes(y){
-  const w=W(y),all=buRows(y),sel=$("#bf"+y).value,rows=all.filter(r=>(sel==""||(sel=="ok")==(r.chk=="Hợp lệ"))&&match(r,$("#bq"+y).value)),bad=all.filter(r=>r.chk!="Hợp lệ").length;
+  const w=W(y),all=buRows(y),base=all.filter(r=>match(r,$("#bq"+y).value)),bad=all.filter(r=>r.chk!="Hợp lệ").length,nv=v=>v===undefined?undefined:+fmt(v);
+  const BC=[{l:"MSSV",v:r=>r.mssv},{l:"Họ tên",v:r=>r.name},{l:"Khóa",v:r=>r.khoa},{l:"Điểm quá trình (10)",num:1,v:r=>nv(r.qt),sv:r=>r.qt},{l:"Điểm kiểm tra (10)",num:1,v:r=>nv(r.kt),sv:r=>r.kt},{l:"Điểm kết quả (10)",num:1,v:r=>nv(r.raw),sv:r=>r.raw},{l:"Điểm SHCD (tối đa 5)",num:1,v:r=>nv(r.fin),sv:r=>r.fin},{l:"Kết quả",v:r=>resFix(r.res)},{l:"Đối chiếu dữ liệu gốc",v:r=>r.chk}],rows=tfApply("b"+y,base,BC);
   $("#bs"+y).textContent=`File quá trình: ${w.pr.length} dòng · File kiểm tra: ${w.er.length} dòng · Ghi danh: ${all.length} SV · Hợp lệ: ${all.length-bad} SV · Cần xem lại: ${bad} SV`+(w.year||P().snap?"":" · Chưa chọn năm học bù nên chưa đối chiếu khóa");
   $("#bp"+y).innerHTML=pagerHTML("b"+y,rows.length);
-  $("#bt"+y).innerHTML=pageOf("b"+y,rows).map(r=>`<tr><td>${esc(r.mssv)}</td><td>${esc(r.name)}</td><td>${esc(r.khoa||"—")}</td><td class="n">${fv(r.qt)}</td><td class="n">${fv(r.kt)}</td><td class="n">${fv(r.raw)}</td><td class="n"><strong>${fmt(r.fin)}</strong></td><td>${resSp(/^Đạt/.test(resFix(r.res)),r.res)}</td><td>${okSp(r.chk)}</td></tr>`).join("")||`<tr><td colspan="9" class="mute">${w.pr.length||w.er.length||P().snap?"Chưa có kết quả. Hãy tick cột cần tính ở trên.":"Chưa tải dữ liệu."}</td></tr>`;
+  $("#bn"+y).innerHTML=`${rows.length} / ${all.length} sinh viên`+tfNote("b"+y);
+  $("#btb"+y).innerHTML=tfHead("b"+y,BC,base)+"<tbody>"+(pageOf("b"+y,rows).map(r=>`<tr><td>${esc(r.mssv)}</td><td>${esc(r.name)}</td><td>${esc(r.khoa||"—")}</td><td class="n">${fv(r.qt)}</td><td class="n">${fv(r.kt)}</td><td class="n">${fv(r.raw)}</td><td class="n"><strong>${fmt(r.fin)}</strong></td><td>${resSp(/^Đạt/.test(resFix(r.res)),r.res)}</td><td>${okSp(r.chk)}</td></tr>`).join("")||`<tr><td colspan="9" class="mute">${w.pr.length||w.er.length||P().snap?"Chưa có kết quả. Hãy tick cột cần tính ở trên.":"Chưa tải dữ liệu."}</td></tr>`)+"</tbody>";
 }
 function renderBu(y){
   const p=P(),w=W(y);if(!w)return;
@@ -525,9 +783,10 @@ function actP(a){
 function renderMaster(){
   const l=db.students.filter(s=>match(s,$("#mFil").value));
   const sv=stVals();$("#mSt").innerHTML=sv.size?[...sv].map(([v,n])=>`<label><input type="checkbox" value="${esc(v)}"${db.stOk.includes(v)?" checked":""}>${esc(v)} (${n})</label>`).join(""):'<span class="mute">Chưa có cột "Tình trạng" trong dữ liệu gốc.</span>';
-  $("#mCnt").textContent=`${l.length} / ${db.students.length} sinh viên · ${db.cols.length} cột dữ liệu gốc`;
-  $("#mPg").innerHTML=pagerHTML("mt",l.length);
-  $("#mBody").innerHTML=pageOf("mt",l).map(s=>`<tr data-mm="${esc(s.mssv)}"><td>${esc(s.mssv)}</td><td>${esc(s.name)}</td><td>${esc(s.cls)}</td><td>${esc(s.khoa||"—")}</td><td><button class="x" data-del="${esc(s.mssv)}">Xóa</button></td></tr>`).join("")||'<tr><td colspan="5" class="mute">Chưa có sinh viên.</td></tr>';
+  const MC=[{l:"MSSV",v:s=>s.mssv},{l:"Họ tên",v:s=>s.name},{l:"Lớp",v:s=>s.cls},{l:"Khóa",v:s=>s.khoa},{l:"Tình trạng",v:s=>stOf(s)||""},{l:""}],base=l,L2=tfApply("mt",base,MC);
+  $("#mCnt").innerHTML=`${L2.length} / ${db.students.length} sinh viên · ${db.cols.length} cột dữ liệu gốc`+tfNote("mt");
+  $("#mPg").innerHTML=pagerHTML("mt",L2.length);
+  $("#mTbl").innerHTML=tfHead("mt",MC,base)+"<tbody>"+(pageOf("mt",L2).map(s=>`<tr data-mm="${esc(s.mssv)}"><td>${esc(s.mssv)}</td><td>${esc(s.name)}</td><td>${esc(s.cls)}</td><td>${esc(s.khoa||"—")}</td><td>${esc(stOf(s)||"—")}</td><td><button class="x" data-del="${esc(s.mssv)}">Xóa</button></td></tr>`).join("")||'<tr><td colspan="6" class="mute">Không có sinh viên nào.</td></tr>')+"</tbody>";
   const s=selS&&db.students.find(x=>x.mssv===selS);
   $("#mDet").innerHTML=s?`<div class="card"><h2 class="cardh"><span>${esc(s.name)} · ${esc(s.mssv)}</span><button class="xc" data-closem="1">Đóng ✕</button></h2><div class="dgrid">${db.cols.map((c,i)=>(s.x&&s.x[i])?`<div><label>${esc(c)}</label>${esc(s.x[i])}</div>`:"").join("")}</div></div>`:"";
 }
@@ -560,7 +819,7 @@ $("#mGo").onclick=upMaster;
 $("#mExp").onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
   download("du-lieu-goc.csv","\ufeff"+[db.cols.map(q).join(","),...db.students.map(s=>db.cols.map((_,i)=>q((s.x||[])[i]||"")).join(","))].join("\n"),"text/csv")};
 $("#mFil").oninput=()=>{pg.mt=1;renderMaster()};
-["#hq","#hy","#hc"].forEach(s=>$(s).oninput=()=>{selM="";hideSet.clear();pg.ht=1;pg.hc=1;renderHome()});
+["#hq"].forEach(s=>$(s).oninput=()=>{selM="";hideSet.clear();pg.ht=1;pg.hc=1;renderHome()});
 $("#hx").onchange=()=>{db.extra=[...document.querySelectorAll("#hx input:checked")].map(x=>x.value);save()};
 $("#bkBtn").onclick=()=>{download("sao-luu-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(db),"application/json");$("#dataMsg").textContent="Đã tải bản sao lưu."};
 $("#rsBtn").onclick=()=>$("#rsFile").click();
@@ -570,12 +829,19 @@ $("#rsFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new Fil
 
 /* ---- sự kiện chung ---- */
 document.addEventListener("click",e=>{
+  if(tfClick(e.target))return;
   const t=e.target,d=t.dataset,at=n=>{const x=t.closest("["+n+"]");return x?x.getAttribute(n):null};
   const pgb=t.closest("[data-pg]");if(pgb){const[k,n]=pgb.getAttribute("data-pg").split("|");pg[k]=+n;rerender(k);return}
   if(d.close){hideSet.add(d.close);if(selM==d.close)selM="";renderHome();return}
   if(d.closem){selS="";renderMaster();return}
   const fa=at("data-fs");if(fa!==null){if(fa=="new"||fa=="open")fsConnect(fa);else fsAct(fa);return}
-  const tb=at("data-t");if(tb!==null){if(tb=="addbu")addBu();else show(tb);return}
+  const tb=at("data-t");if(tb!==null){if(tb=="addbu")addBu();else if(tb=="addtp")addTp();else show(tb);return}
+  if(at("data-gotpl")!==null){show("tp"+TT()[0]);return}
+  if(d.tup){upTpl(+d.tup);return}
+  if(d.tcalc){calcTpl(+d.tcalc);return}
+  if(d.tdl){const R=tplRes[d.tdl];if(R)download2(R.name,R.blob);return}
+  if(d.tdrop){const w=TW(d.tdrop);w.file=null;w.meta=null;w.col=null;delete tplRes[d.tdrop];save();renderTpl(+d.tdrop);return}
+  if(d.trm){if(TT().length<2){alert("Cần giữ ít nhất một tab.");return}if(confirm("Xóa tab "+tlab(+d.trm)+" cùng file mẫu đã tải?")){delete db.tpl.tabs[d.trm];delete tplRes[d.trm];save();buildTplSections();show("tp"+TT()[0])}return}
   if(d.pdel){delP(d.pdel);return}
   const pb=at("data-p");if(pb!==null){db.curP=pb;save();buildBuSections();show("home");return}
   if(d.go){show(d.go);return}
@@ -596,6 +862,8 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{
   const t=e.target,d=t.dataset,p=P();
+  if(tfChange(t))return;
+  if(tplChange(t))return;
   if(t.closest("#mSt")){db.stOk=[...document.querySelectorAll("#mSt input:checked")].map(x=>x.value);save();if(cur=="master")renderMaster();return}
   if(t.dataset.ps!==undefined){psz=+t.value;for(const k in pg)pg[k]=1;render();return}
   if(/^bf\d+$/.test(t.id)){pg["b"+t.id.slice(2)]=1;renderBuRes(+t.id.slice(2));return}
@@ -606,8 +874,13 @@ document.addEventListener("change",e=>{
     if(t.checked&&j<0)arr.push(+i);if(!t.checked&&j>=0)arr.splice(j,1);save();renderBuRes(+y)}
 });
 $("#pSearch").oninput=renderSide;
+function sideSet(h){document.body.classList.toggle("noside",h);$("#sideT").textContent=h?"◨ Hiện cột đợt":"◧ Ẩn cột đợt";try{localStorage.setItem("shcd-noside",h?"1":"")}catch(e){}}
+$("#sideT").onclick=()=>sideSet(!document.body.classList.contains("noside"));
+try{if(localStorage.getItem("shcd-noside"))sideSet(true)}catch(e){}
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="pName")createP()});
 document.addEventListener("input",e=>{const t=e.target;
+  if(t.id=="tfq"){tfList();return}
+  if(/^tq\d+$/.test(t.id)){const k=+t.id.slice(2),pos=t.selectionStart;pg["t"+k]=1;renderTplRes(k);const n=$("#tq"+k);n.focus();n.setSelectionRange(pos,pos);return}
   if(t.dataset.ms!==undefined){const q=norm(t.value);t.closest(".msw").querySelectorAll("tr[data-title]").forEach(r=>{r.hidden=!norm(r.dataset.title).includes(q)})}
   else if(/^bq\d+$/.test(t.id)){pg["b"+t.id.slice(2)]=1;renderBuRes(+t.id.slice(2))}
   else if(t.id=="hxq"){const q=norm(t.value);document.querySelectorAll("#hx label").forEach(l=>{l.hidden=!norm(l.textContent).includes(q)})}});
