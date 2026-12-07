@@ -27,6 +27,7 @@ h1{margin:0 0 18px;text-align:center;font-size:30px;font-weight:800;color:var(--
 .btn:hover{background:#ff7b3a}.btn:focus-visible{outline:3px solid #ffb48a;outline-offset:2px}
 .soon{margin-top:6px;padding:7px 16px;border-radius:6px;background:var(--soft);color:var(--mute);font-weight:600;font-size:14px}
 .empty{text-align:center;color:var(--mute)}
+.foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:8px}
 @media (max-width:600px){h1{font-size:23px}main{padding-top:24px}}
 </style>
 </head>
@@ -34,8 +35,9 @@ h1{margin:0 0 18px;text-align:center;font-size:30px;font-weight:800;color:var(--
 <div class="top"><div class="logo">TRANG QUẢN LÝ<small>CÔNG CỤ NỘI BỘ</small></div></div>
 <main>
 <h1>Công cụ quản lý</h1>
-<input class="search" id="q" placeholder="Tìm công cụ: học bù, chính thức, ban cán sự...">
+<input class="search" id="q" placeholder="Tìm công cụ: học bù, chính thức, ban cán sự, thanh toán...">
 <div id="list"></div>
+<p class="foot">Dữ liệu của các công cụ lưu ngay trên trình duyệt của máy đang dùng (và file JSON bạn chọn đồng bộ), không gửi lên GitHub. Cập nhật lần cuối: 07/12/2026.</p>
 </main>
 <script>
 /* ================================================================
@@ -49,7 +51,7 @@ const MENU = [
     { name: "SHCD chính thức", desc: "Điểm sinh hoạt công dân chính thức trong năm.", link: "", icon: "check" }
   ]},
   { group: "Ban cán sự", items: [
-    { name: "Quản lý BCS", desc: "Danh sách và thông tin ban cán sự lớp.", link: "", icon: "users" }
+    { name: "Quản lý BCS", desc: "Lớp trưởng, lớp phó từng lớp theo học kỳ: danh sách lớp & CVHT, lớp ghép, cập nhật từ web trường, đánh giá BCS, thống kê kết quả và danh sách thanh toán.", link: "quan-ly-bcs.html", icon: "users" }
   ]}
 ];
 
