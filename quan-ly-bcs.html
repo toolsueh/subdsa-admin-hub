@@ -138,6 +138,19 @@ table.mtx tr.mf td{border-top:2px solid var(--ink);border-bottom:0;font-weight:7
 button.gofind{margin-left:8px;padding:2px 10px;font-size:12px;font-weight:700;border-radius:6px;border:1px solid var(--orange);background:var(--orange);color:#fff;cursor:pointer;visibility:hidden}tr.hsr:hover button.gofind,button.gofind:focus{visibility:visible}
 @keyframes flashbg{0%{background:#fff1c2}100%{background:transparent}}tr.flash td{animation:flashbg 2.2s ease-out}
 .upa{white-space:nowrap}button.upb{padding:4px 12px;font-size:13px;margin:0 4px 0 0}td.upn{font-size:12.5px;color:var(--mute);max-width:260px}tr.up-dok td{background:#f1faf4}tr.up-dno td{opacity:.6}
+.mrow{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 14px}.mrow label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute);flex:1;min-width:260px}
+.mbody{padding:12px 16px;display:flex;flex-direction:column;gap:6px}.mbody>label{font-size:12.5px;font-weight:600;color:var(--mute);margin-top:4px}.mbody textarea{font:inherit;font-size:13.5px;line-height:1.45;resize:vertical}
+.mstat{font-size:14px;padding:4px 0 6px}.mprev summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:13px}.mpv{border:1px dashed var(--line);border-radius:8px;padding:12px 14px;margin-top:6px;font-size:13.5px;background:#fbfdfd}.mpv hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+.mact{display:flex;flex-direction:column;gap:8px;margin-top:6px}.mbatch{display:flex;flex-wrap:wrap;gap:8px;align-items:center}a.btnl{text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;background:var(--teal);color:#fff;font-weight:600;font-size:14px;border:1.5px solid var(--teal)}a.btnl:hover{background:var(--teal2)}a.btnl::after{content:"↗";font-size:12px}.mlinks{display:flex;flex-wrap:wrap;gap:8px}a.btnl.big{padding:11px 22px;font-size:15.5px;background:var(--orange);border-color:var(--orange);box-shadow:0 2px 0 var(--orange-d)}a.btnl.big:hover{background:#ff7b3a}a.btnl.big.done{background:#e9f7ef;color:var(--ok);border-color:#9fd5b5;box-shadow:none}.card.hs{background:#eef7f8;box-shadow:0 1px 3px rgba(14,90,104,.10),0 6px 18px rgba(14,90,104,.10)}.card.hs>h2{background:linear-gradient(180deg,#f47a3c,#df5f1e)}
+.card.hs .bar{margin-bottom:0}.card.hs #hsq{border:2px solid var(--orange);background-color:#fff;font-size:15px;padding-top:11px;padding-bottom:11px;max-width:620px}.card.hs #hsq:focus{box-shadow:0 0 0 4px rgba(242,107,42,.18);outline:none}
+.card.hs .tw{margin-top:14px;background:#fff;border-radius:10px}.card.hs .msg:empty{display:none}
+@keyframes tblink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.85)}}.tbang{display:inline-grid;place-items:center;width:17px;height:17px;margin-left:6px;border-radius:50%;background:#e53e3e;color:#fff;font-size:11.5px;font-weight:800;line-height:1;vertical-align:1px;animation:tblink 1.1s ease-in-out infinite}
+.cyc>h2{display:flex;align-items:center;gap:10px}.cyn{font-size:12.5px;font-weight:600;background:#fff;color:var(--warn);border-radius:999px;padding:2px 10px}
+@keyframes flash2{0%{background:#fff4c4}100%{background:transparent}}tr.flash2 td{animation:flash2 .9s ease-out}
+.ph{margin-bottom:12px}nav.tabs.stk{position:sticky;top:58px;z-index:15;margin-bottom:20px;border-top-left-radius:0;border-top-right-radius:0;box-shadow:0 -10px 0 0 #e4f1f4,0 2px 4px rgba(14,90,104,.10),0 8px 20px rgba(14,90,104,.16)}
+.mtop{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:2px}.mtop .mstat{padding:0}
+.card.fold.folded{background:none;box-shadow:none}.card.fold.folded>h2{background:#fffaf6;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal2),0 1px 3px rgba(14,90,104,.08)}.card.fold.folded>h2:hover{background:#fff4eb}.card.fold.folded>h2 .fsum{color:var(--orange-d);opacity:1;font-weight:600}.card.fold.folded>h2 .foldb{background:var(--teal);border-color:var(--teal);color:#fff}.card.fold.folded>h2 .foldb:hover{background:var(--teal2)}
+.mlow{font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.mlow input{width:60px;text-align:right;padding:4px 8px;font-weight:700}.mhow{font-size:13px;line-height:1.5;background:#fff7ee;border:1px solid #f8d9c2;border-radius:8px;padding:8px 12px}a.btnl small{font-weight:500;opacity:.85;font-size:12px;margin-left:2px}a.btnl.done{background:#e9f7ef;color:var(--ok);border-color:#9fd5b5}a.btnl.done::after{content:"✓ đã mở"}.mmore summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:13px;margin:4px 0}
 .xl-tot{color:var(--ok)}.xl-ht{color:#b7791f}.xl-cht{color:var(--warn)}td.gcc{min-width:150px}button.mrm{border:0;background:none;color:var(--mute);font-size:15px;cursor:pointer;padding:0 6px 0 0;margin-left:-4px;vertical-align:top}button.mrm:hover{color:var(--warn)}.mchip.m-add{border-style:dashed;color:var(--teal);font-weight:600;justify-content:center}.kpi button.dd{text-decoration:none}
 .repck{display:inline-flex;align-items:center;gap:3px;flex:none;font-size:11.5px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:7px;padding:4px 7px;cursor:pointer;background:#fff;user-select:none;height:28px;box-sizing:border-box}.repck input{margin:0;width:13px;height:13px;accent-color:#7c3aed}.repck:hover{border-color:#c4b5fd}.repck.on{background:#f3e8ff;border-color:#c4b5fd;color:#6d28d9}
 .ntag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:10px;background:#eef2f3;color:var(--mute);margin-left:4px;white-space:nowrap}
@@ -170,7 +183,7 @@ input.sc{width:64px;padding:4px 7px;text-align:right;border:1px solid var(--line
 <div class="plist" id="pList"></div></div>
 <h3 class="h3b">Kết quả đánh giá</h3><div class="sbody"><div class="plist" id="rList"></div></div></aside>
 <div class="wrap"><header class="ph"><div class="phr"><div><h1 id="pTitle"></h1><div class="mute" id="pSub"></div></div><div class="pact" id="pAct"></div></div>
-<nav class="tabs" role="tablist" id="tabs"></nav></header>
+</header><nav class="tabs stk" role="tablist" id="tabs"></nav>
 <main id="main">
 <section id="s-empty"><div class="card"><h2>Chưa có học kỳ nào</h2><p class="mute">Bấm "+ Tạo học kỳ" ở cột bên trái (ví dụ HKC 2026). Sau đó nhập file Excel BCS đang quản lý để bắt đầu. DSSV dùng chung cho mọi học kỳ, nằm ở "Dữ liệu gốc (DSSV)".</p></div></section>
 <section id="s-home"><div id="hBan"></div>
@@ -179,8 +192,8 @@ input.sc{width:64px;padding:4px 7px;text-align:right;border:1px solid var(--line
 <div class="bar"><input type="file" id="iFile" accept=".xlsx,.xls" style="max-width:380px"><label class="sw"><input type="checkbox" id="iDssv" checked> Nạp luôn sheet DSSV (nếu có) vào Dữ liệu gốc</label><button class="b" id="iGo">Nhập file</button></div><div class="msg" id="iMsg"></div></div>
 <div class="kpis" id="kpis"></div>
 <div class="card fold" id="fHExp" data-fd="1"><h2>Diễn giải số lượng BCS</h2><div id="hStb"></div></div>
-<div class="card"><h2>Tra cứu nhanh BCS, lớp, CVHT</h2><div class="bar"><input class="search" id="hsq" placeholder="Gõ bất kỳ: tên SV, MSSV, SĐT, email, mã lớp, tên lớp, tên hoặc email CVHT..." style="max-width:560px"><button class="g" data-dlk="">Tải Excel BCS (mỗi khóa 1 sheet)</button><button class="g" data-mail="">Sao chép email BCS (tất cả)</button><div class="mute cntR" id="hSn"></div></div><div class="msg" style="margin:0 0 8px"></div>
-<div class="tw"><table id="hSr"></table></div><div class="pager" id="hSpg"></div></div>
+<div class="card hs"><h2>Tra cứu nhanh BCS, lớp, CVHT</h2><div class="bar"><input class="search" id="hsq" placeholder="Gõ bất kỳ: tên SV, MSSV, SĐT, email, mã lớp, tên lớp, tên hoặc email CVHT..." style="max-width:560px"><button class="g" data-dlk="">Tải Excel BCS (mỗi khóa 1 sheet)</button><button class="g" data-mail="">Sao chép email BCS (tất cả)</button><div class="mute cntR" id="hSn"></div></div><div class="msg" style="margin:0 0 8px"></div>
+<div class="tw" hidden><table id="hSr"></table></div><div class="pager" id="hSpg"></div></div>
 <div class="card"><h2>Cần xem lại: còn học nhưng khác lớp</h2><p class="mute" style="margin:0 0 8px">BCS còn học nhưng lớp trong DSSV khác lớp đang giữ chức vụ. Nhập lý do xong (bấm ra ngoài ô) thì suất chuyển xuống khung <b>Đã xử lý</b>, ở đây chỉ còn suất chưa xử lý.</p><div class="bar"><input class="search" id="hq" placeholder="Tìm mã lớp, tên SV, MSSV, CVHT..."><span class="mute">Bấm con mắt để cập nhật BCS của lớp. Ghi lý do và chọn có đánh giá kỳ này hay không ở cột cuối. SĐT, email xem trong tab khóa hoặc bấm con mắt.</span><div class="mute cntR" id="hRn"></div></div>
 <div class="tw"><table id="hRv"></table></div><div class="pager" id="hRpg"></div></div>
 <div class="card"><h2>BCS đã thôi học / không còn học</h2><p class="mute" style="margin:0 0 8px">BCS có tình trạng trong DSSV không phải "đang học" (thôi học, nghỉ học tạm thời, bảo lưu...), chưa ghi lý do. Chọn khóa để rà từng khóa. Nhập lý do xong thì suất chuyển xuống khung Đã xử lý. Nút Tải danh sách tải đủ cả người đã xử lý.</p><div id="tqChips" class="kchips"></div>
@@ -195,6 +208,7 @@ input.sc{width:64px;padding:4px 7px;text-align:right;border:1px solid var(--line
 <div class="bar" style="margin-top:10px"><button class="b" id="eGo">Nạp dữ liệu đánh giá</button><button class="g" id="eDl">Tải Excel kết quả đánh giá</button></div><div class="msg" id="eMsg"></div></div>
 <div class="card fold" id="fECfg" data-fd="1"><h2>Cách tính Điểm TB và xếp loại</h2><div id="eCfg"></div></div>
 <div class="kpis" id="eK"></div>
+<div class="card fold" id="fEMail" data-fd="1"><h2>Email nhắc BCS thiếu điểm</h2><div id="eMail"></div></div>
 <div class="card"><h2>Chi tiết từng BCS</h2><div class="bar"><input class="search" id="etq" placeholder="Tìm MSSV, tên, mã lớp, CVHT, email CVHT..."><select id="etf" style="max-width:280px"><option value="all">Tất cả suất (kể cả khuyết, không bầu)</option><option value="need">BCS cần đánh giá</option><option value="thieu">Còn thiếu điểm</option><option value="sv">Thiếu điểm SV</option><option value="gv">Thiếu điểm CVHT</option><option value="dsa">Thiếu điểm DSA</option><option value="nf">Chưa có trong file</option><option value="ok">Đủ 3 điểm</option><option value="diff">Lệch với hệ thống</option><option value="man">Đã sửa / nhập điểm tay</option><option value="noev">Không đánh giá kỳ này / BCS đại diện</option><option value="nosv">Suất không có SV (khuyết, không bầu)</option></select><button class="g" id="eTbDl">Tải danh sách</button><button class="x" id="eOvAll" hidden>Khôi phục toàn bộ điểm từ file</button><div class="mute cntR" id="eTn"></div></div>
 <div class="tw"><table id="eTb"></table></div><div class="pager" id="eTpg"></div></div><div class="card"><h2>Xếp loại theo khóa</h2><div id="eXl"></div></div>
 <div class="card"><h2>Tiến độ CVHT chấm điểm BCS</h2><div class="bar"><input class="search" id="ecq" placeholder="Tìm CVHT, email, mã lớp, TTV, tên SV..."><select id="ecf" style="max-width:240px"><option value="miss">CVHT còn BCS chưa chấm</option><option value="done">CVHT đã chấm đủ</option><option value="all">Tất cả CVHT</option></select><button class="g" id="eMail">Sao chép email CVHT chưa chấm đủ</button><button class="g" id="eCvDl">Tải danh sách</button><div class="mute cntR" id="eCvn"></div></div><p class="mute" id="eCinfo" style="margin:0 0 8px"></p><div class="msg" id="eCmsg" style="margin:0 0 8px"></div>
@@ -223,7 +237,7 @@ input.sc{width:64px;padding:4px 7px;text-align:right;border:1px solid var(--line
 <div class="tw"><table id="mgtb"></table></div><div class="pager" id="mgpg"></div></div></section>
 <section id="s-cvht"><div class="kpis" id="ck"></div><div class="card fold" id="fCExp" data-fd="1"><h2>Diễn giải số lượng CVHT (Advisor)</h2><div id="cExp"></div></div><div class="card"><h2>Thống kê CVHT</h2><div class="bar"><input class="search" id="cq" placeholder="Tìm tên, mã, email CVHT, mã lớp..."><button class="g" id="cDl">Tải Excel thống kê CVHT</button><div class="mute cntR" id="cn"></div></div>
 <p class="mute" style="margin:-4px 0 10px">Đếm theo danh sách lớp & CVHT của học kỳ (mọi lớp có CVHT, kể cả lớp không theo dõi BCS).</p><div class="tw"><table id="ct"></table></div><div class="pager" id="cpg"></div></div></section>
-<section id="s-up"><div class="card" id="upBox"><h2>Tải danh sách BCS từ web trường</h2><p class="mute" style="margin-top:0">File xuất từ hệ thống của trường (.xlsx, .xls, .csv) hoặc dán cả bảng. App lấy các cột <b>Mssv</b>, <b>TenSV</b>, <b>Malopsv</b>, <b>MaChucVu / TenChucVu</b> (chỉ Lớp trưởng, Lớp phó), <b>NgayBatDau / NgayKetThuc</b> (bỏ người đã kết thúc nhiệm kỳ), <b>NamHoc / HocKy</b> (chọn đúng học kỳ). Mỗi lớp, mỗi chức vụ được so với BCS đang có trong app; chỉ khi bấm <b>Chấp nhận</b> thì mới cập nhật vào dữ liệu, tab khóa và các tab liên quan.</p>
+<section id="s-up"><div id="cyBox"></div><div class="card" id="upBox"><h2>Tải danh sách BCS từ web trường</h2><p class="mute" style="margin-top:0">File xuất từ hệ thống của trường (.xlsx, .xls, .csv) hoặc dán cả bảng. App lấy các cột <b>Mssv</b>, <b>TenSV</b>, <b>Malopsv</b>, <b>MaChucVu / TenChucVu</b> (chỉ Lớp trưởng, Lớp phó), <b>NgayBatDau / NgayKetThuc</b> (bỏ người đã kết thúc nhiệm kỳ), <b>NamHoc / HocKy</b> (chọn đúng học kỳ). Mỗi lớp, mỗi chức vụ được so với BCS đang có trong app; chỉ khi bấm <b>Chấp nhận</b> thì mới cập nhật vào dữ liệu, tab khóa và các tab liên quan.</p>
 <div class="bar"><input type="file" id="upFile" accept=".xlsx,.xls,.csv,.txt" style="max-width:360px"></div><textarea id="upPaste" placeholder="Hoặc dán bảng từ Excel vào đây (gồm dòng tiêu đề)"></textarea>
 <div class="bar" style="margin-top:10px"><button class="b" id="upGo">Đối chiếu</button></div><div class="msg" id="upMsg"></div></div>
 <p id="upInfo" class="mute" style="margin:0 0 10px"></p><div class="kpis" id="upK"></div>
@@ -547,8 +561,8 @@ const isSNTH=c=>!!c&&/(^|[^a-z])snth([^a-z]|$)|song nganh tich hop/.test(norm(c.
 const kindLab=c=>c.kind=="rieng"&&c.grp?"Lớp gốc (trong lớp ghép)":KIND[c.kind];
 const xlCls=x=>{x=norm(x||"");return !x?"":x.startsWith("hoan thanh tot")?"xl-tot":x.startsWith("chua hoan thanh")?"xl-cht":x.startsWith("hoan thanh")?"xl-ht":""};
 const KL={rieng:"lớp gốc",chungcv:"ít SV, giữ BCS",gopbcs:"SNTH"};
-const grpTxt=c=>c.grp?`${c.grp} (${KL[c.kind]||""})`:"Không";
-const grpCell=c=>c.grp?`${esc(c.grp)}<div class="whyt">${esc(KL[c.kind]||"")}</div>`:'<span class="mute">Không</span>';
+const grpTxt=c=>c.grp||"Không";
+const grpCell=c=>c.grp?esc(c.grp):'<span class="mute">Không</span>';
 const shortMa=c=>String(c.ma).replace(new RegExp("^DH"+c.kk),"");
 const needHost=c=>c.kind=="chungcv"||c.kind=="gopbcs";
 function fix(){
@@ -587,6 +601,9 @@ const svOf=(t,m)=>!m?null:t.snap?(t.snap.dv[m]||null):(SIdx().get(m)||null);
 /* Phân nhóm suất cần xử lý: tq = đã thôi học / không còn học; kl = còn học nhưng khác lớp; oth = tình huống khác */
 const rvCat=r=>r.s.t=="sv"&&r.v&&!learning(r.v.st)?"tq":r.wa.some(x=>x.startsWith("Khác lớp"))?"kl":r.wa.length?"oth":"";
 const isDone=r=>!!(r.bf&&r.bf.why);
+/* Lớp thật của SV theo dữ liệu gốc (DSSV); lớp ghép vẫn theo app tính */
+function svCls(t,c,v){const ma=v&&v.cls?String(v.cls).trim().toUpperCase():c.ma,k=t.classes[ma];return{sma:ma,sten:(v&&v.cls&&v.tl)||(k?k.ten:"")||(ma==c.ma?c.ten:""),sdv:k?k.dv:c.dv,sdiff:ma!=c.ma}}
+const maCell=r=>esc(r.sma||r.c.ma);
 const tracked=t=>Object.values(t.classes).filter(hasBcs).sort((a,b)=>a.kk-b.kk||nat(a.ma,b.ma));
 const khoas=t=>[...new Set(tracked(t).map(c=>c.kk))].filter(Boolean).sort((a,b)=>a-b);
 const slotDesc=s=>s.t=="sv"?`${s.name||"(chưa có tên)"} (${s.mssv})`:s.t=="gop"?`Không bầu, chung với ${s.gop||"?"}`:s.t=="khongbau"?("Không bầu"+(s.note&&norm(s.note)!="khong bau"?`: ${s.note}`:"")):"Khuyết";
@@ -602,7 +619,7 @@ function bcsRows(t){
     if(s.t=="gop"&&s.gop&&!findGop(t,c,s.gop))w.push(`Lớp gộp ${s.gop} không có trong danh sách`);
     if(!c.gv.ten)w.push("Lớp chưa có CVHT");if(c.missing)w.push("Lớp không còn trong DS lớp mới");
     rows.push({c,p,pl,s,v,name:s.t=="sv"?(s.name||(v&&v.name)||""):"",mssv:s.t=="sv"?s.mssv:"",phone:s.t=="sv"?(s.phone||(v&&v.phone)||""):"",email:s.t=="sv"?(s.email||(v&&v.email)||""):"",
-      stt:s.t=="sv"?(v?v.st||"":""):TLAB[s.t],desc:slotDesc(s),warn:w.join("; "),wa:w,bf:s.t=="sv"?BF(t,s.mssv):{}});
+      stt:s.t=="sv"?(v?v.st||"":""):TLAB[s.t],desc:slotDesc(s),warn:w.join("; "),wa:w,bf:s.t=="sv"?BF(t,s.mssv):{},...svCls(t,c,s.t=="sv"?v:null)});
   }));
   return rows;
 }
@@ -632,10 +649,10 @@ const col=(h,...names)=>{for(const n of names){const i=h.indexOf(n);if(i>=0)retu
 const fixCccd=v=>{v=String(v||"").trim();if(!v)return"";if(/^\d+(\.\d+)?E\+\d+$/i.test(v))v=String(Math.round(Number(v)));v=v.replace(/\.0+$/,"");if(/^\d{11}$/.test(v)||/^\d{8}$/.test(v))v="0"+v;return v};
 function lightFrom(cols,rows){
   const h=cols.map(hn),iM=col(h,"masv","mssv","mã sv","mã số sinh viên"),iN=col(h,"họ và tên","họ tên"),iH=col(h,"họ"),iT=col(h,"tên"),
-    iC=col(h,"mã lớp sv","lớp sv"),iK=col(h,"mã khóa","khóa học","khóa"),iS=col(h,"tình trạng 1","tình trạng"),iP=col(h,"điện thoại di động","điện thoại","sđt"),iE=col(h,"email"),iI=col(h,"cmnd","cccd","số cmnd","số cccd","cccd/cmnd","cmnd/cccd","số cmnd/cccd","số cccd/cmnd","căn cước công dân","số định danh","số định danh cá nhân");
+    iC=col(h,"mã lớp sv","lớp sv"),iTL=(x=>x==iC?-1:x)(col(h,"lớp sv","tên lớp sv","tên lớp")),iK=col(h,"mã khóa","khóa học","khóa"),iS=col(h,"tình trạng 1","tình trạng"),iP=col(h,"điện thoại di động","điện thoại","sđt"),iE=col(h,"email"),iI=col(h,"cmnd","cccd","số cmnd","số cccd","cccd/cmnd","cmnd/cccd","số cmnd/cccd","số cccd/cmnd","căn cước công dân","số định danh","số định danh cá nhân");
   if(iM<0)return null;const g=(r,i)=>i<0?"":String(r[i]??"").trim();
   return rows.map(r=>{const m=cleanId(g(r,iM));if(!/^\d{5,}$/.test(m))return null;
-    return{mssv:m,name:g(r,iN)||(g(r,iH)+" "+g(r,iT)).trim(),cls:g(r,iC).replace(/\s*-.*$/,""),khoa:g(r,iK),st:g(r,iS),phone:fixPhone(g(r,iP)),email:g(r,iE),cccd:fixCccd(g(r,iI))}}).filter(Boolean);
+    return{mssv:m,name:g(r,iN)||(g(r,iH)+" "+g(r,iT)).trim(),cls:g(r,iC).replace(/\s*-.*$/,""),tl:g(r,iTL),khoa:g(r,iK),st:g(r,iS),phone:fixPhone(g(r,iP)),email:g(r,iE),cccd:fixCccd(g(r,iI))}}).filter(Boolean);
 }
 const oldDssv=()=>db.students.length>0&&!db.students.some(s=>"cccd" in s);
 function setStudents(list,src){db.students=list;db.dssvAt=Date.now();db.dssvSrc=src;syncSt();save()}
@@ -761,7 +778,7 @@ async function xlsxOut(sheets){
   return await zipStore(files.map(([name,x])=>({name,data:te.encode(x)})));
 }
 const BH=["STT","Khóa","Họ và tên","MSSV","SĐT","Email","Khoa","Mã lớp","Tên lớp","Chức vụ","Mã giảng viên","Tên giảng viên","Di động CVHT","Email CVHT","Tình trạng","Cảnh báo","BCS đại diện","Đánh giá kỳ này","Lý do / ghi chú","Lớp ghép"];
-const bRow=(r,i)=>[i+1,r.c.khoa,r.s.t=="sv"?r.name:r.desc,r.s.t=="sv"?r.mssv:"-",r.phone,r.email,r.c.dv,r.c.ma,r.c.ten,(r.p=="lt"?"1. ":"2. ")+r.pl,r.c.gv.ma||"",r.c.gv.ten||"",r.c.gv.dd||"",r.c.gv.email||"",r.stt,r.warn,r.bf.rep?"Có":"",r.s.t=="sv"&&r.mssv?(r.bf.rep||r.bf.noEv?"Không":"Có"):"",r.bf.why||"",grpTxt(r.c)];
+const bRow=(r,i)=>[i+1,r.c.khoa,r.s.t=="sv"?r.name:r.desc,r.s.t=="sv"?r.mssv:"-",r.phone,r.email,r.sdv||r.c.dv,r.sma,r.sten,(r.p=="lt"?"1. ":"2. ")+r.pl,r.c.gv.ma||"",r.c.gv.ten||"",r.c.gv.dd||"",r.c.gv.email||"",r.stt,r.warn,r.bf.rep?"Có":"",r.s.t=="sv"&&r.mssv?(r.bf.rep||r.bf.noEv?"Không":"Có"):"",r.bf.why||"",grpTxt(r.c)];
 async function dlBcs(k){
   const t=T(),rows=bcsRows(t),ks=k?[+k]:khoas(t);
   const sheets=ks.map(n=>({name:"K"+n,rows:[BH,...rows.filter(r=>r.c.kk==n).map(bRow)]}));
@@ -792,7 +809,7 @@ function renderSide(){
   $("#pCopy").innerHTML='<option value="">Không sao chép (bắt đầu trống)</option>'+db.terms.slice().reverse().map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("");
 }
 function buildTabs(){const t=T(),it=tabsOf(t);
-  $("#tabs").innerHTML=it.map(x=>`<button role="tab" data-t="${x[0]}"${/^k\d+$/.test(x[0])?' class="tk"':x[0]=="dg"?' class="tdg"':x[0]=="up"?' class="tup"':""}${x[0]==cur?' aria-selected="true"':""}>${esc(x[1])}</button>`).join("")+`<button role="tab" class="right" data-t="master"${cur=="master"?' aria-selected="true"':""}>Dữ liệu gốc (DSSV)</button>`}
+  $("#tabs").innerHTML=it.map(x=>`<button role="tab" data-t="${x[0]}"${/^k\d+$/.test(x[0])?' class="tk"':x[0]=="dg"?' class="tdg"':x[0]=="up"?' class="tup"':""}${x[0]==cur?' aria-selected="true"':""}>${esc(x[1])}${x[0]=="up"&&carryPend(T())?`<span class="tbang" title="${carryPend(T())} trường hợp từ kỳ trước cần xem lại">!</span>`:""}</button>`).join("")+`<button role="tab" class="right" data-t="master"${cur=="master"?' aria-selected="true"':""}>Dữ liệu gốc (DSSV)</button>`}
 function head(){
   if(mode=="kq"&&cur!="master"&&cur!="data"){const t=T();document.body.classList.toggle("closed",!!(t&&t.snap));$("#pTitle").textContent="Kết quả đánh giá · "+(t?t.name:"");$("#pSub").textContent=t?`Tổng hợp từ tab Đánh giá của học kỳ ${t.name}`+(t.snap?" · Đã chốt sổ":""):"";$("#pAct").innerHTML='<button class="g" data-act="backterm">← Về học kỳ</button>';renderSide();buildTabs();return}
   const t=T(),g=cur=="master"||cur=="data";document.body.classList.toggle("closed",!!(t&&t.snap)&&!g);
@@ -817,11 +834,11 @@ const nameCell=r=>`<span class="nmc">${eyeB(r.c.ma)}${repB(r)}${r.s.t=="sv"?`<sp
 const fixBox=r=>{if(r.s.t!="sv"||!r.mssv)return"";const ro=T().snap?" disabled":"",why=r.bf.why||"",on=!(r.bf.noEv||r.bf.rep);
   return `<div class="fixb"><textarea class="why${why?" has":""}" rows="1" data-why="${esc(r.mssv)}" placeholder="Nhập lý do..."${ro}>${esc(why)}</textarea><label class="evck ${on?"on":"off"}"${r.bf.rep?' title="BCS đại diện không đánh giá"':""}><input type="checkbox" data-noev="${esc(r.mssv)}"${on?" checked":""}${ro||(r.bf.rep?" disabled":"")}><span>${r.bf.rep?"BCS đại diện, không đánh giá":on?"Đánh giá kỳ này":"Không đánh giá kỳ này"}</span></label></div>`};
 const sttCell=r=>r.s.t=="sv"?(r.v?(learning(r.v.st)?`<span class="ok">${esc(r.v.st||"—")}</span>`:`<span class="no">${esc(r.v.st)}</span>`):'<span class="mute">—</span>'):`<span class="tt tt-${r.s.t}">${esc(TLAB[r.s.t])}</span>`;
-const BCOLS=[{l:"Khóa",v:r=>"K"+r.c.kk},{l:"Mã lớp",v:r=>r.c.ma},{l:"Lớp ghép",v:r=>r.c.grp||"Không"},{l:"Tên lớp",v:r=>r.c.ten},{l:"Chức vụ",v:r=>r.pl},{l:"Họ và tên",v:r=>r.s.t=="sv"?r.name:r.desc},{l:"MSSV",v:r=>r.mssv},{l:"SĐT",v:r=>r.phone},{l:"Email",v:r=>r.email},{l:"Tình trạng",v:r=>r.s.t=="sv"?(r.v?r.v.st:""):TLAB[r.s.t]},{l:"CVHT",v:r=>r.c.gv.ten},{l:"Email CVHT",v:r=>r.c.gv.email},{l:"Cảnh báo",v:r=>r.warn||"Ổn"}];
-const bTr=(r,withK,fx)=>`<tr>${withK?`<td>K${r.c.kk}</td>`:""}<td>${esc(r.c.ma)}</td><td>${grpCell(r.c)}</td><td class="wrap">${esc(r.c.ten)}</td><td>${esc(r.pl)}</td><td>${nameCell(r)}</td><td>${esc(r.mssv)}</td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td>${sttCell(r)}</td><td>${esc(r.c.gv.ten||"—")}</td><td>${esc(r.c.gv.email||"")}</td><td class="wrap${fx?" fixc":""}">${warnSp(r.warn)}${fx?fixBox(r):r.bf.why?`<div class="whyt">Lý do: ${esc(r.bf.why)}</div>`:""}</td></tr>`;
+const BCOLS=[{l:"Khóa",v:r=>"K"+r.c.kk},{l:"Mã lớp",v:r=>r.sma},{l:"Lớp ghép",v:r=>r.c.grp||"Không"},{l:"Tên lớp",v:r=>r.sten},{l:"Chức vụ",v:r=>r.pl},{l:"Họ và tên",v:r=>r.s.t=="sv"?r.name:r.desc},{l:"MSSV",v:r=>r.mssv},{l:"SĐT",v:r=>r.phone},{l:"Email",v:r=>r.email},{l:"Tình trạng",v:r=>r.s.t=="sv"?(r.v?r.v.st:""):TLAB[r.s.t]},{l:"CVHT",v:r=>r.c.gv.ten},{l:"Email CVHT",v:r=>r.c.gv.email},{l:"Cảnh báo",v:r=>r.warn||"Ổn"}];
+const bTr=(r,withK,fx)=>`<tr>${withK?`<td>K${r.c.kk}</td>`:""}<td>${maCell(r)}</td><td>${grpCell(r.c)}</td><td class="wrap">${esc(r.sten)}</td><td>${esc(r.pl)}</td><td>${nameCell(r)}</td><td>${esc(r.mssv)}</td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td>${sttCell(r)}</td><td>${esc(r.c.gv.ten||"—")}</td><td>${esc(r.c.gv.email||"")}</td><td class="wrap${fx?" fixc":""}">${warnSp(r.warn)}${fx?fixBox(r):r.bf.why?`<div class="whyt">Lý do: ${esc(r.bf.why)}</div>`:""}</td></tr>`;
 
-const RVCOLS=[{l:"Khóa",v:r=>"K"+r.c.kk},{l:"Mã lớp",v:r=>r.c.ma},{l:"Lớp ghép",v:r=>r.c.grp||"Không"},{l:"Chức vụ",v:r=>r.pl},{l:"Họ và tên",v:r=>r.s.t=="sv"?r.name:r.desc},{l:"MSSV",v:r=>r.mssv},{l:"Tình trạng",v:r=>r.s.t=="sv"?(r.v?r.v.st:""):TLAB[r.s.t]},{l:"CVHT",v:r=>r.c.gv.ten},{l:"Email CVHT",v:r=>r.c.gv.email},{l:"Cảnh báo",v:r=>r.warn||"Ổn"},{l:"Lý do & đánh giá kỳ này",v:r=>r.s.t!="sv"||!r.mssv?"":r.bf.rep?"Không (BCS đại diện)":r.bf.noEv?"Không":"Có"}];
-const rvTr=r=>`<tr><td>K${r.c.kk}</td><td title="${esc(r.c.ten)}">${esc(r.c.ma)}</td><td>${grpCell(r.c)}</td><td>${esc(r.pl)}</td><td class="nmw">${nameCell(r)}</td><td>${esc(r.mssv)}</td><td>${sttCell(r)}</td><td class="wrap2">${esc(r.c.gv.ten||"—")}</td><td>${esc(r.c.gv.email||"")}</td><td class="wrap wmx">${warnSp(r.warn)}</td><td class="fixc">${fixBox(r)}</td></tr>`;
+const RVCOLS=[{l:"Khóa",v:r=>"K"+r.c.kk},{l:"Mã lớp",v:r=>r.sma},{l:"Lớp ghép",v:r=>r.c.grp||"Không"},{l:"Chức vụ",v:r=>r.pl},{l:"Họ và tên",v:r=>r.s.t=="sv"?r.name:r.desc},{l:"MSSV",v:r=>r.mssv},{l:"Tình trạng",v:r=>r.s.t=="sv"?(r.v?r.v.st:""):TLAB[r.s.t]},{l:"CVHT",v:r=>r.c.gv.ten},{l:"Email CVHT",v:r=>r.c.gv.email},{l:"Cảnh báo",v:r=>r.warn||"Ổn"},{l:"Lý do & đánh giá kỳ này",v:r=>r.s.t!="sv"||!r.mssv?"":r.bf.rep?"Không (BCS đại diện)":r.bf.noEv?"Không":"Có"}];
+const rvTr=r=>`<tr><td>K${r.c.kk}</td><td title="${esc(r.sten)}">${maCell(r)}</td><td>${grpCell(r.c)}</td><td>${esc(r.pl)}</td><td class="nmw">${nameCell(r)}</td><td>${esc(r.mssv)}</td><td>${sttCell(r)}</td><td class="wrap2">${esc(r.c.gv.ten||"—")}</td><td>${esc(r.c.gv.email||"")}</td><td class="wrap wmx">${warnSp(r.warn)}</td><td class="fixc">${fixBox(r)}</td></tr>`;
 const p2=n=>String(n).padStart(2,"0");
 function dedList(by,ks){const L=[];ks.forEach(k=>{const o=by.get(k);if(o.khuyet)L.push(`${p2(o.khuyet)} (K${k} đang khuyết)`);if(o.kb)L.push(`${p2(o.kb)} (K${k} chọn khuyết, không bầu)`)});return L}
 function renderHome(){
@@ -863,17 +880,17 @@ function renderRo(){
   $("#roN").innerHTML=`<b>${L.length}</b> / ${all.length} suất`+tfNote("ro");$("#roPg").innerHTML=pagerHTML("ro",L.length);
   $("#roT").innerHTML=tfHead("ro",RVCOLS,base)+"<tbody>"+(pageOf("ro",L).map(rvTr).join("")||'<tr><td colspan="11" class="mute">Chưa có suất nào được ghi lý do.</td></tr>')+"</tbody>";
 }
-const HSCOLS=[{l:"Khóa",v:r=>"K"+r.c.kk},{l:"Mã lớp",v:r=>r.c.ma},{l:"Lớp ghép",v:r=>r.c.grp||"Không"},{l:"Tên lớp",v:r=>r.c.ten},{l:"Chức vụ",v:r=>r.pl},{l:"Họ và tên",v:r=>r.s.t=="sv"?r.name:r.desc},{l:"MSSV",v:r=>r.mssv},{l:"SĐT",v:r=>r.phone},{l:"Email",v:r=>r.email},{l:"Tình trạng",v:r=>r.s.t=="sv"?(r.v?r.v.st:""):TLAB[r.s.t]},{l:"CVHT",v:r=>r.c.gv.ten},{l:"Email CVHT",v:r=>r.c.gv.email},{l:"Điểm TB",num:1,v:r=>hsEv(r).tb,sv:r=>hsEv(r).n},{l:"Kết quả đánh giá",v:r=>hsEv(r).xl}];
+const HSCOLS=[{l:"Khóa",v:r=>"K"+r.c.kk},{l:"Mã lớp",v:r=>r.sma},{l:"Lớp ghép",v:r=>r.c.grp||"Không"},{l:"Tên lớp",v:r=>r.sten},{l:"Chức vụ",v:r=>r.pl},{l:"Họ và tên",v:r=>r.s.t=="sv"?r.name:r.desc},{l:"MSSV",v:r=>r.mssv},{l:"SĐT",v:r=>r.phone},{l:"Email",v:r=>r.email},{l:"Tình trạng",v:r=>r.s.t=="sv"?(r.v?r.v.st:""):TLAB[r.s.t]},{l:"CVHT",v:r=>r.c.gv.ten},{l:"Email CVHT",v:r=>r.c.gv.email},{l:"Điểm TB",num:1,v:r=>hsEv(r).tb,sv:r=>hsEv(r).n},{l:"Kết quả đánh giá",v:r=>hsEv(r).xl}];
 let HSM=null;const hsEv=r=>{const e=HSM&&HSM.get(r.c.ma+"|"+r.p);if(!e)return{tb:"",xl:"",n:null};if(e.kind=="nosv")return{tb:"",xl:"",n:null};if(e.kind=="noev")return{tb:"",xl:e.bf.rep?"BCS đại diện, không đánh giá":"Không đánh giá kỳ này",n:null};return{tb:e.tb===null?"":e.tb,xl:e.tb===null?(!e.e?"Chưa có điểm":"Thiếu điểm "+e.miss.join(", ")):e.xl,n:e.tb}};
 function renderHs(){
   const t=T();if(!t)return;const q=norm($("#hsq").value.trim());
-  if(q.length<2){$("#hSr").innerHTML="";$("#hSpg").innerHTML="";$("#hSn").innerHTML='<span class="mute">Gõ ít nhất 2 ký tự</span>';return}
+  const tw=$("#hSr").closest(".tw");if(q.length<2){$("#hSr").innerHTML="";$("#hSpg").innerHTML="";$("#hSn").innerHTML="";tw.hidden=true;return}tw.hidden=false;
   HSM=new Map();if(t.evals)evalModel(t).all.forEach(e=>HSM.set(e.ma+"|"+e.p,e));
-  const base=bcsRows(t).filter(r=>norm([r.c.ma,r.c.grp,r.c.ten,r.c.dv,r.pl,r.name,r.desc,r.mssv,r.phone,r.email,r.c.gv.ten,r.c.gv.email,r.c.gv.ma,r.c.gv.dd,r.c.grp,r.bf.why||""].join(" ")).includes(q)),L=tfApply("hs",base,HSCOLS);
+  const base=bcsRows(t).filter(r=>norm([r.c.ma,r.sma,r.sten,r.c.grp,r.c.ten,r.c.dv,r.pl,r.name,r.desc,r.mssv,r.phone,r.email,r.c.gv.ten,r.c.gv.email,r.c.gv.ma,r.c.gv.dd,r.c.grp,r.bf.why||""].join(" ")).includes(q)),L=tfApply("hs",base,HSCOLS);
   $("#hSn").innerHTML=`<b>${L.length}</b> suất · ${new Set(L.map(r=>r.c.ma)).size} lớp · ${new Set(L.filter(r=>r.c.gv.ten).map(r=>r.c.gv.ma||r.c.gv.ten)).size} CVHT`+tfNote("hs");$("#hSpg").innerHTML=pagerHTML("hs",L.length);
-  $("#hSr").innerHTML=tfHead("hs",HSCOLS,base)+"<tbody>"+(pageOf("hs",L).map(r=>`<tr class="hsr"><td>K${r.c.kk}<button class="gofind" data-gofind="${r.c.kk}|${esc(r.s.t=="sv"&&r.mssv?r.mssv:r.c.ma)}" title="Mở tab K${r.c.kk} và tìm ${esc(r.s.t=="sv"&&r.mssv?r.name:r.c.ma)}">Tìm</button></td><td>${esc(r.c.ma)}</td><td>${grpCell(r.c)}</td><td class="wrap">${esc(r.c.ten)}</td><td>${esc(r.pl)}</td><td>${nameCell(r)}</td><td>${esc(r.mssv)}</td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td>${sttCell(r)}</td><td class="wrap2">${esc(r.c.gv.ten||"—")}</td><td>${esc(r.c.gv.email||"")}</td><td class="n"><b>${hsEv(r).tb}</b></td><td><b class="${xlCls(hsEv(r).xl)}">${esc(hsEv(r).xl)}</b></td></tr>`).join("")||'<tr><td colspan="14" class="mute">Không tìm thấy BCS, lớp hay CVHT nào khớp.</td></tr>')+"</tbody>";
+  $("#hSr").innerHTML=tfHead("hs",HSCOLS,base)+"<tbody>"+(pageOf("hs",L).map(r=>`<tr class="hsr"><td>K${r.c.kk}<button class="gofind" data-gofind="${r.c.kk}|${esc(r.s.t=="sv"&&r.mssv?r.mssv:r.c.ma)}" title="Mở tab K${r.c.kk} và tìm ${esc(r.s.t=="sv"&&r.mssv?r.name:r.c.ma)}">Tìm</button></td><td>${maCell(r)}</td><td>${grpCell(r.c)}</td><td class="wrap">${esc(r.sten)}</td><td>${esc(r.pl)}</td><td>${nameCell(r)}</td><td>${esc(r.mssv)}</td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td>${sttCell(r)}</td><td class="wrap2">${esc(r.c.gv.ten||"—")}</td><td>${esc(r.c.gv.email||"")}</td><td class="n"><b>${hsEv(r).tb}</b></td><td><b class="${xlCls(hsEv(r).xl)}">${esc(hsEv(r).xl)}</b></td></tr>`).join("")||'<tr><td colspan="14" class="mute">Không tìm thấy BCS, lớp hay CVHT nào khớp.</td></tr>')+"</tbody>";
 }
-const TQCOLS=[{l:"Khóa",v:r=>"K"+r.c.kk},{l:"Mã lớp",v:r=>r.c.ma},{l:"Lớp ghép",v:r=>r.c.grp||"Không"},{l:"Chức vụ",v:r=>r.pl},{l:"Họ và tên",v:r=>r.name},{l:"MSSV",v:r=>r.mssv},{l:"Tình trạng (DSSV)",v:r=>r.v?r.v.st:""},{l:"Lớp (DSSV)",v:r=>r.v?r.v.cls:""},{l:"CVHT",v:r=>r.c.gv.ten},{l:"Email CVHT",v:r=>r.c.gv.email},{l:"Lý do & đánh giá kỳ này",v:r=>r.bf.rep?"Không (BCS đại diện)":r.bf.noEv?"Không":"Có"}];
+const TQCOLS=[{l:"Khóa",v:r=>"K"+r.c.kk},{l:"Mã lớp",v:r=>r.sma},{l:"Lớp ghép",v:r=>r.c.grp||"Không"},{l:"Chức vụ",v:r=>r.pl},{l:"Họ và tên",v:r=>r.name},{l:"MSSV",v:r=>r.mssv},{l:"Tình trạng (DSSV)",v:r=>r.v?r.v.st:""},{l:"Lớp (DSSV)",v:r=>r.v?r.v.cls:""},{l:"CVHT",v:r=>r.c.gv.ten},{l:"Email CVHT",v:r=>r.c.gv.email},{l:"Lý do & đánh giá kỳ này",v:r=>r.bf.rep?"Không (BCS đại diện)":r.bf.noEv?"Không":"Có"}];
 const tqAll=t=>bcsRows(t).filter(r=>r.s.t=="sv"&&r.v&&!learning(r.v.st));
 function renderTq(){
   const t=T();if(!t)return;const all=tqAll(t).filter(r=>!isDone(r)),ks=[...new Set(all.map(r=>r.c.kk))].sort((a,b)=>a-b),sel=$("#tqk"),cur=sel.value;
@@ -881,7 +898,7 @@ function renderTq(){
   const q=norm($("#tqq").value.trim()),base=all.filter(r=>(!sel.value||r.c.kk==+sel.value)&&(!q||norm([r.c.ma,r.name,r.mssv,r.v.st,r.c.gv.ten,r.c.gv.email].join(" ")).includes(q))),L=tfApply("tq",base,TQCOLS);
   $("#tqn").innerHTML=`<b>${L.length}</b> / ${all.length} BCS`+tfNote("tq");$("#tqpg").innerHTML=pagerHTML("tq",L.length);
   $("#tqChips").innerHTML=all.length?ks.map(k=>`<span class="kchip">K${k}: <b>${all.filter(r=>r.c.kk==k).length}</b></span>`).join(""):"";
-  $("#tqt").innerHTML=tfHead("tq",TQCOLS,base)+"<tbody>"+(pageOf("tq",L).map(r=>`<tr><td>K${r.c.kk}</td><td>${esc(r.c.ma)}</td><td>${grpCell(r.c)}</td><td>${esc(r.pl)}</td><td class="nmw">${nameCell(r)}</td><td>${esc(r.mssv)}</td><td><span class="no">${esc(r.v.st)}</span></td><td>${esc(r.v.cls||"")}</td><td class="wrap2">${esc(r.c.gv.ten||"—")}</td><td>${esc(r.c.gv.email||"")}</td><td class="fixc">${fixBox(r)}</td></tr>`).join("")||`<tr><td colspan="11" class="mute">${db.students.length||t.snap?"Không còn BCS thôi học nào chưa xử lý.":"Chưa có DSSV để đối chiếu tình trạng học."}</td></tr>`)+"</tbody>";
+  $("#tqt").innerHTML=tfHead("tq",TQCOLS,base)+"<tbody>"+(pageOf("tq",L).map(r=>`<tr><td>K${r.c.kk}</td><td>${maCell(r)}</td><td>${grpCell(r.c)}</td><td>${esc(r.pl)}</td><td class="nmw">${nameCell(r)}</td><td>${esc(r.mssv)}</td><td><span class="no">${esc(r.v.st)}</span></td><td>${esc(r.v.cls||"")}</td><td class="wrap2">${esc(r.c.gv.ten||"—")}</td><td>${esc(r.c.gv.email||"")}</td><td class="fixc">${fixBox(r)}</td></tr>`).join("")||`<tr><td colspan="11" class="mute">${db.students.length||t.snap?"Không còn BCS thôi học nào chưa xử lý.":"Chưa có DSSV để đối chiếu tình trạng học."}</td></tr>`)+"</tbody>";
 }
 async function dlTq(){const t=T(),k=$("#tqk").value,L=tqAll(t).filter(r=>!k||r.c.kk==+k);download2(`BCS_thoi_hoc_${slug(t.name)}${k?"_K"+k:""}.xlsx`,await xlsxOut([{name:"BCS thôi học",rows:[["Khóa","Mã lớp","Tên lớp","Chức vụ","Họ và tên","MSSV","SĐT","Email","Tình trạng (DSSV)","Lớp (DSSV)","CVHT","Email CVHT","Đánh giá kỳ này","Lý do / ghi chú"],...L.map(r=>["K"+r.c.kk,r.c.ma,r.c.ten,r.pl,r.name,r.mssv,r.phone,r.email,r.v.st,r.v.cls||"",r.c.gv.ten||"",r.c.gv.email||"",r.bf.rep||r.bf.noEv?"Không":"Có",r.bf.why||""])]}]))}
 function renderK(n){
@@ -1053,7 +1070,11 @@ async function impK(n){
     else{const r=parseTable(await f.text()),hi=headIdx(r,["mã lớp","chức vụ","mssv"]);if(hi>=0)raw=r.slice(hi)}
     if(!raw)throw new Error('Không thấy dòng tiêu đề có "Mã lớp", "Chức vụ", "MSSV".');
     const h=raw[0].map(hn),iN=col(h,"họ và tên","họ tên"),iM=col(h,"mssv"),iP=col(h,"sđt","điện thoại","số điện thoại"),iE=h.indexOf("email"),iCv=h.indexOf("chức vụ"),iL=h.indexOf("mã lớp");let ch=0,same=0,skip=new Set();
-    raw.slice(1).forEach(r=>{const ma=String(r[iL]||"").trim();const c=t.classes[ma];if(!ma)return;if(!c||c.kk!=n){skip.add(ma);return}const cv=norm(r[iCv]||""),p=/pho/.test(cv)?"lp":/truong/.test(cv)?"lt":null;if(!p)return;
+    raw.slice(1).forEach(r=>{const ma=String(r[iL]||"").trim().toUpperCase();if(!ma)return;const cv=norm(r[iCv]||""),p=/pho/.test(cv)?"lp":/truong/.test(cv)?"lt":null;if(!p)return;let c=t.classes[ma];
+      /* file tải từ app ghi mã lớp thật của SV (DSSV): đưa về đúng suất đang giữ trong app, hoặc lớp chính nếu là lớp gộp SNTH */
+      const m=cleanId(String(r[iM]??"").trim());if(m){const hold=Object.values(t.classes).find(x=>x.kk==n&&x[p]&&x[p].t=="sv"&&x[p].mssv==m);if(hold)c=hold}
+      if(c&&c.kind=="gopbcs"&&c.host&&t.classes[c.host])c=t.classes[c.host];
+      if(!c||c.kk!=n){skip.add(ma);return}
       const ns=slotFrom(r[iN],r[iM],r[iP],iE>=0?r[iE]:"");if(slotDesc(ns)!==slotDesc(c[p])){t.log.push({at:Date.now(),kk:c.kk,ma:c.ma,ten:c.ten,pl:p=="lt"?"Lớp trưởng":"Lớp phó",from:slotDesc(c[p]),to:slotDesc(ns),reason:"Nhập file "+f.name});ch++}else same++;c[p]=ns});
     save();$("#kf"+n).value="";msg.textContent=`Đã nhập ${f.name}: ${ch} suất thay đổi (ghi vào lịch sử), ${same} suất giữ nguyên.`+(skip.size?` Bỏ qua ${skip.size} mã lớp không thuộc K${n} trong DS lớp.`:"");renderK(n)}
   catch(e){msg.textContent="Không đọc được file: "+(e.message||e)}
@@ -1074,7 +1095,7 @@ function ddData(){
   if(ty=="gr"){const L=t.groups.filter(g=>g.active&&inK(gKey(t,g))&&g.members.some(m=>t.classes[m]&&t.classes[m].kind!="none")).sort((a,b)=>gKey(t,a)-gKey(t,b)||nat(a.code,b.code));
     return{lab,head:["Khóa","Mã lớp ghép","Tên lớp ghép","CVHT","Email CVHT","Lớp thành viên"],rows:L.map(g=>["K"+gKey(t,g),g.code,g.name,g.gv||"",gEmail(t,g),g.members.join(", ")])}}
   if(ty=="s"){const L=bcsRows(t).filter(r=>inK(r.c.kk)&&f(r));
-    return{lab,head:["Khóa","Mã lớp","Lớp ghép","Tên lớp","Chức vụ","Họ và tên / ghi chú","MSSV","Tình trạng suất","CVHT","Email CVHT","Cảnh báo","Đánh giá kỳ này / lý do"],rows:L.map(r=>["K"+r.c.kk,r.c.ma,grpTxt(r.c),r.c.ten,r.pl,r.s.t=="sv"?r.name:r.desc,r.mssv,TLAB[r.s.t],r.c.gv.ten||"",r.c.gv.email||"",r.warn,r.s.t!="sv"?"":[r.bf.rep?"Không (BCS đại diện)":r.bf.noEv?"Không":"Có",r.bf.why||""].filter(Boolean).join(" · ")])}}
+    return{lab,head:["Khóa","Mã lớp","Lớp ghép","Tên lớp","Chức vụ","Họ và tên / ghi chú","MSSV","Tình trạng suất","CVHT","Email CVHT","Cảnh báo","Đánh giá kỳ này / lý do"],rows:L.map(r=>["K"+r.c.kk,r.sma,grpTxt(r.c),r.sten,r.pl,r.s.t=="sv"?r.name:r.desc,r.mssv,TLAB[r.s.t],r.c.gv.ten||"",r.c.gv.email||"",r.warn,r.s.t!="sv"?"":[r.bf.rep?"Không (BCS đại diện)":r.bf.noEv?"Không":"Có",r.bf.why||""].filter(Boolean).join(" · ")])}}
   const m=new Map();Object.values(t.classes).forEach(c=>{if(c.kind!="rieng"||!c.gv.ten||!inK(c.kk))return;const key=c.gv.ma||c.gv.ten;if(!m.has(key))m.set(key,{gv:c.gv,l:[]});m.get(key).l.push(c.ma)});
   return{lab,head:["Mã GV","Tên CVHT","Di động","Email","Số lớp CVHT","Các lớp"],rows:[...m.values()].sort((a,b)=>nat(a.gv.ten,b.gv.ten)).map(o=>[o.gv.ma||"",o.gv.ten,o.gv.dd||"",o.gv.email||"",o.l.length,o.l.join(", ")])};
 }
@@ -1132,7 +1153,7 @@ async function impEval(){
 }
 function evalModel(t){
   const c=cfg(t),P=pickRows(t),OV=t.evOv||{},gvEmail=new Map();Object.values(t.classes).forEach(x=>{if(x.gv.ten)gvEmail.set(norm(x.gv.ten),x.gv.email||"")});
-  const all=bcsRows(t).map(r=>{const o={kk:r.c.kk,mssv:r.mssv,ma:r.c.ma,p:r.p,cls:r.c,ten:r.c.ten,dv:r.c.dv||"",pl:r.pl,t:r.s.t,bf:r.bf,cvht:r.c.gv.ten||"",gk:r.c.gv.ten?(r.c.gv.ma||r.c.gv.ten):"?",gvE:r.c.gv.ten?(r.c.gv.email||""):"",e:null,f:null,ovK:[],miss:[],tb:null,xl:"",diff:false};
+  const all=bcsRows(t).map(r=>{const o={kk:r.c.kk,mssv:r.mssv,ma:r.c.ma,sma:r.sma,sten:r.sten,sdiff:r.sdiff,p:r.p,cls:r.c,ten:r.sten||r.c.ten,dv:r.sdv||r.c.dv||"",pl:r.pl,t:r.s.t,bf:r.bf,cvht:r.c.gv.ten||"",gk:r.c.gv.ten?(r.c.gv.ma||r.c.gv.ten):"?",gvE:r.c.gv.ten?(r.c.gv.email||""):"",e:null,f:null,ovK:[],miss:[],tb:null,xl:"",diff:false};
     if(r.s.t!="sv"||!r.mssv)return Object.assign(o,{kind:"nosv",name:r.s.t=="sv"?"(chưa nhập MSSV)":r.desc,st:r.s.t=="sv"?"Chưa nhập MSSV":r.desc});
     const f=P.get(r.mssv)||null,ov=OV[r.mssv],ovK=ov?COMP.map(([k])=>k).filter(k=>k in ov):[];
     let e=null;if(f||ovK.length){e=Object.assign({sv:"",gv:"",dsa:"",tb:"",xl:""},f||{});ovK.forEach(k=>e[k]=ov[k])}
@@ -1158,11 +1179,12 @@ function renderEval(){
   renderCfg(t);setTimeout(foldSync);
   if(!t.evals){["eK","eXl","eCv","eTb"].forEach(i=>$("#"+i).innerHTML="");["eCvn","eTn","eCpg","eTpg"].forEach(i=>$("#"+i).innerHTML="");return}
   const M=evalModel(t),R=M.rows,c=f=>R.filter(f).length,full=c(r=>!r.miss.length),gvMiss=c(r=>r.miss.includes("CVHT")),diff=c(r=>r.diff),SVr=M.all.filter(r=>r.kind!="nosv"),nNo=SVr.length-R.length,nRep=SVr.filter(r=>r.bf.rep).length;
+  renderMail(t,M);
   $("#eK").innerHTML=`<div class="kpi"><b>${SVr.length}</b>BCS là SV (SV)<small>BCS của học kỳ ${esc(t.name)}</small></div><div class="kpi"><b>${R.length}</b>BCS cần đánh giá (SV)<small>${nNo?`${SVr.length}${nRep?` − ${nRep} BCS đại diện`:""}${nNo-nRep?` − ${nNo-nRep} bỏ tick đánh giá`:""} · <button class="lnk" data-dd="all|noev">xem ai</button>`:`bằng BCS là SV, không ai bị loại`}</small></div><div class="kpi"><b>${full}</b>Đủ 3 điểm (SV)<small>đã tính Điểm TB, xếp loại</small></div><div class="kpi"><b>${R.length-full}</b>Còn thiếu điểm (SV)<small>thiếu ít nhất 1 trong 3 điểm</small></div><div class="kpi"><b>${diff}</b>Lệch với hệ thống (SV)<small>Điểm TB hoặc xếp loại khác file</small></div>`;
   const ks=[...new Set(SVr.map(r=>r.kk))].sort((a,b)=>a-b);
   const xls=M.c.xl.slice().sort((a,b)=>b.min-a.min).map(x=>x.label);
   $("#eXl").innerHTML=xls.length?`<div class="tw"><table>${TH(["Khóa",...xls.map(x=>"#"+x+" (SV)"),"#Chưa xếp loại (SV)","#BCS cần đánh giá (SV)"])}<tbody>${[...ks.map(k=>["K"+k,R.filter(r=>r.kk==k)]),["Tổng",R]].map(([l,L],i,a)=>`<tr${i==a.length-1?' class="tot"':""}><td>${l}</td>${xls.map(x=>`<td class="n"><b class="${xlCls(x)}">${L.filter(r=>r.xl==x).length}</b></td>`).join("")}<td class="n">${L.filter(r=>!r.xl).length}</td><td class="n">${L.length}</td></tr>`).join("")}</tbody></table></div><p class="mute note">Xếp loại do app tự tính theo cách tính ở trên. Chưa xếp loại = còn thiếu điểm.</p>`:'<p class="mute">Chưa có ngưỡng xếp loại. Thêm ở khung Cách tính.</p>';
-  renderEvalCv(M);renderEvalTb(M);setTimeout(foldSync);
+  renderEvalCv(M);if(!EVKEEP)renderEvalTb(M);else{$("#eOvAll").hidden=!Object.keys(t.evOv||{}).length||!!t.snap}setTimeout(foldSync);
 }
 const EV={cv:[],tb:[]};
 async function dlCvList(){const t=T();if(!EV.cv.length){alert("Danh sách đang trống.");return}download2(`Tien_do_CVHT_cham_BCS_${slug(t.name)}.xlsx`,await xlsxOut([{name:"CVHT",rows:[["CVHT","Email","TTV",$("#ecf").value=="miss"?"Mã lớp còn BCS chưa chấm":"Mã lớp","BCS cần chấm","Đã chấm","Chưa chấm"],...EV.cv.map(o=>[o.cv,o.email,cvTtv(o),cvMa(o).join(", "),o.n,o.ok,o.n-o.ok])]},{name:"BCS chưa được CVHT chấm",rows:[["CVHT","Email","TTV","Họ và tên","MSSV","Mã lớp"],...EV.cv.flatMap(o=>o.miss.map(x=>{const[a,b,c]=x.split(" · ");return[o.cv,o.email,cvTtv(o),a,b,c]}))]}]))}
@@ -1181,14 +1203,7 @@ function renderEvalCv(M){
   $("#eCv").innerHTML=tfHead("dc",C,base)+"<tbody>"+(pageOf("dc",L).map(o=>`<tr><td class="wrap2">${esc(o.cv)}${o.noGv?'<div class="cvf">Các lớp này chưa có CVHT trong Danh sách lớp &amp; CVHT</div>':""}</td><td class="emc">${esc(o.email).replace("@","<wbr>@")}</td><td class="tlist">${cvTtvL(o).map(x=>`<div>${esc(x)}</div>`).join("")}</td><td class="mlist">${cvMa(o).map(x=>`<div>${esc(x)}</div>`).join("")}</td><td class="n">${o.n}</td><td class="n">${o.ok}</td><td class="n">${o.n-o.ok?`<b class="no">${o.n-o.ok}</b>`:'<span class="ok">0</span>'}</td><td class="blist mute">${o.miss.map(x=>`<div>${esc(x)}</div>`).join("")}</td></tr>`).join("")||'<tr><td colspan="8" class="mute">Không có CVHT nào.</td></tr>')+"</tbody>";
   EV.cv=L;
 }
-function renderEvalTb(M){
-  const t=T();if(!t||!t.evals)return;M=M||evalModel(t);const q=$("#etq").value.trim(),f=$("#etf").value,all=M.all,ro=t.snap?" disabled":"";
-  const sv=k=>r=>r.e?pn(r.e[k]):null,ev=r=>r.kind=="ev";
-  const C=[{l:"Khóa",v:r=>"K"+r.kk},{l:"MSSV",v:r=>r.mssv},{l:"Họ và tên",v:r=>r.name},{l:"Mã lớp",v:r=>r.ma},{l:"Lớp ghép",v:r=>r.cls.grp||"Không"},{l:"Chức vụ",v:r=>r.pl},{l:"Điểm SV",num:1,v:r=>r.e?r.e.sv:"",sv:sv("sv")},{l:"Điểm CVHT",num:1,v:r=>r.e?r.e.gv:"",sv:sv("gv")},{l:"Điểm DSA",num:1,v:r=>r.e?r.e.dsa:"",sv:sv("dsa")},{l:"Điểm TB (tính)",num:1,v:r=>r.tb===null?"":r.tb,sv:r=>r.tb},{l:"Xếp loại (tính)",v:r=>r.xl},{l:"TB / Xếp loại hệ thống",v:r=>r.f?[r.f.tb,r.f.xl].filter(Boolean).join(" · "):""},{l:"CVHT",v:r=>r.cvht},{l:"Email CVHT",v:r=>r.gvE},{l:"Trạng thái",v:r=>r.st},{l:"Ghi chú",v:r=>[r.ovK.length?(r.f?"Đã sửa tay":"Nhập tay"):"",r.bf.why||""].filter(Boolean).join(" · ")}];
-  const F={need:ev,thieu:r=>ev(r)&&r.miss.length>0,sv:r=>ev(r)&&r.miss.includes("SV"),gv:r=>ev(r)&&r.miss.includes("CVHT"),dsa:r=>ev(r)&&r.miss.includes("DSA"),nf:r=>ev(r)&&!r.f,ok:r=>ev(r)&&!r.miss.length,diff:r=>r.diff,man:r=>r.ovK.length>0,noev:r=>r.kind=="noev",nosv:r=>r.kind=="nosv",all:()=>true};
-  const base=all.filter(r=>(F[f]||F.all)(r)&&(!q||norm([r.mssv,r.name,r.ma,r.cvht,r.gvE,r.bf.why||""].join(" ")).includes(norm(q)))),L=tfApply("dg",base,C);
-  $("#eTn").innerHTML=`<b>${L.length}</b> / ${all.length} suất · ${M.rows.length} BCS cần đánh giá`+tfNote("dg");EV.tb=L;$("#eTpg").innerHTML=pagerHTML("dg",L.length);
-  $("#eOvAll").hidden=!Object.keys(t.evOv||{}).length||!!t.snap;
+function evTr(r,ro){
   const sc=(r,k)=>{if(r.kind=="nosv")return'<span class="mute">—</span>';const v=r.e?r.e[k]:"";
     if(r.kind=="noev")return v===""?'<span class="mute">—</span>':`<span class="mute">${esc(v)}</span>`;
     const o=r.ovK.includes(k),tip=o?`Đã sửa tay. Điểm từ file: ${r.f?(r.f[k]===""?"trống":r.f[k]):"không có trong file"}`:"Bấm để sửa điểm (0 đến 5)";
@@ -1198,19 +1213,74 @@ function renderEvalTb(M){
     if(r.kind=="noev")return `<span class="mtag m-no">${r.bf.rep?"BCS đại diện":"Không đánh giá kỳ này"}</span>`;
     return !r.e?'<span class="mtag m-nf">Chưa có trong file</span>':r.miss.length?r.miss.map(k=>`<span class="mtag m-${k}">Thiếu điểm ${k}</span>`).join(""):'<span class="ok">Đủ 3 điểm</span>'};
   const gcc=r=>(r.ovK.length?`<span class="mtag m-man">${r.f?"Đã sửa tay":"Nhập tay"}</span>`+(ro?"":`<button class="rsb" data-screset="${esc(r.mssv)}" title="Bỏ điểm sửa tay, lấy lại điểm của file đã nạp">↺ Khôi phục điểm</button>`):"")+(r.bf.why?`<div class="whyt">${esc(r.bf.why)}</div>`:"");
-  $("#eTb").innerHTML=tfHead("dg",C,base)+"<tbody>"+(pageOf("dg",L).map(r=>`<tr${r.kind!="ev"?' class="dim"':""}><td>K${r.kk}</td><td>${esc(r.mssv)}</td><td${r.kind=="nosv"?' class="mute"':""}>${esc(r.name)}</td><td>${esc(r.ma)}</td><td>${grpCell(r.cls)}</td><td>${esc(r.pl)}</td><td class="n">${sc(r,"sv")}</td><td class="n">${sc(r,"gv")}</td><td class="n">${sc(r,"dsa")}</td><td class="n"><b>${r.tb===null?"":r.tb}</b></td><td><b class="${xlCls(r.xl)}">${esc(r.xl)}</b></td><td class="mute${r.diff?" difc":""}">${r.f?esc([r.f.tb,r.f.xl].filter(Boolean).join(" · ")):""}</td><td class="wrap2">${esc(r.cvht)}</td><td>${esc(r.gvE)}</td><td class="stc">${stc(r)}</td><td class="gcc">${gcc(r)}</td></tr>`).join("")||'<tr><td colspan="16" class="mute">Không có dòng nào.</td></tr>')+"</tbody>";
+  return `<tr data-ev="${esc(r.mssv)}"${r.kind!="ev"?' class="dim"':""}><td>K${r.kk}</td><td>${esc(r.mssv)}</td><td${r.kind=="nosv"?' class="mute"':""}>${esc(r.name)}</td><td>${esc(r.sma)}</td><td>${grpCell(r.cls)}</td><td>${esc(r.pl)}</td><td class="n">${sc(r,"sv")}</td><td class="n">${sc(r,"gv")}</td><td class="n">${sc(r,"dsa")}</td><td class="n"><b>${r.tb===null?"":r.tb}</b></td><td><b class="${xlCls(r.xl)}">${esc(r.xl)}</b></td><td class="mute${r.diff?" difc":""}">${r.f?esc([r.f.tb,r.f.xl].filter(Boolean).join(" · ")):""}</td><td class="wrap2">${esc(r.cvht)}</td><td>${esc(r.gvE)}</td><td class="stc">${stc(r)}</td><td class="gcc">${gcc(r)}</td></tr>`;
+}
+/* Sửa điểm tay: chỉ cập nhật đúng dòng đang sửa (điểm TB, xếp loại, trạng thái), không sắp xếp / lọc lại bảng để dòng không nhảy đi chỗ khác */
+function evPatchRow(t,m){
+  const M=evalModel(t),r=M.all.find(x=>x.mssv==m&&x.kind=="ev")||M.all.find(x=>x.mssv==m);const tr=document.querySelector(`#eTb tr[data-ev="${CSS.escape(m)}"]`);
+  if(r&&tr){const tmp=document.createElement("tbody");tmp.innerHTML=evTr(r,t.snap?" disabled":"");const nr=tmp.firstElementChild;
+    [...nr.cells].forEach((td,i)=>{const old=tr.cells[i];if(!old)return;const ni=td.querySelector("input[data-sc]"),oi=old.querySelector("input[data-sc]");
+      if(ni&&oi){oi.className=ni.className;oi.title=ni.title;if(document.activeElement!==oi)oi.value=ni.value;oi.defaultValue=ni.value}else old.innerHTML=td.innerHTML;old.className=td.className});
+    tr.classList.add("flash2");setTimeout(()=>tr.classList.remove("flash2"),900)}
+  EVKEEP=true;try{renderEval()}finally{EVKEEP=false}
+}
+let EVKEEP=false;
+function renderEvalTb(M){
+  const t=T();if(!t||!t.evals)return;M=M||evalModel(t);const q=$("#etq").value.trim(),f=$("#etf").value,all=M.all,ro=t.snap?" disabled":"";
+  const sv=k=>r=>r.e?pn(r.e[k]):null,ev=r=>r.kind=="ev";
+  const C=[{l:"Khóa",v:r=>"K"+r.kk},{l:"MSSV",v:r=>r.mssv},{l:"Họ và tên",v:r=>r.name},{l:"Mã lớp",v:r=>r.sma},{l:"Lớp ghép",v:r=>r.cls.grp||"Không"},{l:"Chức vụ",v:r=>r.pl},{l:"Điểm SV",num:1,v:r=>r.e?r.e.sv:"",sv:sv("sv")},{l:"Điểm CVHT",num:1,v:r=>r.e?r.e.gv:"",sv:sv("gv")},{l:"Điểm DSA",num:1,v:r=>r.e?r.e.dsa:"",sv:sv("dsa")},{l:"Điểm TB (tính)",num:1,v:r=>r.tb===null?"":r.tb,sv:r=>r.tb},{l:"Xếp loại (tính)",v:r=>r.xl},{l:"TB / Xếp loại hệ thống",v:r=>r.f?[r.f.tb,r.f.xl].filter(Boolean).join(" · "):""},{l:"CVHT",v:r=>r.cvht},{l:"Email CVHT",v:r=>r.gvE},{l:"Trạng thái",v:r=>r.st},{l:"Ghi chú",v:r=>[r.ovK.length?(r.f?"Đã sửa tay":"Nhập tay"):"",r.bf.why||""].filter(Boolean).join(" · ")}];
+  const F={need:ev,thieu:r=>ev(r)&&r.miss.length>0,sv:r=>ev(r)&&r.miss.includes("SV"),gv:r=>ev(r)&&r.miss.includes("CVHT"),dsa:r=>ev(r)&&r.miss.includes("DSA"),nf:r=>ev(r)&&!r.f,ok:r=>ev(r)&&!r.miss.length,diff:r=>r.diff,man:r=>r.ovK.length>0,noev:r=>r.kind=="noev",nosv:r=>r.kind=="nosv",all:()=>true};
+  const base=all.filter(r=>(F[f]||F.all)(r)&&(!q||norm([r.mssv,r.name,r.ma,r.cvht,r.gvE,r.bf.why||""].join(" ")).includes(norm(q)))),L=tfApply("dg",base,C);
+  $("#eTn").innerHTML=`<b>${L.length}</b> / ${all.length} suất · ${M.rows.length} BCS cần đánh giá`+tfNote("dg");EV.tb=L;$("#eTpg").innerHTML=pagerHTML("dg",L.length);
+  $("#eOvAll").hidden=!Object.keys(t.evOv||{}).length||!!t.snap;
+  $("#eTb").innerHTML=tfHead("dg",C,base)+"<tbody>"+(pageOf("dg",L).map(r=>evTr(r,ro)).join("")||'<tr><td colspan="16" class="mute">Không có dòng nào.</td></tr>')+"</tbody>";
 }
 const EVH=["Khóa","Mã lớp","Lớp ghép","Tên lớp","Chức vụ","MSSV","Họ và tên","Tình trạng suất","Đánh giá kỳ này","Điểm SV","Điểm CVHT","Điểm DSA","Điểm TB (tính)","Xếp loại (tính)","Điểm TB hệ thống","Xếp loại hệ thống","Điểm sửa tay","CVHT","Trạng thái","Lý do / ghi chú"];
-const evRow=r=>["K"+r.kk,r.ma,grpTxt(r.cls),r.ten,r.pl,r.mssv,r.name,r.kind=="nosv"?(TLAB[r.t]||r.st):r.bf.rep?"BCS đại diện":"Có BCS",r.kind=="nosv"?"":r.kind=="ev"?"Có":"Không",r.e?r.e.sv:"",r.e?r.e.gv:"",r.e?r.e.dsa:"",r.tb===null?"":r.tb,r.xl,r.f?r.f.tb:"",r.f?r.f.xl:"",r.ovK.map(k=>k=="gv"?"CVHT":k.toUpperCase()).join(", "),r.cvht,r.st,r.bf.why||""];
+const evRow=r=>["K"+r.kk,r.sma,grpTxt(r.cls),r.ten,r.pl,r.mssv,r.name,r.kind=="nosv"?(TLAB[r.t]||r.st):r.bf.rep?"BCS đại diện":"Có BCS",r.kind=="nosv"?"":r.kind=="ev"?"Có":"Không",r.e?r.e.sv:"",r.e?r.e.gv:"",r.e?r.e.dsa:"",r.tb===null?"":r.tb,r.xl,r.f?r.f.tb:"",r.f?r.f.xl:"",r.ovK.map(k=>k=="gv"?"CVHT":k.toUpperCase()).join(", "),r.cvht,r.st,r.bf.why||""];
 function scChange(el){const t=T();if(!t||t.snap)return;const[m,k]=el.dataset.sc.split("|"),raw=el.value.trim().replace(",",".");
   if(raw!==""&&(isNaN(+raw)||+raw<0||+raw>5)){alert("Điểm phải là số từ 0 đến 5.");el.value=el.defaultValue;return}
   const f=pickRows(t).get(m),fv=f?String(f[k]||"").trim():"",o=Object.assign({},(t.evOv||{})[m]);delete o.at;
   const same=raw===""?fv==="":pn(fv)!==null&&pn(fv)==+raw;if(same)delete o[k];else o[k]=raw===""?"":String(+raw);
   t.evOv=t.evOv||{};if(Object.keys(o).length)t.evOv[m]=Object.assign(o,{at:Date.now()});else delete t.evOv[m];save();
-  setTimeout(()=>{const a=document.activeElement,nk=a&&a.dataset?a.dataset.sc:null;renderEval();if(nk){const n=[...document.querySelectorAll("[data-sc]")].find(x=>x.dataset.sc==nk);if(n){n.focus();n.select()}}},0)}
+  el.value=raw===""?"":String(+raw);el.defaultValue=el.value;evPatchRow(t,m)}
 async function dlEval(){const t=T();if(!t.evals){alert("Chưa nạp dữ liệu đánh giá.");return}const M=evalModel(t);download2(`Danh_gia_BCS_${slug(t.name)}.xlsx`,await xlsxOut([
   {name:"Kết quả đánh giá",rows:[EVH,...M.all.map(evRow)]},
   {name:"CVHT chưa đánh giá",rows:[["CVHT","Email","TTV","Mã lớp còn BCS chưa chấm","BCS cần đánh giá","Đã đánh giá","Chưa đánh giá","BCS chưa được đánh giá"],...cvRows(M).filter(o=>o.ok<o.n).map(o=>(o.mm=true,o)).map(o=>[o.cv,o.email,cvTtv(o),cvMa(o).join(", "),o.n,o.ok,o.n-o.ok,o.miss.join("; ")])]}]))}
+/* ---- email nhắc BCS thiếu điểm ---- */
+const MAILDEF={from:"",han:"",tpl:{
+ sv:{su:"Đánh giá Ban cán sự {hocky} - Trường hợp chưa có điểm SV đánh giá",body:"Thân chào em,\n\nHiện tại, bộ phận quản lý Ban cán sự đang chưa ghi nhận điểm đánh giá của Sinh viên thuộc lớp đối với em (điểm đang ở **mức 0 và đang thấp điểm**). Vì vậy, em chủ động thông tin với lớp để thực hiện đánh giá để có điểm nhé.\n\nTrường hợp bị lỗi hoặc khác, em phản hồi trực tiếp về email này.\n\n**Thời gian thực hiện: Đến {hanchot}.**\n\nCác bạn chú ý và thực hiện nhé, để đảm bảo quyền lợi cho bản thân.\n\nThân mến."},
+ gv:{su:"Đánh giá Ban cán sự {hocky} - Trường hợp CVHT chưa đánh giá",body:"Thân chào em,\n\nHiện tại, bộ phận quản lý Ban cán sự đang chưa ghi nhận điểm đánh giá của CVHT đánh giá đối với em (điểm đang ở **mức 0**). Vì vậy, em chủ động liên hệ với CVHT được đánh giá nhé.\n\nTrường hợp bị lỗi hoặc CVHT đã thực hiện đánh giá, em phản hồi trực tiếp về email này để bộ phận Ban cán sự kiểm tra lại nhé.\n\n**Thời gian thực hiện: Đến {hanchot}.**\n\nCác bạn chú ý và chủ động liên hệ để được ghi nhận quyền lợi của Ban cán sự nhé.\n\nThân mến."}},sent:[]};
+const MK={sv:["SV","Thiếu điểm SV đánh giá","nhắc BCS chủ động thông tin với lớp"],gv:["CVHT","Thiếu điểm CVHT đánh giá","nhắc BCS liên hệ CVHT"]};
+const MBATCH=450;
+function mailCfg(t){if(!t.mail){const prev=db.terms.filter(x=>x!==t&&x.mail).sort((a,b)=>b.created-a.created)[0];t.mail=JSON.parse(JSON.stringify(prev?Object.assign({},prev.mail,{sent:[],han:""}):MAILDEF))}return t.mail}
+function mailTargets(t,k,M){M=M||evalModel(t);const em=new Map();bcsRows(t).forEach(r=>{if(r.s.t=="sv"&&r.mssv)em.set(r.mssv,r.email||(svOf(t,r.mssv)||{}).email||"")});
+  const lo=k=="sv"?svLow(t):0,low=r=>k=="sv"&&lo>0&&r.e&&has(r.e.sv)&&pn(r.e.sv)<lo;
+  return M.rows.filter(r=>r.miss.includes(MK[k][0])||low(r)).sort(qOrd).map(r=>Object.assign({},r,{email:(em.get(r.mssv)||"").trim(),why:r.miss.includes(MK[k][0])?`Chưa có điểm ${MK[k][0]}`:`Điểm SV thấp (${r.e.sv} < ${lo})`}))}
+const svLow=t=>{const v=mailCfg(t).svLow;return v===undefined||v===null||v===""?3:+v};
+const mFill=(t,x)=>String(x||"").replace(/\{hocky\}/g,t.name).replace(/\{hanchot\}/g,mailCfg(t).han||"…").replace(/\{ky\}/g,t.name);
+const mHtml=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const mPlain=x=>String(x).replace(/\*\*(.+?)\*\*/g,"$1");
+function mailBatches(L){const E=[...new Set(L.map(r=>r.email).filter(Boolean))],B=[];for(let i=0;i<E.length;i+=MBATCH)B.push(E.slice(i,i+MBATCH));return{E,B}}
+const GMAX=6000;
+function gmailPop(t,k,bcc){const c=mailCfg(t),tp=c.tpl[k],m="mailto:?"+(bcc&&bcc.length?"bcc="+bcc.join(",")+"&":"")+"subject="+encodeURIComponent(mFill(t,tp.su))+"&body="+encodeURIComponent(mPlain(mFill(t,tp.body)));return "https://mail.google.com/mail/?"+(c.from?"authuser="+encodeURIComponent(c.from)+"&":"")+"extsrc=mailto&url="+encodeURIComponent(m)}
+function gmailLinks(t,k,E){const pop=(mailCfg(t).mode||"full")=="pop",mk=b=>pop?gmailPop(t,k,b):gmailUrl(t,k)+"&bcc="+encodeURIComponent(b.join(",")),out=[];let cur=[];
+  E.forEach(e=>{const nx=cur.concat(e);if(cur.length&&mk(nx).length>GMAX){out.push(cur);cur=[e]}else cur=nx});if(cur.length)out.push(cur);return out.map(b=>({n:b.length,url:mk(b)}))}
+function gmailUrl(t,k,bcc){const c=mailCfg(t),tp=c.tpl[k],q=new URLSearchParams({view:"cm",fs:"1",su:mFill(t,tp.su),body:mPlain(mFill(t,tp.body))});if(c.from)q.set("authuser",c.from);let u="https://mail.google.com/mail/?"+q;if(bcc&&(u.length+bcc.join(",").length)<7500)u+="&bcc="+encodeURIComponent(bcc.join(","));return u}
+function renderMail(t,M){
+  const box=$("#eMail");if(!box)return;const c=mailCfg(t),ro=t.snap?" disabled":"";
+  box.innerHTML=`<div class="mrow"><label>Hạn chót <input id="mHan" value="${esc(c.han)}" placeholder="Ví dụ: 12g00 ngày 31/5/2026"${ro}></label><label>Gửi từ tài khoản Gmail <input id="mFrom" value="${esc(c.from)}" placeholder="Để trống = tài khoản đang đăng nhập (ví dụ dsa@ueh.edu.vn)"${ro}></label></div>
+  <div class="qcfg">${["sv","gv"].map(k=>{const L=mailTargets(t,k,M),{E,B}=mailBatches(L),noE=L.filter(r=>!r.email).length,tp=c.tpl[k],last=(c.sent||[]).filter(x=>x.k==k).slice(-1)[0];
+    const nLow=L.filter(r=>r.why.startsWith("Điểm SV thấp")).length;return `<div class="qpan"><h4>${k=="sv"?"Thiếu hoặc thấp điểm SV đánh giá":"Thiếu điểm CVHT đánh giá"}</h4>
+    <div class="mbody"><div class="mtop"><div class="mstat"><b>${L.length}</b> BCS cần nhắc${noE?` · <span class="no">${noE} chưa có email</span>`:""}</div>${k=="sv"?`<label class="mlow" title="${L.length-nLow} chưa có điểm SV · ${nLow} có điểm SV dưới ngưỡng. Để 0 nếu chỉ nhắc người chưa có điểm.">Điểm SV dưới <input id="mLow" type="text" inputmode="decimal" value="${String(svLow(t)).replace(".",",")}"${ro}></label>`:""}</div>
+    <label>Tiêu đề</label><input data-mt="${k}|su" value="${esc(tp.su)}"${ro}>
+    <label>Nội dung <span class="mute">(dùng **chữ** để in đậm; {hocky}, {hanchot} tự điền)</span></label><textarea data-mt="${k}|body" rows="9"${ro}>${esc(tp.body)}</textarea>
+    <details class="mprev"><summary>Xem trước thư</summary><div class="mpv"><b>${esc(mFill(t,tp.su))}</b><hr>${mHtml(mFill(t,tp.body))}</div></details>
+    <div class="mact">${L.length?(()=>{const one=gmailUrl(t,k);return `<div class="mlinks"><a class="btnl big" target="_blank" rel="noopener" data-mall="${k}" href="${esc(one)}">Mở thư gửi tất cả<small>${E.length} người nhận</small></a></div>
+    <div class="mhow">Bấm nút trên: app <b>tự sao chép đủ ${E.length} email</b> và mở Gmail với tiêu đề, nội dung soạn sẵn. Trong Gmail bấm <b>Bcc</b> → <b>Ctrl + V</b> là xong, tất cả nằm trong <b>một thư</b>.${E.length>500?` <span class="no">Lưu ý: Gmail thường giới hạn khoảng 500 người nhận mỗi thư (tài khoản trường có thể cao hơn). Nếu Gmail báo lỗi khi gửi, tải danh sách người nhận và chia làm 2 thư.</span>`:""}</div>
+    <div class="mbatch"><button class="g" data-mdl="${k}">Tải danh sách người nhận</button></div>`})():'<span class="ok">Không còn BCS nào cần nhắc.</span>'}</div><div class="msg" id="mMsg${k}"></div></div></div>`}).join("")}</div>
+  <p class="mute note">Sửa nội dung cho ổn rồi bấm <b>Mở thư gửi tất cả</b>. Chữ in đậm không truyền qua đường link được (Gmail nhận chữ thường). Chữ ký lấy theo chữ ký mặc định đã cài trong Gmail.</p>`;
+}
+async function copyRich(html,plain){try{await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([plain],{type:"text/plain"})})]);return true}catch(e){try{await navigator.clipboard.writeText(plain);return true}catch(e2){const a=document.createElement("textarea");a.value=plain;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();return true}}}
 async function mailCv(){const M=evalModel(T()),L=[...new Set(cvRows(M).filter(o=>o.ok<o.n&&o.email).map(o=>o.email))];if(!L.length){alert("Không có email CVHT nào cần nhắc.");return}
   const txt=L.join("; ");try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}$("#eCmsg").textContent=`Đã sao chép ${L.length} email CVHT còn BCS chưa đánh giá.`}
 function cfgChange(el){const t=T();if(!t||t.snap)return false;const c=cfg(t);
@@ -1220,13 +1290,27 @@ function cfgChange(el){const t=T();if(!t||t.snap)return false;const c=cfg(t);
 
 
 /* ---- khung thu gọn cho phần ít dùng ---- */
-const FSUM={fEImp:()=>{const t=T();return t&&t.evals?"Đang dùng: "+t.evals.src:""},fECfg:()=>{const t=T();return t?"Trung bình 3 điểm, thang Bảng 2.1":""},lUp:()=>{const t=T();return t?Object.keys(t.classes).length+" lớp":""},gImp:()=>{const t=T();return t&&t.groups.length?t.groups.length+" lớp ghép":""},fDssv:()=>db.students.length?db.students.length+" SV":"",fSz:()=>{const t=T();return t&&t.sizes?"Đang dùng: "+t.sizes.src:""},fHExp:()=>{const t=T(),A=t&&stats(t).get("all");return A?`${A.pick} lớp pick − ${A.gop} gộp SNTH = ${A.bcsL} lớp BCS · ${A.sv} SV`:""},fCExp:()=>{const t=T(),A=t&&stats(t).get("all");return A?`${A.bcsL} lớp BCS − ${A.chung} gộp do ít SV = ${A.adv} lớp CVHT · ${A.gv.size} giảng viên`:""}};
+const FSUM={fEImp:()=>{const t=T();return t&&t.evals?"Đang dùng: "+t.evals.src:""},fECfg:()=>{const t=T();return t?"Trung bình 3 điểm, thang Bảng 2.1":""},lUp:()=>{const t=T();return t?Object.keys(t.classes).length+" lớp":""},gImp:()=>{const t=T();return t&&t.groups.length?t.groups.length+" lớp ghép":""},fDssv:()=>db.students.length?db.students.length+" SV":"",fSz:()=>{const t=T();return t&&t.sizes?"Đang dùng: "+t.sizes.src:""},fEMail:()=>{const t=T();if(!t||!t.evals)return"";const M=evalModel(t);return `Thiếu / thấp điểm SV: ${mailTargets(t,"sv",M).length} BCS · Thiếu điểm CVHT: ${mailTargets(t,"gv",M).length} BCS`},fHExp:()=>{const t=T(),A=t&&stats(t).get("all");return A?`${A.pick} lớp pick − ${A.gop} gộp SNTH = ${A.bcsL} lớp BCS · ${A.sv} SV`:""},fCExp:()=>{const t=T(),A=t&&stats(t).get("all");return A?`${A.bcsL} lớp BCS − ${A.chung} gộp do ít SV = ${A.adv} lớp CVHT · ${A.gv.size} giảng viên`:""}};
 const fHas={fEImp:()=>{const t=T();return!!(t&&t.evals)},lUp:()=>{const t=T();return!!(t&&Object.keys(t.classes).length)},gImp:()=>{const t=T();return!!(t&&t.groups.some(g=>g.src=="file"))},fDssv:()=>db.students.length>0,fSz:()=>{const t=T();return!!(t&&t.sizes)}};
 function foldPref(id){try{return localStorage.getItem("bcs-fold-"+id)}catch(e){return null}}
 function foldSync(){document.querySelectorAll(".card.fold").forEach(c=>{const h=c.querySelector(":scope>h2");if(!h)return;let b=h.querySelector(".foldb"),sm=h.querySelector(".fsum");
   if(!b){sm=document.createElement("span");sm.className="fsum";b=document.createElement("button");b.className="foldb";b.dataset.fold=c.id;h.append(sm,b)}
   const p=foldPref(c.id),d=c.dataset.fd,f=p!==null?p=="1":d=="1"?true:d=="auto"?!!(fHas[c.id]&&fHas[c.id]()):false;
   c.classList.toggle("folded",f);b.textContent=f?"Mở rộng ▾":"Thu gọn ▴";sm.textContent=f&&FSUM[c.id]?FSUM[c.id]():""})}
+
+/* ---- chuyển các trường hợp đã xử lý của kỳ trước sang kỳ này để xem lại ---- */
+function carryFrom(src){return{src:src.name,srcId:src.id,at:Date.now(),done:{},items:bcsRows(src).filter(r=>rvCat(r)&&isDone(r)).map(r=>({key:r.c.ma+"|"+r.p,kk:r.c.kk,ma:r.c.ma,p:r.p,pl:r.pl,mssv:r.mssv,name:r.name,warn:r.warn,why:r.bf.why||"",noEv:!!r.bf.noEv,rep:!!r.bf.rep}))}}
+const carryPend=t=>t&&t.carry?t.carry.items.filter(x=>!t.carry.done[x.key+"|"+x.mssv]).length:0;
+function renderCarry(t){
+  const box=$("#cyBox");if(!box)return;const C=t.carry,others=db.terms.filter(x=>x!==t);
+  if(!C){box.innerHTML=`<div class="card"><h2>Trường hợp cần xem lại từ kỳ trước</h2><p class="mute" style="margin-top:0">Khi tạo học kỳ mới bằng cách sao chép từ kỳ trước, các suất đã ghi lý do ở khung <b>Đã xử lý</b> của kỳ trước sẽ tự chuyển sang đây để kiểm tra lại.</p>${others.length&&!t.snap?`<div class="bar"><select id="cySrc" style="max-width:240px">${others.slice().reverse().map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select><button class="g" id="cyGet">Lấy các trường hợp đã xử lý từ kỳ này</button></div>`:""}</div>`;return}
+  const rows=bcsRows(t),by=new Map(rows.map(r=>[r.c.ma+"|"+r.p,r])),f=$("#cyf")?$("#cyf").value:"pend",ro=!!t.snap;
+  const L=C.items.map(x=>{const r=by.get(x.key),d=C.done[x.key+"|"+x.mssv];let now,tone;if(!r){now="Lớp không còn trong học kỳ này";tone="no"}else if(r.s.t!="sv"||r.mssv!=x.mssv){now=`Đã đổi BCS: ${r.s.t=="sv"?(r.name||"")+" · "+r.mssv:r.desc}`;tone="ok"}else if(r.wa.length){now=`Vẫn còn: ${r.warn}`;tone="no"}else{now="Hết cảnh báo";tone="ok"}return Object.assign({},x,{r,d,now,tone})}).filter(x=>f=="all"||(f=="done"?x.d:!x.d));
+  const n=carryPend(t);
+  box.innerHTML=`<div class="card cyc"><h2>Trường hợp cần xem lại từ kỳ trước <span class="cyn">${n?`${n} chưa xem`:"đã xem hết"}</span></h2><p class="mute" style="margin-top:0">Chuyển từ khung <b>Đã xử lý</b> của học kỳ <b>${esc(C.src)}</b>. Xem lý do kỳ trước và hiện trạng kỳ này, cập nhật BCS bằng nút con mắt nếu cần, rồi bấm <b>Đã xem</b>. Hết mục chưa xem thì dấu <b>!</b> trên tab sẽ tắt.</p>
+  <div class="bar"><select id="cyf" style="max-width:200px"><option value="pend"${f=="pend"?" selected":""}>Chưa xem (${n})</option><option value="done"${f=="done"?" selected":""}>Đã xem (${C.items.length-n})</option><option value="all"${f=="all"?" selected":""}>Tất cả (${C.items.length})</option></select>${ro?"":'<button class="x" id="cyClr">Xóa danh sách này</button>'}</div>
+  <div class="tw"><table><thead><tr><th>Khóa</th><th>Mã lớp</th><th>Chức vụ</th><th>BCS kỳ trước</th><th>Cảnh báo kỳ trước</th><th>Lý do đã ghi</th><th>Hiện trạng kỳ này</th><th></th></tr></thead><tbody>${L.map(x=>`<tr${x.d?' class="up-dno"':""}><td>K${x.kk}</td><td>${esc(x.ma)}</td><td>${esc(x.pl)}</td><td class="wrap2"><b>${esc(x.name)}</b> · ${esc(x.mssv)}</td><td class="wrap wmx">${warnSp(x.warn)}</td><td class="wrap upn">${esc(x.why)}${x.rep?"<div>BCS đại diện</div>":x.noEv?"<div>Không đánh giá kỳ trước</div>":""}</td><td class="wrap"><span class="${x.tone}">${esc(x.now)}</span></td><td class="upa">${x.r?eyeB(x.ma):""} ${ro?"":x.d?`<button class="lnk" data-cyu="${esc(x.key+"|"+x.mssv)}">Hoàn tác</button>`:`<button class="b upb" data-cyok="${esc(x.key+"|"+x.mssv)}">Đã xem</button>`}</td></tr>`).join("")||'<tr><td colspan="8" class="mute">Không có mục nào.</td></tr>'}</tbody></table></div></div>`;
+}
 
 /* ---- cập nhật BCS từ danh sách xuất trên web trường ---- */
 const roleOf=(ten,ma)=>{const n=norm(ten||""),m=norm(ma||"");if(n=="lop truong"||(!n&&/(^|[^a-z])lt([^a-z]|$)|truong/.test(m)))return["lt",2];if(n=="lop pho"||(!n&&/(^|[^a-z])lp([^a-z]|$)|pho/.test(m)))return["lp",2];if(n.startsWith("lop truong"))return["lt",1];if(n.startsWith("lop pho"))return["lp",1];return[null,0]};
@@ -1269,7 +1353,7 @@ const curTxt=s=>!s?"":s.t=="sv"?`${s.name||"(chưa có tên)"}${s.mssv?" · "+s.
 const UPC=[{l:"Khóa",v:o=>o.c?"K"+o.c.kk:""},{l:"Mã lớp",v:o=>o.c?o.c.ma:o.f.ma},{l:"Lớp ghép",v:o=>o.c&&o.c.grp||"Không"},{l:"Chức vụ",v:o=>o.pl},{l:"BCS hiện tại (app)",v:o=>curTxt(o.cur)},{l:"BCS theo web trường",v:o=>o.f?`${o.f.ten} · ${o.f.mssv}`:""},{l:"Thay đổi",v:o=>UPST[o.st][0]},{l:"Ghi chú",v:o=>[o.why||"",...o.notes].filter(Boolean).join("; ")},{l:"Quyết định",v:o=>o.dec=="ok"?"Đã cập nhật":o.dec=="no"?"Đã từ chối":(o.st=="chg"||o.st=="swap"||o.st=="add")?"Chờ duyệt":""}];
 const upPending=o=>!o.dec&&(o.st=="chg"||o.st=="swap"||o.st=="add");
 function renderUp(){
-  const t=T();if(!t)return;const ro=!!t.snap;$("#upBox").hidden=ro;const M=upModel(t);
+  const t=T();if(!t)return;renderCarry(t);const ro=!!t.snap;$("#upBox").hidden=ro;const M=upModel(t);
   if(!M){["upInfo","upK","upT","upPg","upN"].forEach(i=>$("#"+i).innerHTML="");$("#upInfo").innerHTML='<span class="mute">Chưa tải danh sách BCS từ web trường.</span>';return}
   const U=t.upd;$("#upInfo").innerHTML=`Đang đối chiếu file <b>${esc(U.src)}</b> (${U.rows.length} dòng), tải lúc ${dtstr(U.at)}.`+(M.terms.length>1?` Năm học / học kỳ: <select id="upSel" style="max-width:240px;display:inline-block;margin-left:6px"><option value="">Tất cả (${M.terms.length})</option>${M.terms.map(x=>`<option${x==M.sel?" selected":""}>${esc(x)}</option>`).join("")}</select>`:M.terms.length?` Năm học / học kỳ: <b>${esc(M.terms[0])}</b>.`:"")+(M.ended?` <span class="mute">Bỏ qua ${M.ended} dòng đã kết thúc nhiệm kỳ.</span>`:"")+(M.cvOther.size?` <span class="mute">Bỏ qua chức vụ khác: ${[...M.cvOther].map(([k,n])=>`${esc(k)} (${n})`).join(", ")}.</span>`:"")+(ro?"":' <button class="x" id="upClr">Xóa file đối chiếu</button>');
   const A=M.rows,c=f=>A.filter(f).length,f=$("#upf").value,q=norm($("#upq").value.trim());
@@ -1306,18 +1390,18 @@ const qOrd=(a,b)=>a.kk-b.kk||nat(a.ma,b.ma)||(a.p=="lt"?0:1)-(b.p=="lt"?0:1);
 function qRows(t,all){const M=evalModel(t);return (all?M.all:M.rows).slice().sort(qOrd).map(r=>{const v=r.mssv?svOf(t,r.mssv)||{}:{};return Object.assign(r,{cccd:v.cccd||"",kq:r.kind=="nosv"?(TLAB[r.t]||r.st):r.kind=="noev"?r.st:r.tb===null?(!r.e?"Chưa có điểm":"Chưa đủ điểm"):r.xl,xk:r.kind=="ev"&&r.tb!==null?xlKey(r.xl):""})})}
 function payRows(t){const c=payCfg(t);return qRows(t).filter(r=>r.xk=="tot"||r.xk=="ht").map(r=>{const hs=+c.hs[r.xk]||0,gia=+c.gia[r.p]||0;return Object.assign(r,{hs,gia,tien:hs*gia})})}
 const pScore=v=>{const n=pn(v);return n===null?"":n};
-const QTC=[{l:"STT"},{l:"MSSV",v:r=>r.mssv},{l:"Họ và tên",v:r=>r.name},{l:"Mã lớp",v:r=>r.ma},{l:"TTV - Khoa/viện",v:r=>r.dv},{l:"Chức vụ",v:r=>r.pl},{l:"Điểm SV đánh giá",num:1,v:r=>r.e?r.e.sv:"",sv:r=>r.e?pn(r.e.sv):null},{l:"Điểm CVHT đánh giá",num:1,v:r=>r.e?r.e.gv:"",sv:r=>r.e?pn(r.e.gv):null},{l:"Điểm DSA đánh giá",num:1,v:r=>r.e?r.e.dsa:"",sv:r=>r.e?pn(r.e.dsa):null},{l:"Điểm TB đánh giá",num:1,v:r=>r.tb===null?"":r.tb,sv:r=>r.tb},{l:"Kết quả đánh giá",v:r=>r.kq}];
+const QTC=[{l:"STT"},{l:"MSSV",v:r=>r.mssv},{l:"Họ và tên",v:r=>r.name},{l:"Mã lớp",v:r=>r.sma},{l:"TTV - Khoa/viện",v:r=>r.dv},{l:"Chức vụ",v:r=>r.pl},{l:"Điểm SV đánh giá",num:1,v:r=>r.e?r.e.sv:"",sv:r=>r.e?pn(r.e.sv):null},{l:"Điểm CVHT đánh giá",num:1,v:r=>r.e?r.e.gv:"",sv:r=>r.e?pn(r.e.gv):null},{l:"Điểm DSA đánh giá",num:1,v:r=>r.e?r.e.dsa:"",sv:r=>r.e?pn(r.e.dsa):null},{l:"Điểm TB đánh giá",num:1,v:r=>r.tb===null?"":r.tb,sv:r=>r.tb},{l:"Kết quả đánh giá",v:r=>r.kq}];
 function qNoData(t,el){if(t.evals)return false;el.innerHTML=`<div class="banner">Học kỳ ${esc(t.name)} chưa nạp kết quả đánh giá. Vào học kỳ, tab <b>Đánh giá</b> để nạp file đánh giá trước. <button class="g" data-act="backterm">Về học kỳ</button></div>`;return true}
 function renderQt(){
   const t=T();if(!t)return;["qtK","qtT","qtPg","qtN"].forEach(i=>$("#"+i).innerHTML="");if(qNoData(t,$("#qtBan")))return;$("#qtBan").innerHTML="";
   const all=qRows(t,1),evs=all.filter(r=>r.kind=="ev"),n=k=>all.filter(r=>r.xk==k).length,nd=evs.filter(r=>r.tb===null).length,nNo=all.filter(r=>r.kind=="noev").length,nSv=all.filter(r=>r.kind=="nosv").length,f=$("#qtf").value,q=norm($("#qtq").value.trim());
   const xls=cfg(t).xl.slice().sort((a,b)=>b.min-a.min).map(x=>x.label);
   $("#qtK").innerHTML=`<div class="kpi"><b>${all.length}</b>Tổng suất BCS (suất)<small>${evs.length} cần đánh giá · ${nNo} không đánh giá · ${nSv} không có SV</small></div><div class="kpi"><b class="xl-tot">${n("tot")}</b>Hoàn thành tốt (SV)</div><div class="kpi"><b class="xl-ht">${n("ht")}</b>Hoàn thành (SV)</div><div class="kpi"><b class="xl-cht">${n("cht")}</b>Chưa hoàn thành (SV)${xls.length>3?`<small>${xls.filter(x=>xlKey(x)=="cht").map(x=>`${esc(x)}: ${all.filter(r=>r.xl==x&&r.tb!==null).length}`).join(" · ")}</small>`:""}</div><div class="kpi"><b>${nd}</b>Chưa đủ điểm (SV)<small>chưa có kết quả</small></div>`;
-  const base=all.filter(r=>(!f||(f=="nd"?r.kind=="ev"&&r.tb===null:f=="need"?r.kind=="ev":f=="noev"?r.kind=="noev":f=="nosv"?r.kind=="nosv":r.xk==f))&&(!q||norm([r.mssv,r.name,r.ma,r.dv,r.kq].join(" ")).includes(q))),L=tfApply("qt",base,QTC);
+  const base=all.filter(r=>(!f||(f=="nd"?r.kind=="ev"&&r.tb===null:f=="need"?r.kind=="ev":f=="noev"?r.kind=="noev":f=="nosv"?r.kind=="nosv":r.xk==f))&&(!q||norm([r.mssv,r.name,r.ma,r.sma,r.dv,r.kq].join(" ")).includes(q))),L=tfApply("qt",base,QTC);
   $("#qtN").innerHTML=`<b>${L.length}</b> / ${all.length} suất · ${evs.length} BCS cần đánh giá`+tfNote("qt");$("#qtPg").innerHTML=pagerHTML("qt",L.length);const st=((pg.qt||1)-1)*psz;
-  $("#qtT").innerHTML=tfHead("qt",QTC,base)+"<tbody>"+(pageOf("qt",L).map((r,i)=>`<tr${r.kind!="ev"?' class="dim"':""}><td class="n">${st+i+1}</td><td>${esc(r.mssv)}</td><td${r.kind=="nosv"?' class="mute"':""}>${esc(r.name)}</td><td>${esc(r.ma)}</td><td class="wrap2">${esc(r.dv)}</td><td>${esc(r.pl)}</td><td class="n">${esc(r.e?r.e.sv:"")}</td><td class="n">${esc(r.e?r.e.gv:"")}</td><td class="n">${esc(r.e?r.e.dsa:"")}</td><td class="n"><b>${r.tb===null?"":r.tb}</b></td><td>${r.kind=="ev"?`<b class="${xlCls(r.kq)}">${esc(r.kq)}</b>`:`<span class="mute">${esc(r.kq)}</span>`}</td></tr>`).join("")||'<tr><td colspan="11" class="mute">Không có dòng nào.</td></tr>')+"</tbody>";
+  $("#qtT").innerHTML=tfHead("qt",QTC,base)+"<tbody>"+(pageOf("qt",L).map((r,i)=>`<tr${r.kind!="ev"?' class="dim"':""}><td class="n">${st+i+1}</td><td>${esc(r.mssv)}</td><td${r.kind=="nosv"?' class="mute"':""}>${esc(r.name)}</td><td>${esc(r.sma)}</td><td class="wrap2">${esc(r.dv)}</td><td>${esc(r.pl)}</td><td class="n">${esc(r.e?r.e.sv:"")}</td><td class="n">${esc(r.e?r.e.gv:"")}</td><td class="n">${esc(r.e?r.e.dsa:"")}</td><td class="n"><b>${r.tb===null?"":r.tb}</b></td><td>${r.kind=="ev"?`<b class="${xlCls(r.kq)}">${esc(r.kq)}</b>`:`<span class="mute">${esc(r.kq)}</span>`}</td></tr>`).join("")||'<tr><td colspan="11" class="mute">Không có dòng nào.</td></tr>')+"</tbody>";
 }
-const QPC=[{l:"STT"},{l:"CCCD/CMND",v:r=>r.cccd},{l:"MSSV",v:r=>r.mssv},{l:"Họ và tên",v:r=>r.name},{l:"Mã lớp",v:r=>r.ma},{l:"TTV - Khoa/viện",v:r=>r.dv},{l:"Chức vụ",v:r=>r.pl},{l:"Kết quả đánh giá",v:r=>r.kq},{l:"Hệ số",num:1,v:r=>r.hs,sv:r=>r.hs},{l:"Đơn giá",num:1,v:r=>r.gia,sv:r=>r.gia},{l:"Số tiền",num:1,v:r=>r.tien,sv:r=>r.tien}];
+const QPC=[{l:"STT"},{l:"CCCD/CMND",v:r=>r.cccd},{l:"MSSV",v:r=>r.mssv},{l:"Họ và tên",v:r=>r.name},{l:"Mã lớp",v:r=>r.sma},{l:"TTV - Khoa/viện",v:r=>r.dv},{l:"Chức vụ",v:r=>r.pl},{l:"Kết quả đánh giá",v:r=>r.kq},{l:"Hệ số",num:1,v:r=>r.hs,sv:r=>r.hs},{l:"Đơn giá",num:1,v:r=>r.gia,sv:r=>r.gia},{l:"Số tiền",num:1,v:r=>r.tien,sv:r=>r.tien}];
 function renderQp(){
   const t=T();if(!t)return;const c=payCfg(t),ro=t.snap?" disabled":"";
   const XLS=[["tot","Hoàn thành tốt"],["ht","Hoàn thành"],["cht","Chưa hoàn thành"]];
@@ -1334,13 +1418,13 @@ function renderQp(){
   const mrow=(lab,gia,L,foot)=>{const cs=KS.map(([k])=>cell(L.filter(r=>r.xk==k))),sm=cell(L);return `<tr${foot?' class="mf"':""}><td class="ml">${lab}</td><td class="n mg">${gia===null?"":vnd(gia)}</td>${cs.map((x,i)=>`<td class="n mc">${x.n}</td><td class="n mt${i==0?" k-tot":" k-ht"}">${vnd(x.tien)}</td>`).join("")}<td class="n mc ms">${sm.n}</td><td class="n mt ms"><b>${vnd(sm.tien)}</b></td></tr>`};
   $("#qpSum").innerHTML=`<div class="tw"><table class="mtx"><thead><tr><th rowspan="2" class="ml">Chức vụ</th><th rowspan="2" class="n">Đơn giá</th>${KS.map(([k,l])=>`<th colspan="2" class="g g-${k}">${l}<small>hệ số ${String(c.hs[k]).replace(".",",")}</small></th>`).join("")}<th colspan="2" class="g g-sum">Cộng<small>tổng thanh toán</small></th></tr><tr>${KS.map(()=>'<th class="n">Số BCS</th><th class="n">Thành tiền</th>').join("")}<th class="n ms">Số BCS</th><th class="n ms">Thành tiền</th></tr></thead>
   <tbody>${POS.map(([p,l])=>mrow(l,c.gia[p],all.filter(r=>r.p==p))).join("")}</tbody><tfoot>${mrow("Tổng",null,all,1)}</tfoot></table></div>`;
-  const base=all.filter(r=>!q||norm([r.mssv,r.name,r.ma,r.dv,r.cccd,r.kq].join(" ")).includes(q)),L=tfApply("qp",base,QPC);
+  const base=all.filter(r=>!q||norm([r.mssv,r.name,r.ma,r.sma,r.dv,r.cccd,r.kq].join(" ")).includes(q)),L=tfApply("qp",base,QPC);
   $("#qpN").innerHTML=`<b>${L.length}</b> / ${all.length} BCS`+tfNote("qp");$("#qpPg").innerHTML=pagerHTML("qp",L.length);const st=((pg.qp||1)-1)*psz;
-  $("#qpT").innerHTML=tfHead("qp",QPC,base)+"<tbody>"+(pageOf("qp",L).map((r,i)=>`<tr><td class="n">${st+i+1}</td><td>${r.cccd?esc(r.cccd):'<span class="no">chưa có</span>'}</td><td>${esc(r.mssv)}</td><td>${esc(r.name)}</td><td>${esc(r.ma)}</td><td class="wrap2">${esc(r.dv)}</td><td>${esc(r.pl)}</td><td><b class="${xlCls(r.kq)}">${esc(r.kq)}</b></td><td class="n">${r.hs}</td><td class="n">${vnd(r.gia)}</td><td class="n"><b>${vnd(r.tien)}</b></td></tr>`).join("")||'<tr><td colspan="11" class="mute">Chưa có BCS nào đạt từ Hoàn thành trở lên.</td></tr>')+(L.length?`<tr class="tot"><td></td><td colspan="9">Tổng cộng (${L.length} BCS${L.length<all.length?", theo bộ lọc":""})</td><td class="n">${vnd(L.reduce((a,r)=>a+r.tien,0))}</td></tr>`:"")+"</tbody>";
+  $("#qpT").innerHTML=tfHead("qp",QPC,base)+"<tbody>"+(pageOf("qp",L).map((r,i)=>`<tr><td class="n">${st+i+1}</td><td>${r.cccd?esc(r.cccd):'<span class="no">chưa có</span>'}</td><td>${esc(r.mssv)}</td><td>${esc(r.name)}</td><td>${esc(r.sma)}</td><td class="wrap2">${esc(r.dv)}</td><td>${esc(r.pl)}</td><td><b class="${xlCls(r.kq)}">${esc(r.kq)}</b></td><td class="n">${r.hs}</td><td class="n">${vnd(r.gia)}</td><td class="n"><b>${vnd(r.tien)}</b></td></tr>`).join("")||'<tr><td colspan="11" class="mute">Chưa có BCS nào đạt từ Hoàn thành trở lên.</td></tr>')+(L.length?`<tr class="tot"><td></td><td colspan="9">Tổng cộng (${L.length} BCS${L.length<all.length?", theo bộ lọc":""})</td><td class="n">${vnd(L.reduce((a,r)=>a+r.tien,0))}</td></tr>`:"")+"</tbody>";
 }
 async function dlUp(){const t=T();if(!(EV.up||[]).length){alert("Danh sách đang trống.");return}download2(`Doi_chieu_BCS_web_truong_${slug(t.name)}.xlsx`,await xlsxOut([{name:"Đối chiếu",rows:[UPC.map(c=>c.l),...EV.up.map(o=>UPC.map(c=>c.v(o)))]}]))}
-async function dlQt(){const t=T();if(!t.evals){alert("Chưa nạp kết quả đánh giá.");return}const L=qRows(t,1);download2(`Thong_ke_ket_qua_danh_gia_BCS_${slug(t.name)}.xlsx`,await xlsxOut([{name:"Thống kê kết quả",rows:[QTC.map(c=>c.l),...L.map((r,i)=>[i+1,r.mssv,r.name,r.ma,r.dv,r.pl,r.e?pScore(r.e.sv):"",r.e?pScore(r.e.gv):"",r.e?pScore(r.e.dsa):"",r.tb===null?"":r.tb,r.kq])]}]))}
-async function dlQp(){const t=T();if(!t.evals){alert("Chưa nạp kết quả đánh giá.");return}const L=payRows(t);download2(`Danh_sach_thanh_toan_BCS_${slug(t.name)}.xlsx`,await xlsxOut([{name:"Thanh toán",rows:[QPC.map(c=>c.l),...L.map((r,i)=>[i+1,r.cccd,r.mssv,r.name,r.ma,r.dv,r.pl,r.kq,r.hs,r.gia,r.tien]),["","","","Tổng cộng","","","","","","",L.reduce((a,r)=>a+r.tien,0)],[],["",'Ghi chú: Ban cán sự đạt kết quả đánh giá từ "Hoàn thành" trở lên']]}]))}
+async function dlQt(){const t=T();if(!t.evals){alert("Chưa nạp kết quả đánh giá.");return}const L=qRows(t,1);download2(`Thong_ke_ket_qua_danh_gia_BCS_${slug(t.name)}.xlsx`,await xlsxOut([{name:"Thống kê kết quả",rows:[QTC.map(c=>c.l),...L.map((r,i)=>[i+1,r.mssv,r.name,r.sma,r.dv,r.pl,r.e?pScore(r.e.sv):"",r.e?pScore(r.e.gv):"",r.e?pScore(r.e.dsa):"",r.tb===null?"":r.tb,r.kq])]}]))}
+async function dlQp(){const t=T();if(!t.evals){alert("Chưa nạp kết quả đánh giá.");return}const L=payRows(t);download2(`Danh_sach_thanh_toan_BCS_${slug(t.name)}.xlsx`,await xlsxOut([{name:"Thanh toán",rows:[QPC.map(c=>c.l),...L.map((r,i)=>[i+1,r.cccd,r.mssv,r.name,r.sma,r.dv,r.pl,r.kq,r.hs,r.gia,r.tien]),["","","","Tổng cộng","","","","","","",L.reduce((a,r)=>a+r.tien,0)],[],["",'Ghi chú: Ban cán sự đạt kết quả đánh giá từ "Hoàn thành" trở lên']]}]))}
 
 /* ---- cập nhật BCS của một lớp ---- */
 let E=null;
@@ -1390,7 +1474,7 @@ function edSave(){
 function createT(){
   const n=$("#pName").value.trim();if(!n){alert("Nhập tên học kỳ.");return}
   const from=db.terms.find(x=>x.id===$("#pCopy").value),t={id:"t"+Date.now(),name:n,created:new Date().toISOString(),classes:from?JSON.parse(JSON.stringify(from.classes)):{},delK:from?[...from.delK]:[],alone:from?[...(from.alone||[])]:[],groups:from?JSON.parse(JSON.stringify(from.groups||[])).map(g=>Object.assign(g,{id:"g"+Math.random().toString(36).slice(2,9)})):[],log:[],snap:null};
-  if(from)Object.values(t.classes).forEach(c=>c.missing=false);
+  if(from){Object.values(t.classes).forEach(c=>c.missing=false);t.carry=carryFrom(from)}
   db.terms.push(t);db.curT=t.id;save();$("#pDlg").close();$("#pName").value="";buildSections();show("home");
 }
 function lockT(){
@@ -1412,7 +1496,7 @@ document.addEventListener("click",e=>{
   if(tfClick(e.target))return;
   const t=e.target,d=t.dataset,at=n=>{const x=t.closest("["+n+"]");return x?x.getAttribute(n):null};
   if(d.shownoev){$("#etf").value="noev";$("#etq").value="";pg.dg=1;renderEvalTb();$("#eTb").scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(d.screset){const T0=T();if(T0&&!T0.snap&&T0.evOv){delete T0.evOv[d.screset];save();renderEval()}return}
+  if(d.screset){const T0=T();if(T0&&!T0.snap&&T0.evOv){delete T0.evOv[d.screset];save();evPatchRow(T0,d.screset)}return}
   if(t.id=="eOvAll"){const T0=T();if(!T0||T0.snap)return;const n=Object.keys(T0.evOv||{}).length;if(n&&confirm(`Bỏ toàn bộ điểm sửa tay của ${n} BCS và lấy lại điểm từ file đã nạp?`)){T0.evOv={};save();renderEval()}return}
   const pgb=t.closest("[data-pg]");if(pgb){const[k,n]=pgb.getAttribute("data-pg").split("|");pg[k]=+n;rerender(k);return}
   const fa=at("data-fs");if(fa!==null){if(fa=="new"||fa=="open")fsConnect(fa);else fsAct(fa);return}
@@ -1429,6 +1513,17 @@ document.addEventListener("click",e=>{
   if(t.id=="ddX"||t.id=="ddDlg"){$("#ddDlg").close();return}
   if(t.id=="ddDl"){ddDl();return}
   if(d.edsave){try{edSave()}catch(x){}return}
+  {const ma=t.closest&&t.closest("[data-mall]");if(ma){const T0=T(),k=ma.dataset.mall,E=mailBatches(mailTargets(T0,k)).E,txt=E.join(", ");
+    const fb=()=>{const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()};
+    try{navigator.clipboard.writeText(txt).catch(fb)}catch(e){fb()}ma.classList.add("done");const m=$("#mMsg"+k);if(m)m.textContent=`Đã sao chép ${E.length} email. Sang Gmail: bấm Bcc rồi Ctrl + V.`;return}}
+  {const mo=t.closest&&t.closest("[data-mopen]");if(mo){mo.classList.add("done");return}}
+  if(d.mcopy||d.mbody||d.mdl||d.msent){const T0=T();if(!T0)return;const k=(d.mcopy||d.mbody||d.mdl||d.msent).split("|")[0],L=mailTargets(T0,k),msg=$("#mMsg"+k),c=mailCfg(T0);
+    if(d.mcopy){const i=+d.mcopy.split("|")[1],b=mailBatches(L).B[i]||[];copyRich(esc(b.join(", ")),b.join(", ")).then(()=>msg.textContent=`Đã sao chép ${b.length} email. Dán vào ô BCC của Gmail.`)}
+    else if(d.mbody){const tp=c.tpl[k];copyRich(mHtml(mFill(T0,tp.body)),mPlain(mFill(T0,tp.body))).then(()=>msg.textContent="Đã sao chép nội dung thư (có in đậm). Dán vào khung soạn thư Gmail.")}
+    else if(d.mdl){const fn=`Nhac_BCS_${k=="sv"?"thieu_diem_SV":"thieu_diem_CVHT"}_${slug(T0.name)}.xlsx`;xlsxOut([{name:"Danh sách nhắc",rows:[["STT","MSSV","Họ và tên","Mã lớp","Chức vụ","Email BCS","Điểm SV","Điểm CVHT","Điểm DSA","Lý do nhắc","CVHT","Email CVHT"],...L.map((r,i)=>[i+1,r.mssv,r.name,r.ma,r.pl,r.email,r.e?r.e.sv:"",r.e?r.e.gv:"",r.e?r.e.dsa:"",r.why,r.cvht,r.gvE])]}]).then(x=>download2(fn,x))}
+    else if(d.msent){if(T0.snap)return;const n=mailBatches(L).E.length;if(!confirm(`Ghi nhận đã gửi thư "${MK[k][1]}" cho ${n} email?`))return;c.sent=c.sent||[];c.sent.push({k,at:Date.now(),n});T0.log.push({at:Date.now(),kk:0,ma:"(email nhắc)",ten:"",pl:"",from:"",to:`Đã gửi email nhắc ${MK[k][1].toLowerCase()} cho ${n} BCS`,reason:""});save();renderMail(T0)}
+    return}
+  if(d.cyok||d.cyu){const T0=T();if(!T0||T0.snap||!T0.carry)return;if(d.cyok)T0.carry.done[d.cyok]=Date.now();else delete T0.carry.done[d.cyu];save();buildTabs();renderUp();return}
   if(d.upok||d.upno||d.upu){const T0=T();if(!T0||T0.snap||!T0.upd)return;const k=d.upok||d.upno||d.upu,M=upModel(T0),o=M.rows.find(x=>x.key==k);if(!o)return;
     if(d.upok){upApply(T0,[k]);save();buildSections();buildTabs()}else if(d.upno){T0.upd.dec[k]={v:"no",m:o.f?o.f.mssv:"",at:Date.now()};save()}else{delete T0.upd.dec[k];save()}renderUp();return}
   if(d.gofind){const[kk,q]=d.gofind.split("|");show("k"+kk);const inp=$("#kq"+kk);if(inp){inp.value=q;pg["k"+kk]=1;renderK(+kk);setTimeout(()=>{const tb=$("#kt"+kk);if(tb){tb.scrollIntoView({behavior:"smooth",block:"start"});tb.querySelectorAll("tbody tr").forEach(tr=>{tr.classList.remove("flash");void tr.offsetWidth;tr.classList.add("flash")})}},60)}return}
@@ -1441,6 +1536,8 @@ document.addEventListener("click",e=>{
   if(t.id=="tqDl"){dlTq();return}
   if(t.id=="qtDl"){dlQt();return}
   if(t.id=="upGo"){upLoad();return}
+  if(t.id=="cyGet"){const T0=T(),src=db.terms.find(x=>x.id==$("#cySrc").value);if(!T0||!src||T0.snap)return;const c=carryFrom(src);if(!c.items.length){alert(`Học kỳ ${src.name} không có trường hợp nào đã ghi lý do.`);return}T0.carry=c;save();buildTabs();renderUp();return}
+  if(t.id=="cyClr"){const T0=T();if(T0&&!T0.snap&&confirm("Xóa danh sách cần xem lại từ kỳ trước?")){delete T0.carry;save();buildTabs();renderUp()}return}
   if(t.id=="upClr"){const T0=T();if(T0&&!T0.snap&&confirm("Xóa file đối chiếu? Các thay đổi đã chấp nhận vẫn giữ trong dữ liệu.")){delete T0.upd;save();renderUp()}return}
   if(t.id=="upAll"){const T0=T();if(!T0||T0.snap)return;const ks=(EV.up||[]).filter(upPending).map(o=>o.key);if(!ks.length||!confirm(`Chấp nhận ${ks.length} thay đổi đang hiện trong bảng và cập nhật vào dữ liệu BCS?`))return;const n=upApply(T0,ks);save();buildSections();buildTabs();renderUp();$("#upMsg").textContent=`Đã cập nhật ${n} suất.`;return}
   if(t.id=="upDl"){dlUp();return}
@@ -1492,12 +1589,14 @@ document.addEventListener("change",e=>{
   if(t.dataset.noev!==undefined){const T0=T();if(!T0||T0.snap)return;const m=t.dataset.noev;setBF(T0,m,{noEv:!t.checked});logBF(T0,m,t.checked?"Đánh giá kỳ này: Có":"Đánh giá kỳ này: Không");save();render();return}
   if(t.dataset.why!==undefined){const T0=T();if(!T0||T0.snap)return;setBF(T0,t.dataset.why,{why:t.value.trim()});save();if(cur=="home")setTimeout(renderHome,0);return}
   if(t.dataset.sc!==undefined){scChange(t);return}
+  if(t.dataset.mt!==undefined||t.id=="mHan"||t.id=="mFrom"||t.id=="mMode"||t.id=="mLow"){const T0=T();if(!T0||T0.snap)return;const c=mailCfg(T0);if(t.id=="mLow"){const v=String(t.value).trim().replace(",",".");c.svLow=v===""?0:Math.max(0,+v||0)}else if(t.id=="mMode")c.mode=t.value;else if(t.id=="mHan")c.han=t.value.trim();else if(t.id=="mFrom")c.from=t.value.trim();else{const[k,f]=t.dataset.mt.split("|");c.tpl[k][f]=t.value}save();const op=[...document.querySelectorAll("#eMail details")].map(x=>x.open);renderMail(T0);document.querySelectorAll("#eMail details").forEach((x,i)=>x.open=!!op[i]);return}
   if(t.dataset.qhs!==undefined||t.dataset.qgia!==undefined){const T0=T();if(!T0||T0.snap)return;const c=payCfg(T0),v=Math.max(0,t.dataset.qgia!==undefined?+String(t.value).replace(/\D/g,"")||0:+String(t.value).replace(",",".")||0);if(t.dataset.qhs!==undefined)c.hs[t.dataset.qhs]=v;else c.gia[t.dataset.qgia]=v;T0.log.push({at:Date.now(),kk:0,ma:"(thanh toán)",ten:"",pl:"",from:"",to:t.dataset.qhs!==undefined?`Hệ số ${t.dataset.qhs=="tot"?"Hoàn thành tốt":t.dataset.qhs=="ht"?"Hoàn thành":"Chưa hoàn thành"} = ${v}`:`Đơn giá ${t.dataset.qgia=="lt"?"Lớp trưởng":"Lớp phó"} = ${vnd(v)}`,reason:""});save();renderQp();return}
   if(t.id=="qtf"){pg.qt=1;renderQt();return}
   if(t.closest("#mSt")){db.stOk=[...document.querySelectorAll("#mSt input:checked")].map(x=>x.value);save();renderMaster();return}
   if(t.id=="grf"){pg.gp=1;renderGop();return}
   if(t.id=="tqk"){pg.tq=1;renderTq();return}
   if(t.id=="upf"){pg.up=1;renderUp();return}
+  if(t.id=="cyf"){renderCarry(T());return}
   if(t.id=="upSel"){const T0=T();if(T0&&T0.upd){T0.upd.sel=t.value;save();pg.up=1;renderUp()}return}
   if(t.id=="szFile"){return}
   if(cfgChange(t))return;
