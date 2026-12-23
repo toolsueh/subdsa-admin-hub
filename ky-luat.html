@@ -97,7 +97,18 @@ th.fh .fi{font-size:11px;opacity:.55;white-space:nowrap}th.fh.on{color:var(--ora
 .tfall{display:flex!important;gap:8px;align-items:center;margin:10px 0 4px!important;color:var(--ink)!important;font-size:14px}
 .tfl{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
 .tfl label{display:flex;gap:8px;align-items:center;margin:0;padding:4px 0;color:var(--ink);font-size:14px;cursor:pointer}.tfl label span:nth-child(2){flex:1;overflow-wrap:anywhere}
-.badge.b-run{background:#fff1e6;color:var(--orange-d)}.badge.b-hold{background:#e8efff;color:#2346a8}.badge.b-end{background:#eef2f3;color:var(--mute)}.badge.b-bad{background:#fdeaea;color:var(--warn)}
+.badge{border:1.5px solid transparent}
+/* hình thức kỷ luật: càng nặng càng đỏ */
+.badge.h-bt{background:#b3161b;border-color:#8f0f14;color:#fff}.badge.h-dc{background:#fde3e1;border-color:#e0605a;color:#ad1d1d}.badge.h-cc{background:#ffe9d6;border-color:#f08a3c;color:#a84a08}.badge.h-kt{background:#fff6cf;border-color:#dcb92f;color:#735800}.badge.h-nn{background:#e9f6e4;border-color:#8cc47a;color:#336b22}
+/* trạng thái hồ sơ */
+.badge.b-late{background:#fff;border-color:#d13b3b;color:#c22626}.badge.b-ly{background:#fff3d6;border-color:#dba53a;color:#7d5300}.badge.b-s1{background:#eef6ff;border-color:#a9cdf2;color:#28608f}.badge.b-s2{background:#d9eaff;border-color:#6fa8e6;color:#17508a}.badge.b-s3{background:#c4dcff;border-color:#3d7fd0;color:#0d3f7a}.badge.b-s4{background:#1f63b5;border-color:#174d8e;color:#fff}.badge.b-hold{background:#f1e8fc;border-color:#a884dc;color:#5d2f9e}.badge.b-qd{background:#dcf2f4;border-color:#4d9fae;color:#0e5a68}.badge.b-re{background:#dcf5e8;border-color:#45ae7d;color:#0d6a4a}.badge.b-nn{background:#f1f8ee;border-color:#b5d8a8;color:#47753a}.badge.b-end{background:#eef2f3;border-color:#c3ced2;color:#52686f}
+.bds{display:flex;flex-wrap:wrap;gap:4px}
+.yp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.yp button{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;color:var(--teal);cursor:pointer}.yp button:hover{background:var(--soft)}.yp button span{font-weight:500;font-size:13px;color:var(--mute)}.yp button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.yp button[aria-pressed=true] span{color:#cfe8ec}.yp button[aria-pressed=true] .irn{color:#ffc9c4}
+.empty{padding:26px 16px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:10px}
+.cc{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px 12px;align-items:start;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:12px;margin-bottom:10px}.cc.drag{opacity:.45}.cc.up{box-shadow:0 -4px 0 -1px var(--orange)}.cc.dn{box-shadow:0 4px 0 -1px var(--orange)}
+.cch{cursor:grab;user-select:none;text-align:center;color:var(--mute);font-weight:700;font-size:13px;line-height:1.2;padding:6px 0;border-radius:6px;background:#f2f7f8}.cch:hover{background:var(--soft);color:var(--teal)}.cch b{display:block;font-size:18px}
+.cc input[type=text]{padding:7px 10px;font-size:14px;font-weight:600;margin-bottom:8px}.cc textarea{min-height:60px;field-sizing:content}.ccd{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}.ccd label{display:flex;gap:6px;align-items:center;margin:0;color:var(--ink)}
+.dvl{display:flex;flex-direction:column;gap:6px;margin:12px 0;max-height:420px;overflow:auto}.dvl label{display:flex;gap:10px;align-items:flex-start;margin:0;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 12px}.dvl input{margin-top:4px}.dvl s{color:var(--mute)}
 .pi .sub{font-size:12px;color:var(--mute)}.sgrp{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;margin:6px 0 0}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 16px}.fg .w2{grid-column:span 2}.fg .wf{grid-column:1/-1}@media(max-width:700px){.fg .w2{grid-column:auto}}
 .fg label.ck{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px;margin:0}.fg label.ck input{margin-top:4px}
@@ -174,6 +185,7 @@ tbody tr[data-c]{cursor:pointer}
 <label for="nM">Mã số sinh viên</label><input id="nM" inputmode="numeric" placeholder="Nhập MSSV để tự lấy thông tin từ DSSV">
 <label for="nN" style="margin-top:12px">Họ và tên</label><input id="nN" placeholder="Ví dụ: Nguyễn Văn A">
 <label for="nV" style="margin-top:12px">Hành vi vi phạm (theo phụ lục, có thể chọn sau)</label><select id="nV"></select>
+<label for="nY" style="margin-top:12px">Năm hồ sơ</label><select id="nY"></select>
 <div class="msg" id="nMsg"></div>
 <div class="bar"><button class="b" id="pOk">Tạo hồ sơ</button><button class="g" id="pCancel">Hủy</button></div></div></dialog>
 <div class="tfpop" id="tfPop" hidden></div><div id="toast" hidden></div>
@@ -502,28 +514,37 @@ const DOCS=[["m2","Email yêu cầu viết bản kiểm điểm","2"],["kd","B�
 const DK=Object.fromEntries(DOCS.map(d=>[d[0],d]));
 
 const UEH="Đại học Kinh tế Thành phố Hồ Chí Minh";
+const PDT="Phó Trưởng ban Đào tạo",HEL={cq:"Đại học chính quy",vl:"Vừa làm vừa học, liên thông",sdh:"Sau đại học"};
+/* căn cứ pháp lý: d là danh sách văn bản dùng căn cứ đó, thứ tự trong mảng là thứ tự trên văn bản */
+const CCD={qdhd:"QĐ thành lập Hội đồng",qdkl:"QĐ kỷ luật",rg:"QĐ kỷ luật rút gọn",xyk:"Thông tin xin ý kiến"};
 const DCFG=()=>({
   kyQD:{tren:"KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC",ten:""},kyTT:{tren:"KT. TRƯỞNG BAN\nPHÓ TRƯỞNG BAN",ten:""},
   cb:{ten:"",cv:"Chuyên viên Ban Chăm sóc người học, phụ trách công tác xử lý kỷ luật người học UEH"},
   lh:{sdt:"(028) 7306 1976 - Ext: 1022",ten:"",noi:"Ban DSA cơ sở A (Phòng A.002)",from:"",qt:"",pl:""},
-  cc:{luat1:"Căn cứ Luật Giáo dục đại học số 125/2025/QH15 ban hành ngày 10 tháng 12 năm 2025;",
-    luat2:"Căn cứ Luật sửa đổi, bổ sung một số điều của Luật Giáo dục số 123/2025/QH15 ban hành ngày 10 tháng 12 năm 2025;",
-    chuyen:`Căn cứ Quyết định số 1146/QĐ-TTg ngày 04 tháng 10 năm 2023 của Thủ tướng Chính phủ về chuyển Trường Đại học Kinh tế Thành phố Hồ Chí Minh thành ${UEH};`,
-    bgd:`Căn cứ Quyết định số 1773/QĐ-ĐHKT-PTTCNL ngày 20 tháng 5 năm 2026 của Giám đốc ${UEH} về việc ban hành Quy chế làm việc và phân công nhiệm vụ của Ban Giám đốc ${UEH};`,
-    ctsv:`Căn cứ Quyết định số 2933/QĐ-ĐHKT-CSNH ngày 30 tháng 6 năm 2026 của Giám đốc ${UEH} về việc ban hành Quy định Công tác sinh viên tại ${UEH};`,
-    qtkl:`Căn cứ Quyết định số 3181/QĐ-ĐHKT-CSNH ngày 08 tháng 7 năm 2026 của Giám đốc ${UEH} về việc ban hành Quy định hướng dẫn thực hiện trình tự xử lý kỷ luật người học tại ${UEH};`},
-  hd:[{n:"",cv:"Phó Giám đốc UEH",vt:"Chủ tịch"},{n:"",cv:"Phó Trưởng ban phụ trách Ban Chăm sóc người học",vt:"Ủy viên TT"},{sl:"tld",vt:"Ủy viên"},{sl:"tvp",vt:"Ủy viên"},{sl:"kld",vt:"Ủy viên"},{n:"",cv:"Phó Trưởng ban Đào tạo",vt:"Ủy viên"},{n:"",cv:"Trưởng ban Tài chính - Kế hoạch đầu tư",vt:"Ủy viên"},{n:"",cv:"Bí thư Đoàn Thanh niên UEH",vt:"Ủy viên"},{n:"",cv:"Chủ tịch Hội Sinh viên UEH",vt:"Ủy viên"},{n:"",cv:"Phó Trưởng ban Chăm sóc người học",vt:"Thư ký"},{n:"",cv:"Chuyên viên Ban Chăm sóc người học",vt:"Thư ký"}],
+  ccs:[
+    {id:"luat1",ten:"Luật Giáo dục đại học",d:"qdhd qdkl rg",t:"Căn cứ Luật Giáo dục đại học số 125/2025/QH15 ban hành ngày 10 tháng 12 năm 2025;"},
+    {id:"luat2",ten:"Luật sửa đổi Luật Giáo dục",d:"qdhd qdkl rg",t:"Căn cứ Luật sửa đổi, bổ sung một số điều của Luật Giáo dục số 123/2025/QH15 ban hành ngày 10 tháng 12 năm 2025;"},
+    {id:"chuyen",ten:"QĐ chuyển thành Đại học",d:"qdhd qdkl rg",t:`Căn cứ Quyết định số 1146/QĐ-TTg ngày 04 tháng 10 năm 2023 của Thủ tướng Chính phủ về chuyển Trường Đại học Kinh tế Thành phố Hồ Chí Minh thành ${UEH};`},
+    {id:"bgd",ten:"Quy chế làm việc Ban Giám đốc",d:"qdhd",t:`Căn cứ Quyết định số 1773/QĐ-ĐHKT-PTTCNL ngày 20 tháng 5 năm 2026 của Giám đốc ${UEH} về việc ban hành Quy chế làm việc và phân công nhiệm vụ của Ban Giám đốc ${UEH};`},
+    {id:"ctsv",ten:"Quy định Công tác sinh viên",d:"qdhd rg xyk",t:`Căn cứ Quyết định số 2933/QĐ-ĐHKT-CSNH ngày 30 tháng 6 năm 2026 của Giám đốc ${UEH} về việc ban hành Quy định Công tác sinh viên tại ${UEH};`},
+    {id:"qtkl",ten:"Quy trình xử lý kỷ luật",d:"qdhd qdkl rg xyk",t:`Căn cứ Quyết định số 3181/QĐ-ĐHKT-CSNH ngày 08 tháng 7 năm 2026 của Giám đốc ${UEH} về việc ban hành Quy định hướng dẫn thực hiện trình tự xử lý kỷ luật người học tại ${UEH};`}],
+  dt:{cq:{n:"",cv:PDT},vl:{n:"",cv:PDT},sdh:{n:"",cv:PDT}},
+  web:{dv:"https://www.ueh.edu.vn/gioi-thieu/lanh-dao/lanh-dao-cac-don-vi"},
+  hd:[{n:"",cv:"Phó Giám đốc UEH",vt:"Chủ tịch"},{n:"",cv:"Phó Trưởng ban phụ trách Ban Chăm sóc người học",vt:"Ủy viên TT"},{sl:"tld",vt:"Ủy viên"},{sl:"tvp",vt:"Ủy viên"},{sl:"kld",vt:"Ủy viên"},{sl:"pdt",vt:"Ủy viên"},{n:"",cv:"Trưởng ban Tài chính - Kế hoạch đầu tư",vt:"Ủy viên"},{n:"",cv:"Bí thư Đoàn Thanh niên UEH",vt:"Ủy viên"},{n:"",cv:"Chủ tịch Hội Sinh viên UEH",vt:"Ủy viên"},{n:"",cv:"Phó Trưởng ban Chăm sóc người học",vt:"Thư ký"},{n:"",cv:"Chuyên viên Ban Chăm sóc người học",vt:"Thư ký"}],
   dv:{truong:[{ten:"Trường Kinh doanh"},{ten:"Trường Kinh tế, Luật và Quản lý nhà nước"},{ten:"Trường Công nghệ và Thiết kế"}],
     khoa:[["Khoa Quản trị",0],["Khoa Ngân hàng",0],["Khoa Ngoại ngữ",1],["Khoa Toán - Thống kê",1],["Khoa Công nghệ thông tin kinh doanh",2]].map(([ten,i])=>({ten,truong:["Trường Kinh doanh","Trường Kinh tế, Luật và Quản lý nhà nước","Trường Công nghệ và Thiết kế"][i]}))},
   imgs:[]});
-const SLOT={tld:"Lãnh đạo Trường thành viên",tvp:"Chánh Văn phòng Trường",kld:"Lãnh đạo Khoa"};
+const SLOT={tld:"Lãnh đạo Trường thành viên",tvp:"Chánh Văn phòng Trường",kld:"Lãnh đạo Khoa",pdt:PDT};
 let cur="ov",curDoc="tt";
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const newCase=()=>({id:uid(),created:Date.now(),sv:{loai:"sinh viên"},vp:{xtn:true},kd:{gio:"16g30",noi:true},b3:{ht:"trực tuyến trên nền tảng google email"},hd:null,so:{},vote:{},st:{},ov:{}});
 function fix(){
   db.cases=db.cases||[];const D=DCFG(),c=db.cfg=db.cfg||{};
+  /* dữ liệu cũ: căn cứ dạng cố định, một Phó Trưởng ban Đào tạo chung */
+  if(c.cc){if(!c.ccs)c.ccs=D.ccs.map(x=>({...x,t:c.cc[x.id]??x.t}));delete c.cc}
+  if(!c.dt&&c.hd){c.dt=D.dt;const i=c.hd.findIndex(m=>!m.sl&&hn(m.cv)==hn(PDT));if(i>=0){c.dt.cq.n=c.hd[i].n||"";c.hd[i]={sl:"pdt",vt:c.hd[i].vt}}}
   for(const k in D){if(c[k]===undefined)c[k]=D[k];else if(!Array.isArray(D[k]))for(const j in D[k])if(c[k][j]===undefined)c[k][j]=D[k][j]}
-  db.cases.forEach(x=>{const n=newCase();for(const k in n){if(x[k]===undefined)x[k]=n[k];else if(k=="kd"||k=="b3"||k=="sv")for(const j in n[k])if(x[k][j]===undefined)x[k][j]=n[k][j]}});
+  db.cases.forEach(x=>{const n=newCase();for(const k in n){if(x[k]===undefined)x[k]=n[k];else if(k=="kd"||k=="b3"||k=="sv")for(const j in n[k])if(x[k][j]===undefined)x[k][j]=n[k][j]}x.nam=yearOf(x)});
   if(!db.cases.some(x=>x.id==db.curC))db.curC=null;
 }
 const C=()=>db.cases.find(x=>x.id==db.curC)||null;
@@ -560,7 +581,9 @@ function stateOf(c){
     return{g:"end",t:"Đã ban hành QĐ"}}
   const s=curStep(c);return s?{g:"run",t:"Bước "+s}:{g:"end",t:"Kết thúc, không ra QĐ"};
 }
-const yearOf=c=>c.nam||String((c.so.qd||{}).ngay||"").slice(0,4)||String(new Date(c.created).getFullYear());
+/* năm hồ sơ là năm tiếp nhận (lúc tạo), không theo ngày quyết định; hồ sơ cũ nhập muộn thì lấy năm quyết định */
+const yearOf=c=>{if(c.nam)return String(c.nam);const y=String(new Date(c.created||Date.now()).getFullYear()),q=String(((c.so||{}).qd||{}).ngay||"").slice(0,4);return q&&q<y?q:y};
+const yOps=(...m)=>{const y=new Date().getFullYear(),S=new Set([y+1,y,y-1,y-2,y-3,...db.cases.map(yearOf),...m].map(String));return[...S].sort().reverse().map(v=>[v,v])};
 
 /* ---- gợi ý hình thức, tái phạm ---- */
 function prior(c){if(!c.sv.mssv)return[];return db.cases.filter(x=>x.id!=c.id&&x.sv.mssv==c.sv.mssv&&stOf(x,"7")=="done"&&HTM[x.vp.ht])}
@@ -627,8 +650,16 @@ async function fillSv(c,force){
 /* ---- hội đồng ---- */
 const kOf=c=>db.cfg.dv.khoa.find(k=>hn(k.ten)==hn(c.sv.khoaQL||""))||null;
 const trOf=c=>{const n=c.sv.truong||(kOf(c)||{}).truong||"";return db.cfg.dv.truong.find(t=>hn(t.ten)==hn(n))||(n?{ten:n}:null)};
+/* hệ đào tạo của hồ sơ, để chọn Phó Trưởng ban Đào tạo phụ trách */
+function heOf(c){
+  const h=norm([c.sv.he,c.sv.khoa,c.sv.lop].filter(Boolean).join(" "));
+  if(loai(c)=="học viên"||/cao hoc|thac si|tien si|nghien cuu sinh|sau dai hoc/.test(h))return"sdh";
+  if(/vua lam vua hoc|vua hoc vua lam|vlvh|tu xa|lien thong/.test(h))return"vl";
+  return String(c.sv.he||"").trim()?"cq":"";
+}
 function slotFill(m,c){
   if(!m.sl)return{n:m.n||"",cv:m.cv||"",vt:m.vt};
+  if(m.sl=="pdt"){const h=heOf(c),x=db.cfg.dt[h]||{};return{sl:m.sl,n:x.n||"",cv:x.cv||PDT,vt:m.vt,un:h?"hệ "+HEL[h]:"chưa nhập hệ đào tạo của sinh viên"}}
   const k=kOf(c),t=trOf(c),khoa=c.sv.khoaQL||"Khoa";
   if(m.sl=="kld")return{sl:m.sl,n:k&&k.ln||"",cv:k&&k.lc||"",vt:m.vt,un:khoa};
   if(m.sl=="tld")return{sl:m.sl,n:t&&t.ln||"",cv:t&&t.lc||"",vt:m.vt,un:t?t.ten:"Trường thành viên"};
@@ -663,6 +694,9 @@ const NOI=(dieu)=>["Như Điều "+dieu+";","Giám đốc (để báo cáo);","C
 const KY=(L,R)=>({k:"sign",L,R});
 const kyBlk=(o,path)=>({lines:String(o.tren||"").split("\n"),name:o.ten||miss("người ký",path)});
 const CCu=(id,t)=>P(id,`~~${t}~~`,{lh:1.02});
+/* căn cứ dùng cho một văn bản, theo đúng thứ tự trong Thiết lập; thiếu dấu cuối thì thêm dấu chấm phẩy */
+const ccL=k=>db.cfg.ccs.filter(x=>x.d.split(" ").includes(k)&&String(x.t||"").trim()).map(x=>({id:x.id,t:x.t.trim().replace(/([^;.,:])$/,"$1;")}));
+const ccP=(k,o)=>ccL(k).map(x=>P("c"+x.id,x.t.split(/\n+/).map(l=>`~~${l.trim()}~~`).join("\n"),o));
 const D3=o=>({lh:1.25,...o});
 
 const BUILD={
@@ -719,16 +753,16 @@ tt(c){const o={lh:1.4},kd=c.kd,n=NM(c),B="Ban Chăm sóc người học",nop=kd.
   P("d3",`${lam} ${xet}${them}`,o),
   P("d4",c.vp.rutGon?`${B} kính đề nghị Ban Giám đốc xem xét, thống nhất áp dụng hình thức kỷ luật ${htNgan(c)} đối với ${loai(c)} ${n} theo khoản 3 Điều 23 Quy định Công tác sinh viên.`:`${B} kính đề nghị Ban Giám đốc xem xét, thống nhất thành lập Hội đồng kỷ luật người học UEH để lấy ý kiến về hình thức kỷ luật đối với ${loai(c)} ${n} theo quy định.`,o),
   P("tr","Trân trọng.",o),KY({plain:[]},kyBlk(db.cfg.kyTT,"cfg.kyTT.ten"))]}},
-qdhd(c){const X=db.cfg.cc,o=D3(),who=`xem xét kỷ luật đối với ${loai(c)} ${NM(c)} (MSSV: ${MS(c)})`;return{pg:[1134,1134,1134,1418],b:[
+qdhd(c){o=D3(),who=`xem xét kỷ luật đối với ${loai(c)} ${NM(c)} (MSSV: ${MS(c)})`;return{pg:[1134,1134,1134,1418],b:[
   HEAD("bo",c,{so:soH(c,"qdhd",DQ),date:(c.so.qdhd||{}).ngay}),TI("ti","QUYẾT ĐỊNH",15,{sb:16}),TI("vv",`V/v thành lập Hội đồng Kỷ luật người học UEH**\n**${who}`,14),RL(110,4),
-  TI("gd",`GIÁM ĐỐC ${UEH.toUpperCase()}`,13,{sb:12}),...["luat1","luat2","chuyen","bgd","ctsv","qtkl"].map(k=>P("c"+k,`~~${X[k]}~~`)),P("cn","~~Căn cứ chức năng và nhiệm vụ Ban Chăm sóc người học;~~\n~~Theo đề nghị Lãnh đạo Ban Chăm sóc người học.~~"),
+  TI("gd",`GIÁM ĐỐC ${UEH.toUpperCase()}`,13,{sb:12}),...ccP("qdhd"),P("cn","~~Căn cứ chức năng và nhiệm vụ Ban Chăm sóc người học;~~\n~~Theo đề nghị Lãnh đạo Ban Chăm sóc người học.~~"),
   TI("qd","QUYẾT ĐỊNH:",14,{sb:6}),P("d1",`**Điều 1.** Thành lập **Hội đồng Kỷ luật người học UEH ${who}**, gồm các thành viên có tên sau đây:`,o),{k:"council"},
   P("d2","**Điều 2.** Hội đồng Kỷ luật người học UEH tại Điều 1 có trách nhiệm cho ý kiến áp dụng hình thức kỷ luật, đề nghị Chủ tịch Hội đồng xem xét ra quyết định kỷ luật theo quy định và tự giải thể sau khi hoàn thành nhiệm vụ.",o),
   P("d3","**Điều 3.** Quyết định có hiệu lực kể từ ngày ký. Lãnh đạo Ban Chăm sóc người học, các Trưởng đơn vị liên quan và viên chức có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này./.",o),
   KY({noi:NOI(3)},kyBlk(db.cfg.kyQD,"cfg.kyQD.ten"))]}},
-xyk(c){const X=db.cfg.cc,o={lh:1.4},q=c.so.qdhd||{},im=db.cfg.imgs||[],I=i=>im[i]?[{k:"img",im:im[i]}]:[],d=dOf((c.so.xin||{}).ngay)||new Date(),ti=s=>s.replace(/^~~|~~$/g,"");return{pg:[993,1134,1134,1701],b:[
+xyk(c){o={lh:1.4},q=c.so.qdhd||{},im=db.cfg.imgs||[],I=i=>im[i]?[{k:"img",im:im[i]}]:[],d=dOf((c.so.xin||{}).ngay)||new Date();return{pg:[993,1134,1134,1701],b:[
   HEAD("dsa",c,{date:null}),TI("ti","THÔNG TIN XIN Ý KIẾN",15,{sb:18}),TI("vv",`Người học vi phạm kỷ luật tháng ${dd2(d.getMonth()+1)} năm ${d.getFullYear()}`,13),RL(90,10),
-  P("c1",ti(X.ctsv),o),P("c2",ti(X.qtkl),o),P("c3","Căn cứ vào nội dung vi phạm, mức xử lý theo quy định và thời gian đào tạo, Ban Chăm sóc người học (DSA) xin ý kiến Hội đồng về hình thức kỷ luật đối với người học vi phạm, cụ thể như sau:",o),
+  ...ccL("xyk").map(x=>P({ctsv:"c1",qtkl:"c2"}[x.id]||"c"+x.id,x.t,o)),P("c3","Căn cứ vào nội dung vi phạm, mức xử lý theo quy định và thời gian đào tạo, Ban Chăm sóc người học (DSA) xin ý kiến Hội đồng về hình thức kỷ luật đối với người học vi phạm, cụ thể như sau:",o),
   P("i","**I. Thông tin xin ý kiến:**",o),P("i1",`**1. Nội dung vi phạm:** ${up(loai(c))} ${ndOf(c)}.`,o),
   P("i2",`**1.1. Thông tin ${loai(c)}:**\n- Họ và tên: **${c.sv.name?c.sv.name.toUpperCase():NM(c)}**\n- Sinh ngày: ${DOB(c)}\n- MSSV: ${MS(c)}\n- Lớp: ${LOP(c)}\n- Khóa: ${KH(c)} - ${HE(c)}\n- Thời gian đào tạo tối đa: ${V(c,"sv.tdMax","thời gian đào tạo tối đa")}\n- Hình thức kỷ luật đề xuất: **${htNgan(c)}.**`,{...o,ind:42}),
   P("i3",`**1.2. Thành phần cho ý kiến:** Căn cứ theo Quyết định số ${q.so||miss("số","so.qdhd.so")}${DQ} ngày ${q.ngay?sD(q.ngay):miss("ngày ban hành","so.qdhd.ngay")} của Giám đốc ${UEH} về việc thành lập Hội đồng kỷ luật người học UEH xem xét kỷ luật đối với ${loai(c)} ${NM(c)} (file đính kèm trên hệ thống).`,{...o,ind:42}),
@@ -743,7 +777,7 @@ bbhd(c){const o={lh:1.4},H=council(c),n=voters(c),v=c.vote,has=["dy","kdy","ky"]
   P("yk",`**3. Ý kiến của các Thầy/Cô thành viên Hội đồng:**\nCăn cứ vào kết quả cho ý kiến của Hội đồng kỷ luật người học UEH, cụ thể như sau:\n- Số ý kiến đồng ý: ${num("dy")}/${dd2(n)} Thầy, Cô. Chiếm tỷ lệ ${pc("dy")}.\n- Số ý kiến không đồng ý: ${num("kdy")}/${dd2(n)} Thầy, Cô. Chiếm tỷ lệ ${pc("kdy")}.\n- Không có ý kiến: ${num("ky")}/${dd2(n)} Thầy, Cô. Chiếm tỷ lệ ${pc("ky")}.`,o),
   P("kl",`**4. Kết luận của Hội đồng Kỷ luật người học UEH:** Căn cứ vào kết quả cho ý kiến, Hội đồng kết luận:\n- **${htNgan(c)}** kể từ ngày ra quyết định đối với ${loai(c)} ${NM(c)}.`,o),
   KY({lines:["THƯ KÝ"],name:tk&&tk.n||miss("Thư ký","hd")},{lines:["CHỦ TỊCH"],name:ct&&ct.n||miss("Chủ tịch","hd")})]}},
-qdkl(c){const X=db.cfg.cc,o={lh:1.2},h=c.vp.ht,rg=c.vp.rutGon,L=loai(c),n=NM(c),b=c.b3;
+qdkl(c){o={lh:1.2},h=c.vp.ht,rg=c.vp.rutGon,L=loai(c),n=NM(c),b=c.b3;
   const ht=h=="dc"?`Đình chỉ học tập${c.vp.xtn?" và xét tốt nghiệp":""} đến hết ngày ${denT(c)}`:h&&h!="nn"?HT[h]:miss("hình thức kỷ luật","vp.ht");
   const D=[`**Điều 1.** Thi hành hình thức kỷ luật “**${ht}**” đối với ${L} ${n}, sinh ngày ${DOB(c)}, mã số ${L} ${MS(c)}, lớp ${LOP(c)}, khóa ${KH(c)}, vì lý do ${ndOf(c)}.`];
   if(h=="dc")D.push(`Đến hết ngày ${denT(c)}, ${L} ${n} phải nộp giấy đề nghị xóa kỷ luật, kèm theo phiếu lý lịch tư pháp của địa phương nơi cư trú về việc chấp hành tốt nghĩa vụ công dân, để UEH xem xét tiếp nhận ${L} học lại nếu đủ điều kiện.`);
@@ -751,7 +785,7 @@ qdkl(c){const X=db.cfg.cc,o={lh:1.2},h=c.vp.ht,rg=c.vp.rutGon,L=loai(c),n=NM(c),
   D.push(`Lãnh đạo Ban Chăm sóc người học, các Trưởng đơn vị liên quan và ${L} có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này kể từ ngày ký./.`);
   const xem=`xem xét kỷ luật đối với ${L} ${n} (MSSV: ${MS(c)})`;
   return{pg:[851,1134,567,1531],b:[HEAD("bo",c,{so:soH(c,"qd",DQ),date:(c.so.qd||{}).ngay}),TI("ti","QUYẾT ĐỊNH",14,{sb:12,sa:0}),TI("vv",`Về việc xử lý kỷ luật đối với ${L} ${n}`,14,{sb:0,sa:2}),RL(110,8),TI("gd",`GIÁM ĐỐC ${UEH.toUpperCase()}`,13,{sb:0,sa:2}),
-  ...["luat1","luat2","chuyen",...(rg?["ctsv"]:[]),"qtkl"].map(k=>P("c"+k,`~~${X[k]}~~`,{sb:1,sa:1})),
+  ...ccP(rg?"rg":"qdkl",{sb:1,sa:1}),
   ...(rg?[P("cbb",`~~Căn cứ Biên bản làm việc ngày ${b.ngayBB||b.ngay?sD(b.ngayBB||b.ngay):miss("ngày biên bản","b3.ngayBB")} về việc lấy ý kiến và thống nhất hình thức xử lý kỷ luật đối với ${L} ${n} (MSSV: ${MS(c)});~~`,{sb:1,sa:1})]:
    [P("chd",`~~Căn cứ Quyết định ${soVB(c,"qdhd",DQ)} của Giám đốc ${UEH} về việc thành lập Hội đồng kỷ luật người học UEH ${xem};~~`,{sb:1,sa:1}),P("cbb",`~~Căn cứ Biên bản ${soVB(c,"bb",DB)} về việc xin ý kiến Hội đồng Kỷ luật người học UEH ${xem};~~`,{sb:1,sa:1})]),
   P("cx",`~~Xét hành vi vi phạm của ${L} ${n}, lớp ${LOP(c)}, khóa ${KH(c)} - ${HE(c)};~~\n~~Theo đề nghị của Lãnh đạo Ban Chăm sóc người học.~~`,{sb:1,sa:1}),
@@ -885,8 +919,10 @@ function F(p,l,o={}){
   else x=`<input class="${nd}" type="text"${o.t=="num"?' inputmode="numeric"':""}${o.li?` list="${o.li}"`:""} ${at} value="${esc(v)}">`;
   return`<div class="${o.w||""}"><label for="f-${p.replace(/\W/g,"-")}">${l}</label>${x}${o.h?`<small>${o.h}</small>`:""}</div>`;
 }
-const BG={run:"b-run",hold:"b-hold",end:"b-end"};
-const badge=c=>{const s=stateOf(c);return`<span class="badge ${s.late?"b-bad":BG[s.g]}">${esc(s.t)}</span>`};
+const bgOf=c=>{const s=stateOf(c),k=curStep(c);if(s.late)return"b-late";if(s.ly)return"b-ly";if(s.g=="hold")return"b-hold";if(s.g=="run")return k<"3"?"b-s1":k<"5"?"b-s2":k<"7"?"b-s3":"b-s4";
+  return s.t=="Đã ban hành QĐ"?"b-qd":s.t=="Đã thu nhận lại"?"b-re":/^Nhắc nhở/.test(s.t)?"b-nn":"b-end"};
+const badge=c=>`<span class="badge ${bgOf(c)}">${esc(stateOf(c).t)}</span>`;
+const htB=c=>c.vp.ht?`<span class="badge h-${c.vp.ht}">${esc(HT[c.vp.ht].split(/,| có thời hạn/)[0])}</span>`:"";
 const iRed=(t,n)=>`<i class="ir" role="img" title="${esc(t)}" aria-label="${esc(t)}">i</i>${n?`<em class="irn">${n}</em>`:""}`;
 /* cột hồ sơ: mỗi năm một nhóm, mở một năm một lần cho khỏi kéo dài */
 let yOpen=null;const endOpen=new Set();
@@ -894,7 +930,7 @@ function renderSide(){
   const q=norm($("#pSearch").value||""),L=db.cases.slice().sort((a,b)=>b.created-a.created).filter(c=>!q||norm([c.sv.name,c.sv.mssv,c.sv.khoaQL,c.vp.nd,HT[c.vp.ht]||"",(c.so.qd||{}).so].join(" ")).includes(q)),inC=!["ov","cfg","data"].includes(cur),Y={};
   L.forEach(c=>{const y=yearOf(c);(Y[y]=Y[y]||[]).push({c,u:urgent(c),s:stateOf(c)})});
   const K=Object.keys(Y).sort().reverse();if(yOpen===null&&K.length)yOpen=K[0];
-  const it=({c,u})=>`<div class="pi" aria-current="${db.curC==c.id&&inC}"><button class="pbtn" data-c="${c.id}"><strong>${esc(c.sv.name||"Chưa có tên")}${u?iRed(u):""}</strong><span class="sub">${esc(c.sv.mssv||"chưa có MSSV")}${c.vp.ht?" · "+esc(HT[c.vp.ht].split(",")[0]):""}</span>${badge(c)}</button></div>`;
+  const it=({c,u})=>`<div class="pi" aria-current="${db.curC==c.id&&inC}"><button class="pbtn" data-c="${c.id}"><strong>${esc(c.sv.name||"Chưa có tên")}${u?iRed(u):""}</strong><span class="sub">${esc(c.sv.mssv||"chưa có MSSV")}</span><span class="bds">${htB(c)}${badge(c)}</span></button></div>`;
   $("#pList").innerHTML=K.map(y=>{
     const A=Y[y],rk=x=>x.u?0:x.s.g=="run"?1:x.s.g=="hold"?2:3;A.sort((a,b)=>rk(a)-rk(b));
     const nu=A.filter(x=>x.u).length,act=A.filter(x=>rk(x)<3),end=A.filter(x=>rk(x)==3),op=q||yOpen==y,all=q||!act.length||endOpen.has(y)||inC&&end.some(x=>x.c.id==db.curC);
@@ -905,7 +941,7 @@ const TABS=[["hs","Hồ sơ"],["td","Tiến độ"],["hd","Hội đồng"],["vb"
 function head(){
   const c=C(),inC=TABS.some(t=>t[0]==cur)&&c;
   $("#pTitle").textContent=inC?c.sv.name||"Hồ sơ mới":cur=="cfg"?"Thiết lập":cur=="data"?"Sao lưu và dữ liệu dùng chung":"Tổng quan kỷ luật";
-  $("#pSub").innerHTML=inC?`MSSV ${esc(c.sv.mssv||"—")}${c.sv.khoaQL?" · "+esc(c.sv.khoaQL):""}${c.vp.ht?" · "+esc(HT[c.vp.ht]):""} &nbsp;${badge(c)}`:cur=="cfg"?"Nhập một lần, mọi văn bản tự lấy theo.":cur=="ov"?`${db.cases.length} hồ sơ`:"";
+  $("#pSub").innerHTML=inC?`MSSV ${esc(c.sv.mssv||"—")}${c.sv.khoaQL?" · "+esc(c.sv.khoaQL):""}&nbsp; ${htB(c)} ${badge(c)}`:cur=="cfg"?"Nhập một lần, mọi văn bản tự lấy theo.":cur=="ov"?`${db.cases.length} hồ sơ`:"";
   $("#pAct").innerHTML=inC?(c.close?`<button class="g" data-act="reopen">Mở lại hồ sơ</button>`:`<button class="g" data-act="close">Kết thúc hồ sơ</button>`)+`<button class="x" data-act="del">Xóa hồ sơ</button>`:cur=="ov"&&db.cases.length?`<button class="g" data-act="xlsx">Tải Excel theo dõi</button>`:"";
   const nav=$("#tabs");nav.hidden=!inC;
   if(inC)nav.innerHTML=TABS.filter(t=>t[0]!="hd"||!c.vp.rutGon).map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${cur==t[0]}">${t[1]}</button>`).join("");
@@ -917,7 +953,7 @@ function show(id){
 const RD={ov:rOv,hs:rHs,td:rTd,hd:rHd,vb:rVb,cfg:rCfg};
 function render(){head();renderSide();if(RD[cur])RD[cur]();foldSync()}
 /* vẽ lại mà giữ con trỏ ở ô đang đứng */
-function soft(){const a=document.activeElement,id=a&&a.id&&a.dataset&&(a.dataset.f!==undefined||a.dataset.hd!==undefined||a.dataset.dv!==undefined)?a.id:"",y=window.scrollY,dk=document.querySelector(".desk"),dy=dk?dk.scrollLeft:0;render();if(id){const e=document.getElementById(id);if(e){e.focus({preventScroll:true})}}window.scrollTo(0,y);const d2=document.querySelector(".desk");if(d2)d2.scrollLeft=dy}
+function soft(){const a=document.activeElement,id=a&&a.id&&a.dataset&&(a.dataset.f!==undefined||a.dataset.hd!==undefined||a.dataset.dv!==undefined||a.dataset.cc!==undefined)?a.id:"",y=window.scrollY,dk=document.querySelector(".desk"),dy=dk?dk.scrollLeft:0;render();if(id){const e=document.getElementById(id);if(e){e.focus({preventScroll:true})}}window.scrollTo(0,y);const d2=document.querySelector(".desk");if(d2)d2.scrollLeft=dy}
 function touch(c){if(c)c.upd=Date.now();save()}
 
 /* ---- Tổng quan ---- */
@@ -926,21 +962,26 @@ function rOv(){
   const n=k=>db.cases.filter(c=>stateOf(c).g==k).length,R=db.cases.flatMap(reminders).sort((a,b)=>"roi".indexOf(a.lv)-"roi".indexOf(b.lv)||String(a.d||"9").localeCompare(b.d||"9")),y=String(new Date().getFullYear());
   if(!$("#ovT")){$("#s-ov").innerHTML=`<div class="kpis" id="ovK"></div>
   <div class="card"><h2>Việc cần làm</h2><div class="rem" id="ovR"></div></div>
-  <div class="card" id="ovL"><h2>Danh sách hồ sơ</h2><div class="bar"><input class="search" id="ovq" placeholder="Tìm tên, MSSV, khoa, vi phạm, số QĐ..."><div class="mute cntR" id="ovn"></div></div><div class="tw"><table id="ovT"></table></div><div class="pager" id="ovP"></div></div>
+  <div class="card" id="ovL"><h2>Danh sách hồ sơ</h2><div class="yp" id="ovY"></div><div class="bar"><input class="search" id="ovq" placeholder="Tìm tên, MSSV, khoa, vi phạm, số QĐ..."><div class="mute cntR" id="ovn"></div></div><div class="tw"><table id="ovT"></table></div><div class="pager" id="ovP"></div></div>
   <div class="card"><h2>Thống kê theo năm</h2><div class="tw" id="ovS"></div></div>
   <div class="card fold" id="fImp" data-fd="auto"><h2>Nhập từ file Excel thống kê đang dùng</h2><p class="mute">Tải file "Thống kê kỷ luật" từ Google Sheets về dạng .xlsx (Tệp, Tải xuống, Microsoft Excel) rồi chọn ở đây. App đọc cả sheet trước tháng 7/2026 và sheet theo quy định mới: họ tên, MSSV, email, nội dung vi phạm, mức kỷ luật, tiến độ từng bước, ngày hết hạn. Hồ sơ đã có trong app thì bỏ qua, không ghi đè.</p>
   <div class="bar"><input type="file" id="iFile" accept=".xlsx,.xls" style="max-width:380px"><button class="b" id="iGo">Đọc file</button></div><div class="msg" id="iMsg"></div></div>`}
   const hold=n("hold"),late=db.cases.filter(c=>stateOf(c).late).length,ly=db.cases.filter(c=>stateOf(c).ly).length;
-  $("#ovK").innerHTML=`<div class="kpi"><b>${n("run")}</b>Đang xử lý</div><div class="kpi"><b>${hold}</b>Đang thi hành kỷ luật${ly?`<small>gồm ${ly} quá hạn thu nhận, đã ghi lý do</small>`:""}</div><div class="kpi"><b>${R.filter(r=>r.lv=="r").length}</b>Việc quá hạn${late?`<small>${late} đình chỉ chờ thu nhận lại</small>`:""}</div><div class="kpi"><b>${db.cases.filter(c=>yearOf(c)==y&&stOf(c,"7")=="done").length}</b>Quyết định kỷ luật năm ${y}</div>`;
+  $("#ovK").innerHTML=`<div class="kpi"><b>${n("run")}</b>Đang xử lý</div><div class="kpi"><b>${hold}</b>Đang thi hành kỷ luật${ly?`<small>gồm ${ly} quá hạn thu nhận, đã ghi lý do</small>`:""}</div><div class="kpi"><b>${R.filter(r=>r.lv=="r").length}</b>Việc quá hạn${late?`<small>${late} đình chỉ chờ thu nhận lại</small>`:""}</div><div class="kpi"><b>${db.cases.filter(c=>yearOf(c)==y&&stOf(c,"7")=="done").length}</b>Hồ sơ năm ${y} đã có quyết định</div>`;
   $("#ovR").innerHTML=R.slice(0,30).map(r=>`<button class="${r.lv}" data-c="${r.c.id}" data-to="${r.go}"><span><b>${esc(r.c.sv.name||"Chưa có tên")}</b><br>${esc(r.t)}</span>${r.d?`<time>${sD(r.d)}</time>`:""}</button>`).join("")||'<span class="ok">Không có việc nào đang chờ.</span>';
   rOvT();
   const Y=[...new Set(db.cases.map(yearOf))].sort().reverse(),K=["kt","cc","dc","bt","nn",""];
   $("#ovS").innerHTML=Y.length?`<table>${TH(["Năm","#Khiển trách","#Cảnh cáo","#Đình chỉ","#Buộc thôi học","#Nhắc nhở, khác","#Chưa xác định","#Tổng"])}<tbody>${Y.map(v=>{const L=db.cases.filter(c=>yearOf(c)==v);return`<tr><td><b>${esc(v)}</b></td>${K.map(k=>`<td class="n">${L.filter(c=>(c.vp.ht||"")==k).length||"–"}</td>`).join("")}<td class="n"><b>${L.length}</b></td></tr>`}).join("")}</tbody></table>`:'<span class="mute">Chưa có dữ liệu.</span>';
 }
+let ovY="";/* năm đang xem trong danh sách: "" chưa chọn, "*" tất cả */
 function rOvT(){
-  const q=norm($("#ovq").value||""),base=db.cases.filter(c=>!q||norm([c.sv.mssv,c.sv.name,c.sv.khoaQL,c.vp.nd,(c.so.qd||{}).so].join(" ")).includes(q)).sort((a,b)=>b.created-a.created),L=tfApply("ov",base,OC);
+  const q=norm($("#ovq").value||""),YC={};db.cases.forEach(c=>{const o=YC[yearOf(c)]=YC[yearOf(c)]||{n:0,u:0};o.n++;if(urgent(c))o.u++});
+  if(ovY&&ovY!="*"&&!YC[ovY])ovY="";
+  $("#ovY").innerHTML=[...Object.keys(YC).sort().reverse().map(y=>[y,"Năm "+y,YC[y].n,YC[y].u]),...(db.cases.length?[["*","Tất cả",db.cases.length,0]]:[])].map(([k,l,n,u])=>`<button data-oy="${k}" aria-pressed="${ovY==k}">${l}<span>${n} hồ sơ</span>${u?iRed(`${u} hồ sơ quá hạn hoặc còn từ 30 ngày trở xuống`,u):""}</button>`).join("");
+  if(db.cases.length&&!ovY&&!q){$("#ovn").innerHTML=$("#ovP").innerHTML="";$("#ovT").innerHTML='<tbody><tr><td><div class="empty">Chọn năm ở trên để xem hồ sơ, hoặc gõ vào ô tìm để tìm trong mọi năm.</div></td></tr></tbody>';return}
+  const base=db.cases.filter(c=>(!ovY||ovY=="*"||yearOf(c)==ovY)&&(!q||norm([c.sv.mssv,c.sv.name,c.sv.khoaQL,c.vp.nd,(c.so.qd||{}).so].join(" ")).includes(q))).sort((a,b)=>b.created-a.created),L=tfApply("ov",base,OC);
   $("#ovn").innerHTML=`${L.length} hồ sơ${tfNote("ov")}`;const ph=pagerHTML("ov",L.length,psz,true,"hồ sơ");
-  $("#ovT").innerHTML=tfHead("ov",OC,base)+"<tbody>"+pageOf("ov",L).map(c=>`<tr data-c="${c.id}">${OC.map((o,i)=>i==5?`<td>${badge(c)}</td>`:`<td${i==3?' class="wrap"':i==2||i==4?' class="wr2"':""}>${esc(o.v(c)||"—")}</td>`).join("")}</tr>`).join("")+(L.length?"":`<tr><td colspan="10" class="mute">Chưa có hồ sơ. Bấm "+ Tạo hồ sơ" hoặc nhập từ file Excel ở cuối trang.</td></tr>`)+"</tbody>";
+  $("#ovT").innerHTML=tfHead("ov",OC,base)+"<tbody>"+pageOf("ov",L).map(c=>`<tr data-c="${c.id}">${OC.map((o,i)=>i==5?`<td>${badge(c)}</td>`:i==4?`<td class="wr2">${htB(c)||"—"}</td>`:`<td${i==3?' class="wrap"':i==2?' class="wr2"':""}>${esc(o.v(c)||"—")}</td>`).join("")}</tr>`).join("")+(L.length?"":`<tr><td colspan="10" class="mute">${db.cases.length?"Không có hồ sơ nào khớp.":'Chưa có hồ sơ. Bấm "+ Tạo hồ sơ" hoặc nhập từ file Excel ở cuối trang.'}</td></tr>`)+"</tbody>";
   $("#ovP").innerHTML=ph;
 }
 function rerender(k){if(k=="ov")rOvT()}
@@ -954,7 +995,7 @@ const KDL=()=>`<datalist id="dlK">${db.cfg.dv.khoa.map(k=>`<option value="${esc(
 function rHs(){
   const c=C(),s=suggest(c),h=c.vp.ht,tr=trOf(c),den=denOf(c);
   $("#s-hs").innerHTML=KDL()+(c.close?`<div class="banner">Hồ sơ đã kết thúc: <b>${esc(stateOf(c).t)}</b>${c.close.n?" · "+esc(c.close.n):""}</div>`:"")+lyCard(c)+`<div class="card"><h2>Thông tin người học</h2><div class="fg">
-  ${F("sv.mssv","MSSV",{need:1,t:"num",h:'Nhập xong tự lấy thông tin từ DSSV.'})}${F("sv.name","Họ và tên",{need:1})}${F("sv.dob","Ngày sinh",{t:"date",need:1})}${F("sv.loai","Đối tượng",{t:"sel",op:[["sinh viên","Sinh viên"],["học viên","Học viên"]]})}
+  ${F("sv.mssv","MSSV",{need:1,t:"num",h:'Nhập xong tự lấy thông tin từ DSSV.'})}${F("sv.name","Họ và tên",{need:1})}${F("sv.dob","Ngày sinh",{t:"date",need:1})}${F("sv.loai","Đối tượng",{t:"sel",op:[["sinh viên","Sinh viên"],["học viên","Học viên"]]})}${F("nam","Năm hồ sơ",{t:"sel",op:yOps(c.nam),h:"Theo năm tiếp nhận, không theo ngày quyết định."})}
   ${F("sv.lop","Lớp",{need:1,w:"w2",ph:"Tên lớp (mã lớp), ví dụ: AD001 - Quản trị - K49 (DH49AD001)"})}${F("sv.khoa","Khóa",{need:1,ph:"49 (2023 - 2026)"})}${F("sv.he","Hệ đào tạo",{need:1,li:"dlH",ph:"Đại học chính quy"})}
   ${F("sv.nganh","Ngành",{need:1})}${F("sv.cn","Chuyên ngành",{ph:"để trống nếu không ghi"})}${F("sv.khoaQL","Khoa quản lý",{need:1,li:"dlK",ph:"Khoa Quản trị"})}${F("sv.truong","Trường thành viên",{li:"dlT",ph:tr?tr.ten:"tự lấy theo danh bạ khoa"})}
   ${F("sv.tdMax","Thời gian đào tạo tối đa",{ph:"HKC 2028"})}${F("sv.email","Email trường")}${F("sv.email2","Email cá nhân")}${F("sv.phone","Điện thoại")}</div>
@@ -997,10 +1038,10 @@ function rTd(){
 
 /* ---- Hội đồng ---- */
 const VTS=["Chủ tịch","Ủy viên TT","Ủy viên","Thư ký"];
-const hdTable=(M,k)=>`<div class="tw"><table class="hdt">${TH(["#","Họ và tên (kèm học hàm, học vị)","Chức vụ","Vai trò","",""])}<tbody>${M.map((m,i)=>`<tr><td class="i">${i+1}</td>${m.sl&&k=="cfg"?`<td colspan="2" class="mute">${SLOT[m.sl]} của sinh viên (tự lấy theo danh bạ đơn vị)</td>`:`<td><input id="h${k}${i}n" class="${m.n?"":"need"}" data-hd="${k}|${i}|n" value="${esc(m.n)}" placeholder="${esc(m.sl?SLOT[m.sl]+(m.un?" ("+m.un+")":""):"Họ và tên")}"></td><td><input id="h${k}${i}c" class="${m.cv?"":"need"}" data-hd="${k}|${i}|cv" value="${esc(m.cv)}" placeholder="Chức vụ"></td>`}<td><select id="h${k}${i}v" data-hd="${k}|${i}|vt">${VTS.map(v=>`<option${v==m.vt?" selected":""}>${v}</option>`).join("")}</select></td><td><div class="a2"><button class="ib" data-hm="${k}|${i}|-1" title="Đưa lên" aria-label="Đưa lên"${i?"":" disabled"}>↑</button><button class="ib" data-hm="${k}|${i}|1" title="Đưa xuống" aria-label="Đưa xuống"${i<M.length-1?"":" disabled"}>↓</button></div></td><td><button class="x" data-hx="${k}|${i}">Bỏ</button></td></tr>`).join("")}</tbody></table></div>`;
+const hdTable=(M,k)=>`<div class="tw"><table class="hdt">${TH(["#","Họ và tên (kèm học hàm, học vị)","Chức vụ","Vai trò","",""])}<tbody>${M.map((m,i)=>`<tr><td class="i">${i+1}</td>${m.sl&&k=="cfg"?`<td colspan="2" class="mute">${m.sl=="pdt"?SLOT.pdt+" phụ trách hệ của sinh viên (tự lấy theo 3 dòng bên dưới)":SLOT[m.sl]+" của sinh viên (tự lấy theo danh bạ đơn vị)"}</td>`:`<td><input id="h${k}${i}n" class="${m.n?"":"need"}" data-hd="${k}|${i}|n" value="${esc(m.n)}" placeholder="${esc(m.sl?SLOT[m.sl]+(m.un?" ("+m.un+")":""):"Họ và tên")}"></td><td><input id="h${k}${i}c" class="${m.cv?"":"need"}" data-hd="${k}|${i}|cv" value="${esc(m.cv)}" placeholder="Chức vụ"></td>`}<td><select id="h${k}${i}v" data-hd="${k}|${i}|vt">${VTS.map(v=>`<option${v==m.vt?" selected":""}>${v}</option>`).join("")}</select></td><td><div class="a2"><button class="ib" data-hm="${k}|${i}|-1" title="Đưa lên" aria-label="Đưa lên"${i?"":" disabled"}>↑</button><button class="ib" data-hm="${k}|${i}|1" title="Đưa xuống" aria-label="Đưa xuống"${i<M.length-1?"":" disabled"}>↓</button></div></td><td><button class="x" data-hx="${k}|${i}">Bỏ</button></td></tr>`).join("")}</tbody></table></div>`;
 function rHd(){
   const c=C(),M=council(c),q=(c.so.qdhd||{}).ngay;
-  $("#s-hd").innerHTML=`<div class="card"><h2>Hội đồng kỷ luật của hồ sơ này</h2><p class="mute">${c.hd?"Hội đồng của hồ sơ này đã chỉnh riêng.":"Đang lấy theo Hội đồng mặc định và danh bạ đơn vị trong Thiết lập."} Khoa: <b>${esc(c.sv.khoaQL||"chưa có")}</b>, trường thành viên: <b>${esc((trOf(c)||{}).ten||"chưa có")}</b>. Tên lãnh đạo Trường, Khoa nhập ở đây được nhớ vào danh bạ cho lần sau.</p>
+  $("#s-hd").innerHTML=`<div class="card"><h2>Hội đồng kỷ luật của hồ sơ này</h2><p class="mute">${c.hd?"Hội đồng của hồ sơ này đã chỉnh riêng.":"Đang lấy theo Hội đồng mặc định và danh bạ đơn vị trong Thiết lập."} Khoa: <b>${esc(c.sv.khoaQL||"chưa có")}</b>, trường thành viên: <b>${esc((trOf(c)||{}).ten||"chưa có")}</b>, hệ: <b>${esc(HEL[heOf(c)]||"chưa có")}</b>. Tên lãnh đạo Trường, Khoa nhập ở đây được nhớ vào danh bạ cho lần sau.</p>
   ${hdTable(M,"c")}<div class="bar" style="margin:14px 0 0"><button class="g" data-act="hadd">+ Thêm thành viên</button>${c.hd?'<button class="g" data-act="hreset">Lấy lại Hội đồng mặc định</button>':""}<button class="b" data-doc="qdhd">Soạn quyết định thành lập</button><span class="mute cntR">${M.length} thành viên, ${voters(c)} người cho ý kiến${q?` · hạn họp ${sD(addD(q,10))}`:""}</span></div></div>`;
 }
 
@@ -1035,7 +1076,6 @@ function jump(p){
 }
 
 /* ---- Thiết lập ---- */
-const CCL=[["luat1","Luật Giáo dục đại học"],["luat2","Luật sửa đổi Luật Giáo dục"],["chuyen","QĐ chuyển thành Đại học"],["bgd","Quy chế làm việc Ban Giám đốc (chỉ dùng ở QĐ thành lập Hội đồng)"],["ctsv","Quy định Công tác sinh viên"],["qtkl","Quy trình xử lý kỷ luật"]];
 function rCfg(){
   const g=db.cfg,dv=(k,F2)=>g.dv[k].map((x,i)=>`<tr><td class="i">${i+1}</td>${F2.map(f=>`<td>${f[0]=="truong"?`<select id="v${k}${i}t" data-dv="${k}|${i}|truong"><option value="">Chưa chọn</option>${g.dv.truong.map(t=>`<option${t.ten==x.truong?" selected":""}>${esc(t.ten)}</option>`).join("")}</select>`:`<input id="v${k}${i}${f[0]}" data-dv="${k}|${i}|${f[0]}" value="${esc(x[f[0]]||"")}" placeholder="${esc(f[1])}">`}</td>`).join("")}<td><button class="x" data-dvx="${k}|${i}">Bỏ</button></td></tr>`).join("");
   $("#s-cfg").innerHTML=`<div class="banner">Tên người chỉ lưu trong dữ liệu của bạn, không nằm trong trang web. Có file khởi tạo thì vào <button class="g" data-go="data" style="padding:3px 10px;font-size:13px">Sao lưu / Khôi phục</button> để nạp một lần.</div>
@@ -1043,11 +1083,83 @@ function rCfg(){
   ${F("cfg.kyQD.tren","Chức danh ký quyết định",{t:"area"})}${F("cfg.kyQD.ten","Họ tên người ký quyết định",{need:1,ph:"GS.TS. ..."})}${F("cfg.kyTT.tren","Chức danh ký tờ trình",{t:"area"})}${F("cfg.kyTT.ten","Họ tên người ký tờ trình",{need:1,ph:"ThS. ..."})}
   ${F("cfg.cb.ten","Cán bộ phụ trách kỷ luật",{need:1,ph:"Ông/Bà ..."})}${F("cfg.cb.cv","Chức vụ cán bộ phụ trách",{t:"area"})}${F("cfg.lh.sdt","Số điện thoại liên hệ")}${F("cfg.lh.ten","Tên người liên hệ trong email",{ph:"để trống nếu không ghi"})}
   ${F("cfg.lh.noi","Nơi nộp bản kiểm điểm")}${F("cfg.lh.from","Gửi từ tài khoản Gmail",{ph:"để trống = tài khoản đang đăng nhập"})}${F("cfg.lh.qt","Link quy trình xử lý kỷ luật")}${F("cfg.lh.pl","Link phụ lục khung vi phạm")}</div></div>
-  <div class="card"><h2>Hội đồng mặc định</h2><p class="mute">Áp dụng cho mọi hồ sơ chưa chỉnh riêng. Ba dòng lãnh đạo Trường, Chánh Văn phòng, lãnh đạo Khoa tự lấy theo khoa của sinh viên.</p>${hdTable(g.hd,"cfg")}<div class="bar" style="margin:14px 0 0"><button class="g" data-act="chadd">+ Thêm thành viên cố định</button>${Object.keys(SLOT).filter(s=>!g.hd.some(m=>m.sl==s)).map(s=>`<button class="g" data-slot="${s}">+ ${SLOT[s]}</button>`).join("")}</div></div>
+  <div class="card"><h2>Hội đồng mặc định</h2><p class="mute">Áp dụng cho mọi hồ sơ chưa chỉnh riêng. Lãnh đạo Trường, Chánh Văn phòng, lãnh đạo Khoa tự lấy theo khoa của sinh viên, Phó Trưởng ban Đào tạo tự lấy theo hệ.</p>${hdTable(g.hd,"cfg")}<div class="bar" style="margin:14px 0 0"><button class="g" data-act="chadd">+ Thêm thành viên cố định</button>${Object.keys(SLOT).filter(s=>!g.hd.some(m=>m.sl==s)).map(s=>`<button class="g" data-slot="${s}">+ ${SLOT[s]}</button>`).join("")}</div>
+  <h2 style="margin:20px 0 4px">Phó Trưởng ban Đào tạo theo hệ</h2><p class="mute" style="margin-top:0">Hồ sơ thuộc hệ nào thì Hội đồng tự lấy người phụ trách hệ đó, theo ô Hệ đào tạo của sinh viên.</p>
+  <datalist id="dlDT">${(g.dt.ds||[]).map(x=>`<option value="${esc(x)}">`).join("")}</datalist><div class="fg">${Object.keys(HEL).map(k=>F(`cfg.dt.${k}.n`,HEL[k],{need:1,li:"dlDT",ph:"ThS. ..."})+F(`cfg.dt.${k}.cv`,"Chức vụ ghi trên văn bản")).join("")}</div></div>
+  <div class="card" id="dvC"><h2>Cập nhật danh bạ từ trang web UEH</h2><div id="dvU">${dvUI()}</div></div>
   <div class="card"><h2>Danh bạ trường thành viên</h2><div class="tw"><table class="hdt">${TH(["#","Trường","Lãnh đạo dự Hội đồng","Chức vụ","Chánh Văn phòng","Chức vụ",""])}<tbody>${dv("truong",[["ten","Tên trường"],["ln","Họ và tên"],["lc","Hiệu trưởng Trường ..."],["vn","Họ và tên"],["vc","Chánh Văn phòng Trường ..."]])}</tbody></table></div><button class="g" data-dva="truong" style="margin-top:12px">+ Thêm trường</button></div>
   <div class="card"><h2>Danh bạ khoa, viện</h2><div class="tw"><table class="hdt">${TH(["#","Khoa, viện","Thuộc trường","Lãnh đạo Khoa","Chức vụ",""])}<tbody>${dv("khoa",[["ten","Khoa ..."],["truong"],["ln","Họ và tên"],["lc","Trưởng khoa ..."]])}</tbody></table></div><button class="g" data-dva="khoa" style="margin-top:12px">+ Thêm khoa</button></div>
-  <div class="card"><h2>Căn cứ pháp lý</h2><p class="mute">Khi có văn bản mới thay thế, sửa ở đây là mọi văn bản tự đổi.</p><div class="fg">${CCL.map(x=>F("cfg.cc."+x[0],x[1],{t:"area",w:"w2"})).join("")}</div><button class="g" data-act="ccreset" style="margin-top:12px">Lấy lại căn cứ gốc</button></div>
+  <div class="card"><h2>Căn cứ pháp lý</h2><p class="mute">Kéo ô số thứ tự để đổi chỗ, thứ tự ở đây là thứ tự trên văn bản. Sửa, thêm hay bỏ thì bản xem trước và file Word của mọi hồ sơ đổi theo.</p>${g.ccs.map((x,i)=>`<div class="cc" data-ccr="${i}"><div class="cch" draggable="true" title="Kéo để đổi thứ tự"><b>⠿</b>${i+1}</div><div><input type="text" id="cc${x.id}n" data-cc="${i}|ten" value="${esc(x.ten||"")}" placeholder="Tên gọi ngắn, chỉ để dễ nhớ" aria-label="Tên gọi ngắn"><textarea id="cc${x.id}t" class="${x.t?"":"need"}" data-cc="${i}|t" placeholder="Căn cứ Quyết định số ... ngày ... của ... về việc ...;" aria-label="Nội dung căn cứ">${esc(x.t||"")}</textarea><div class="ccd">${Object.keys(CCD).map(k=>`<label><input type="checkbox" data-ccd="${i}|${k}"${x.d.split(" ").includes(k)?" checked":""}>${CCD[k]}</label>`).join("")}</div></div><div class="a2"><button class="ib" data-ccm="${i}|${i-1}" title="Đưa lên" aria-label="Đưa lên"${i?"":" disabled"}>↑</button><button class="ib" data-ccm="${i}|${i+1}" title="Đưa xuống" aria-label="Đưa xuống"${i<g.ccs.length-1?"":" disabled"}>↓</button><button class="x" data-ccx="${i}">Bỏ</button></div></div>`).join("")}<div class="bar" style="margin:14px 0 0"><button class="b" data-act="ccadd">+ Thêm căn cứ</button><button class="g" data-act="ccreset">Lấy lại căn cứ gốc</button></div>
   <div class="card"><h2>Hình hướng dẫn trên Smart Office</h2><p class="mute">Dùng trong văn bản Thông tin xin ý kiến, mỗi hình theo sau một bước. Chọn một file Word xin ý kiến cũ để app tự lấy hình, hoặc chọn 4 hình theo thứ tự.</p><div class="bar"><input type="file" id="gFile" accept=".docx,image/png,image/jpeg" multiple style="max-width:380px">${g.imgs.length?'<button class="x" data-act="imgdel">Bỏ hình</button>':""}</div><div class="msg" id="gMsg"></div><div class="imgs">${g.imgs.map((m,i)=>`<img src="${m.d}" alt="Hình bước ${i+1}">`).join("")}</div></div>`;
+}
+/* ---- danh bạ đơn vị đọc từ trang web UEH ----
+   Trình duyệt thường không cho đọc thẳng trang khác, khi đó dùng cách sao chép cả trang rồi dán. */
+let DV={};
+const dvR=()=>{const e=$("#dvU");if(e)e.innerHTML=dvUI()};
+const webUrl=u=>/^https?:\/\//i.test(u||"");
+function dvUI(){
+  const u=db.cfg.web.dv,D=DV.ds;
+  return`<p class="mute">Đọc trang lãnh đạo các đơn vị để cập nhật trường thành viên, khoa, viện bên dưới. App cho xem trước rồi mới lưu.</p>
+  <div class="fg">${F("cfg.web.dv","Link trang lãnh đạo các đơn vị",{w:"wf",need:1,ph:"https://www.ueh.edu.vn/..."})}</div>
+  <div class="bar" style="margin:12px 0 0"><button class="b" data-act="dvget">Cập nhật danh bạ</button>${webUrl(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">Mở trang này</a>`:""}<span class="msg" id="dvM" style="margin:0">${DV.msg||""}</span></div>
+  ${DV.man?`<div class="sug o"><b>Trình duyệt không cho app đọc thẳng trang này.</b> Làm 3 bước, khoảng 10 giây:<ol style="margin:6px 0 10px;padding-left:22px"><li>Bấm <a href="${esc(webUrl(u)?u:"")}" target="_blank" rel="noopener">mở trang lãnh đạo các đơn vị</a>.</li><li>Trên trang đó nhấn Ctrl+A rồi Ctrl+C.</li><li>Quay lại đây bấm <button class="b" data-act="dvpaste" style="margin-left:0">Dán và đọc</button> hoặc nhấn Ctrl+V vào ô dưới.</li></ol><textarea id="dvT" placeholder="Dán nội dung trang vào đây" aria-label="Nội dung trang"></textarea></div>`:""}
+  ${D?`<div class="sug"><b>${D.length?`Có ${D.length} đơn vị cần cập nhật`:"Danh bạ đã khớp với trang web"}</b> (đọc được ${DV.nT} trường, ${DV.nK} khoa, viện).${D.length?`<div class="dvl">${D.map((x,i)=>`<label><input type="checkbox" data-dvk="${i}"${x.on?" checked":""}><span><b>${esc(x.ten)}</b>${x.moi?' <span class="ok">thêm mới</span>':""}<br>${x.ch.map(c=>`${c.l}: ${c.o?`<s>${esc(c.o)}</s> đổi thành `:""}<b>${esc(c.v)}</b>`).join("<br>")}</span></label>`).join("")}</div><button class="b" data-act="dvok" style="margin-left:0">Lưu vào danh bạ</button><button class="g" data-act="dvno">Bỏ qua</button>`:""}${DV.gone.length?`<p class="mute" style="margin:8px 0 0">Không thấy trên trang nên giữ nguyên: ${esc(DV.gone.join(", "))}.</p>`:""}${DV.dtx.length?`<p class="no" style="margin:8px 0 0">Không còn thấy ở Ban Đào tạo trên trang: ${esc(DV.dtx.join(", "))}. Kiểm tra lại 3 Phó Trưởng ban ở trên.</p>`:""}</div>`:""}`;
+}
+async function dvGet(){
+  const u=db.cfg.web.dv;if(!webUrl(u)){DV={msg:'<span class="no">Nhập link bắt đầu bằng https:// trước.</span>'};dvR();return}
+  DV={msg:"Đang đọc trang…"};dvR();
+  try{const a=new AbortController(),t=setTimeout(()=>a.abort(),12000),r=await fetch(u,{credentials:"omit",signal:a.signal});if(!r.ok)throw 0;const h=await r.text();clearTimeout(t);dvRead(h)}
+  catch(e){DV={man:1};dvR()}
+}
+async function dvPaste(){
+  try{const L=await navigator.clipboard.read();for(const k of["text/html","text/plain"])for(const x of L)if(x.types.includes(k)){dvRead(await(await x.getType(k)).text());return}}catch(e){}
+  $("#dvT").focus();toast("Nhấn Ctrl+V để dán vào ô.");
+}
+/* trang web hoặc nội dung dán thành từng dòng, ô trong bảng cách nhau bằng tab */
+function dvLines(s){
+  if(/<(table|div|p|body|tr)\b/i.test(s)){
+    const B=/^(P|DIV|LI|UL|OL|TABLE|TBODY|SECTION|ARTICLE|H[1-6]|BR|TR|TD|TH|HEADER|FOOTER)$/,one=n=>n.textContent.replace(/\s+/g," ").trim();
+    const w=n=>n.nodeType==3?n.data.replace(/\s+/g," "):n.nodeType!=1||/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(n.tagName)?"":n.tagName=="TR"&&!n.querySelector("table")?"\n"+[...n.children].map(one).join("\t")+"\n":(x=>B.test(n.tagName)?"\n"+x+"\n":x)([...n.childNodes].map(w).join(""));
+    s=w(new DOMParser().parseFromString(s,"text/html").body)}
+  return s.split(/\r?\n/).map(l=>l.split(/\t|\s\|\s|^\||\|$/).map(x=>x.replace(/[*\s\u00a0]+/g," ").trim()).filter(x=>x&&!/^\d+\.?$/.test(x))).filter(l=>l.length);
+}
+const dvBare=s=>norm(String(s||"").replace(/^((GS|PGS|TSKH|TS|ThS|CN|KS|BS|Ông|Bà)\b\.?\s*)+/i,"")).replace(/[^a-z0-9]+/g," ");
+const dvKey=s=>norm(s).replace(/[^a-z0-9]+/g," ").trim();
+function dvParse(s){
+  const isR=x=>/^(phó |quyền |q\.\s*)?(hiệu trưởng|trưởng|viện trưởng|giám đốc|chánh)/.test(hn(x)),isN=x=>/^(GS|PGS|TSKH|TS|ThS|CN|KS|BS|Ông|Bà)\b[.\s]/i.test(x);
+  const T=[],K=[],dt=[];let sch=null,to=null,wait="";
+  const put=(n,r)=>{if(to&&!/danh dự/i.test(r))to.push({n:n.replace(/\s*\(.*$/,""),r:r.replace(/\s*\([^)]*\)/g,"").trim()})};
+  for(const l of dvLines(s)){
+    if(l.length>1){const[a,b]=l;wait="";if(isR(a)&&!isR(b))put(b,a);else if(isR(b))put(a,b);continue}
+    const x=l[0];if(isR(x)){if(wait)put(wait,x);wait="";continue}if(isN(x)){wait=x;continue}wait="";
+    let h=x.replace(/^(\d+|[IVX]+)[.)]\s+/,"").replace(/\s*(-|–|\()\s*[A-Z]{2,6}\)?$/,"").replace(/[:.]$/,"").trim();if(h.length>120)continue;if(h==h.toUpperCase()&&/\s/.test(h)&&!/^UEH/.test(h))h=h[0]+h.slice(1).toLowerCase();const k=hn(h);
+    if(/^(trường|ueh mekong|phân hiệu) ?/.test(k)){sch={ten:h,gh:[],vp:[]};T.push(sch);to=sch.gh}
+    else if(sch&&/^ban giám (hiệu|đốc)/.test(k))to=sch.gh;
+    else if(sch&&/^văn phòng/.test(k))to=sch.vp;
+    else if(sch&&/^(khoa|viện) /.test(k)){const u={ten:h,truong:sch.ten,p:[]};K.push(u);to=u.p}
+    else if(/^ban đào tạo$/.test(k)){sch=null;to=dt}
+    else{to=null;if(/^(ban|đơn vị|đảng|công đoàn|đoàn|hội|chương trình|tạp chí|ký túc|thư viện|nhà|cfvg|trung tâm giáo dục thể chất)( |$)/.test(k))sch=null}
+  }
+  return{T:T.filter(t=>t.gh.length||t.vp.length),K:K.filter(k=>k.p.length),dt:dt.filter(x=>/^phó/i.test(x.r)).map(x=>x.n)};
+}
+function dvRead(s){
+  const R=dvParse(s),V=db.cfg.dv,ds=[];
+  if(!R.T.length||!R.K.length){DV={man:1,msg:'<span class="no">Không thấy danh sách trường, khoa trong nội dung này. Kiểm tra lại link hoặc sao chép lại cả trang.</span>'};dvR();return}
+  /* người đang có trong danh bạ mà trang vẫn ghi ở đơn vị đó thì giữ, chỉ đổi chức vụ */
+  const pick=(L,cur,hd)=>L.find(x=>cur&&dvBare(x.n)==dvBare(cur))||L.find(x=>hd.test(hn(x.r)))||L.find(x=>/phụ trách/i.test(x.r))||L[0];
+  const cv=(r,ten)=>{r=r.replace(/văn phòng/gi,"Văn phòng");return/khoa$/i.test(r)?r+ten.replace(/^khoa/i,""):r+" "+ten};
+  const add=(k,ten,F1)=>{const o=V[k].find(z=>dvKey(z.ten)==dvKey(ten)),ch=F1.filter(([f,,v])=>v&&(f=="ln"||f=="vn"?String((o||{})[f]||"").trim()!=v:hn((o||{})[f])!=hn(v))).map(([f,l,v])=>({f,l,v,o:(o||{})[f]||""}));if(!o||ch.length)ds.push({k,ten,moi:!o,ch,on:true})};
+  for(const t of R.T){const o=V.truong.find(z=>dvKey(z.ten)==dvKey(t.ten))||{},g=pick(t.gh,o.ln,/^(hiệu trưởng|giám đốc)/),v=pick(t.vp,o.vn,/^(chánh|trưởng)/);
+    add("truong",t.ten,[["ln","Lãnh đạo",g&&g.n],["lc","Chức vụ",g&&cv(g.r,t.ten)],["vn","Chánh Văn phòng",v&&v.n],["vc","Chức vụ",v&&cv(v.r,t.ten)]])}
+  for(const u of R.K){const o=V.khoa.find(z=>dvKey(z.ten)==dvKey(u.ten))||{},g=pick(u.p,o.ln,/^(trưởng khoa|viện trưởng|giám đốc)/),tr=(V.truong.find(z=>dvKey(z.ten)==dvKey(u.truong))||{ten:u.truong}).ten;
+    add("khoa",u.ten,[["truong","Thuộc",tr],["ln","Lãnh đạo",g.n],["lc","Chức vụ",cv(g.r,u.ten)]])}
+  const on=[...R.T,...R.K].map(x=>dvKey(x.ten));
+  DV={ds,nT:R.T.length,nK:R.K.length,dt:R.dt,gone:[...V.truong,...V.khoa].filter(z=>z.ten&&!on.includes(dvKey(z.ten))).map(z=>z.ten),dtx:R.dt.length?Object.values(db.cfg.dt).filter(x=>x&&x.n&&!R.dt.some(n=>dvBare(n)==dvBare(x.n))).map(x=>x.n):[]};
+  if(R.dt.length){db.cfg.dt.ds=R.dt;save()}dvR();
+}
+function dvApply(){
+  const V=db.cfg.dv;let n=0;for(const x of DV.ds){if(!x.on)continue;let o=V[x.k].find(z=>dvKey(z.ten)==dvKey(x.ten));if(!o){o={ten:x.ten};V[x.k].push(o)}x.ch.forEach(c=>o[c.f]=c.v);n++}
+  DV={msg:`<span class="ok">Đã cập nhật ${n} đơn vị.</span>`};save();soft();
 }
 async function loadImgs(fs){
   const out=[],add=async(u8,mime)=>{const bl=new Blob([u8],{type:mime}),bm=await createImageBitmap(bl);let s="";for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode(...u8.subarray(i,i+8192));out.push({w:bm.width,h:bm.height,d:`data:${mime};base64,`+btoa(s)})};
@@ -1108,7 +1220,7 @@ function mergeDb(x){
   const used=new Set(),qd=c=>((c.so||{}).qd||{}).so||"";
   for(const c of x.cases||[]){
     const s=c.sv||{},y=c.nam||c.so&&c.created?yearOf({so:{},...c}):"",ten=norm(s.name);
-    const P=D.cases.filter(o=>!used.has(o.id)&&yearOf(o)==y&&(s.mssv&&o.sv.mssv?s.mssv==o.sv.mssv:ten&&norm(o.sv.name)==ten)&&!(qd(o)&&qd(c)&&qd(o)!=qd(c)));
+    const P=D.cases.filter(o=>!used.has(o.id)&&(yearOf(o)==y||o.id==c.id||qd(c)&&qd(o)==qd(c))&&(s.mssv&&o.sv.mssv?s.mssv==o.sv.mssv:ten&&norm(o.sv.name)==ten)&&!(qd(o)&&qd(c)&&qd(o)!=qd(c)));
     const m=P.find(o=>o.id==c.id)||P.find(o=>qd(c)&&qd(o)==qd(c))||(P.length==1?P[0]:P.find(o=>norm(o.vp.nd)==norm((c.vp||{}).nd)));
     if(!m){if(c.bs)R.thieu.push(s.name||s.mssv);else if(!D.cases.some(o=>o.id==c.id)){const n=JSON.parse(JSON.stringify(c));D.cases.push(n);used.add(n.id);R.them++}continue}
     used.add(m.id);let n=0;const who=m.sv.name||m.sv.mssv;
@@ -1116,8 +1228,8 @@ function mergeDb(x){
     m.st=m.st||{};for(const k in c.st||{}){const o=m.st[k]||{};if(!o.s&&!o.n&&!o.d&&(c.st[k].s||c.st[k].n)){m.st[k]={...c.st[k]};n++}}
     if(!m.hd&&c.hd){m.hd=c.hd;n++}
     if(n){R.o+=n;R.hs++}}
-  const g=x.cfg||{},G=D.cfg;for(const k of["kyQD","kyTT","cb","lh","cc"])if(g[k])R.cfg+=fill(G[k],g[k],"","");
-  (g.hd||[]).forEach(m=>{if(!m.n||m.sl)return;const o=G.hd.find(z=>!z.sl&&!z.n&&norm(z.cv)==norm(m.cv));if(o){o.n=m.n;R.cfg++}});
+  const g=x.cfg||{},G=D.cfg;for(const k of["kyQD","kyTT","cb","lh","dt","web"])if(g[k])R.cfg+=fill(G[k],g[k],"","");
+  (g.hd||[]).forEach(m=>{if(!m.n||m.sl)return;if(!g.dt&&hn(m.cv)==hn(PDT)){if(!G.dt.cq.n){G.dt.cq.n=m.n;R.cfg++}return}const o=G.hd.find(z=>!z.sl&&!z.n&&norm(z.cv)==norm(m.cv));if(o){o.n=m.n;R.cfg++}});
   for(const k of["truong","khoa"])((g.dv||{})[k]||[]).forEach(m=>{if(!m.ten)return;const o=G.dv[k].find(z=>hn(z.ten)==hn(m.ten));if(o)R.cfg+=fill(o,m,"","");else{G.dv[k].push({...m});R.cfg++}});
   if(!(G.imgs||[]).length&&(g.imgs||[]).length){G.imgs=g.imgs;R.cfg++}
   return{D,R};
@@ -1137,9 +1249,9 @@ function saveBl(el){
 }
 
 /* ================= SỰ KIỆN ================= */
-function openNew(){$("#nM").value="";$("#nN").value="";$("#nV").innerHTML=hvOpts("");$("#nMsg").textContent="";$("#pDlg").showModal();$("#nM").focus()}
+function openNew(){$("#nM").value="";$("#nN").value="";$("#nV").innerHTML=hvOpts("");$("#nY").innerHTML=yOps().map(([v])=>`<option${v==new Date().getFullYear()?" selected":""}>${v}</option>`).join("");$("#nMsg").textContent="";$("#pDlg").showModal();$("#nM").focus()}
 async function createC(){
-  const c=newCase();c.sv.mssv=cleanId($("#nM").value);c.sv.name=nice($("#nN").value);if(!c.sv.mssv&&!c.sv.name){$("#nMsg").textContent="Nhập MSSV hoặc họ tên.";return}
+  const c=newCase();c.nam=$("#nY").value;c.sv.mssv=cleanId($("#nM").value);c.sv.name=nice($("#nN").value);if(!c.sv.mssv&&!c.sv.name){$("#nMsg").textContent="Nhập MSSV hoặc họ tên.";return}
   const v=$("#nV").value;if(v)setHv(c,v);try{if(c.sv.mssv)await fillSv(c)}catch(e){}
   db.cases.push(c);db.curC=c.id;yOpen=yearOf(c);touch(c);$("#pDlg").close();show("hs");const s=prior(c);if(s.length)toast(`Sinh viên này đã có ${s.length} quyết định kỷ luật trước đó.`);
 }
@@ -1149,7 +1261,9 @@ const act={
 fill:()=>doFill(true),useht(){const c=C();c.vp.ht=suggest(c).ht;if(c.vp.ht=="dc"&&!c.vp.thang)c.vp.thang=12;touch(c);soft()},
 vote(){const c=C();c.vote={dy:String(voters(c)),kdy:"0",ky:"0"};touch(c);soft()},
 hadd(){const c=C();freeze(c).push({n:"",cv:"",vt:"Ủy viên"});touch(c);soft()},hreset(){const c=C();if(confirm("Bỏ phần chỉnh riêng và lấy lại Hội đồng mặc định?")){c.hd=null;touch(c);soft()}},
-chadd(){db.cfg.hd.push({n:"",cv:"",vt:"Ủy viên"});save();soft()},ccreset(){if(confirm("Lấy lại nội dung căn cứ gốc của app?")){db.cfg.cc=DCFG().cc;save();soft()}},imgdel(){db.cfg.imgs=[];save();soft()},
+chadd(){db.cfg.hd.push({n:"",cv:"",vt:"Ủy viên"});save();soft()},ccreset(){const D=DCFG().ccs,A=db.cfg.ccs.filter(x=>!D.some(y=>y.id==x.id));if(confirm(`Lấy lại nội dung và thứ tự 6 căn cứ gốc của app?${A.length?" Căn cứ bạn tự thêm vẫn giữ, xếp ở cuối.":""}`)){db.cfg.ccs=[...D,...A];save();soft()}},
+ccadd(){const x={id:uid(),ten:"",t:"",d:"qdhd qdkl rg"};db.cfg.ccs.push(x);save();soft();$("#cc"+x.id+"t").focus()},
+dvget:()=>dvGet(),dvpaste:()=>dvPaste(),dvread:()=>dvRead($("#dvT").value),dvok:()=>dvApply(),dvno(){DV={};dvR()},imgdel(){db.cfg.imgs=[];save();soft()},
 reopen(){const c=C();c.close=null;touch(c);soft()},
 close(){const c=C();$("#clS")&&$("#clS").remove();const d=document.createElement("dialog");d.id="clS";d.innerHTML=`<div class="dh">Kết thúc hồ sơ</div><div class="db"><label for="clK">Lý do</label><select id="clK"><option value="khong">Không phải hành vi vi phạm kỷ luật (bước 1b)</option><option value="nhac">Nhắc nhở, chuyển Khoa xử lý, không ra quyết định</option><option value="som">Chấm dứt hiệu lực trước thời hạn</option><option value="khac">Kết thúc khác</option></select><label for="clN" style="margin-top:12px">Ghi chú</label><textarea id="clN"></textarea><div class="bar"><button class="b" data-act="closeok">Kết thúc hồ sơ</button><button class="g" data-act="closeno">Hủy</button></div></div>`;document.body.appendChild(d);d.showModal()},
 closeno(){$("#clS").remove()},closeok(){const c=C();c.close={k:$("#clK").value,n:$("#clN").value.trim(),at:Date.now()};$("#clS").remove();touch(c);soft()},
@@ -1169,6 +1283,7 @@ document.addEventListener("click",e=>{
   const cb=at("data-c");if(cb!==null){db.curC=cb;yOpen=yearOf(C());save();show(at("data-to")||(TABS.some(x=>x[0]==cur)?cur:"hs"));return}
   const dc=at("data-doc");if(dc!==null){curDoc=dc;if(cur=="vb"){render();window.scrollTo(0,0)}else show("vb");return}
   const tb=at("data-t");if(tb!==null){show(tb);return}
+  const oy=at("data-oy");if(oy!==null){ovY=ovY==oy?"":oy;pg.ov=1;TF.ov={f:{},s:null};rOvT();return}
   const yr=at("data-yr");if(yr!==null){yOpen=yOpen==yr?"":yr;renderSide();return}
   if(d.endt){endOpen.has(d.endt)?endOpen.delete(d.endt):endOpen.add(d.endt);renderSide();return}
   if(d.ly){const c=C();c.vp.lyDo=LYDO[+d.ly];touch(c);soft();return}
@@ -1177,6 +1292,8 @@ document.addEventListener("click",e=>{
   if(d.st!==undefined){const c=C(),[k,s]=d.st.split("|"),o=c.st[k]=c.st[k]||{};o.s=s;if(s=="done"&&!o.d&&!SK[k][4]&&k!="4")o.d=today();touch(c);soft();return}
   if(d.rst){const c=C();if(c.ov[curDoc]){delete c.ov[curDoc][d.rst];if(!Object.keys(c.ov[curDoc]).length)delete c.ov[curDoc]}touch(c);soft();return}
   if(d.hm||d.hx){const[k,i,s]=(d.hm||d.hx).split("|"),A=k=="cfg"?db.cfg.hd:freeze(C());if(d.hm){const j=+i+ +s;if(j>=0&&j<A.length)[A[+i],A[j]]=[A[j],A[+i]]}else A.splice(+i,1);touch(k=="cfg"?null:C());soft();return}
+  if(d.ccm){const[i,j]=d.ccm.split("|");ccMove(+i,+j);return}
+  if(d.ccx){const x=db.cfg.ccs[+d.ccx];if(!x.t&&!x.ten||confirm(`Bỏ căn cứ "${x.ten||x.t.slice(0,60)}"? Mọi văn bản sẽ không còn dòng này.`)){db.cfg.ccs.splice(+d.ccx,1);save();soft()}return}
   if(d.slot){db.cfg.hd.splice(2,0,{sl:d.slot,vt:"Ủy viên"});save();soft();return}
   if(d.dva){db.cfg.dv[d.dva].push({ten:""});save();soft();return}
   if(d.dvx){const[k,i]=d.dvx.split("|");if(confirm(`Bỏ ${db.cfg.dv[k][+i].ten||"dòng này"} khỏi danh bạ?`)){db.cfg.dv[k].splice(+i,1);save();soft()}return}
@@ -1193,11 +1310,16 @@ document.addEventListener("change",e=>{
     if(p=="vp.hv")setHv(c,v);else sp(r,q,p=="sv.mssv"?cleanId(v):v);
     if(/^so\.\w+\.so$/.test(p))sp(r,q,v.replace(/\s*\/.*$/,"").replace(/^số\s*/i,""));
     if(p=="vp.ht"&&v=="dc"&&!c.vp.thang)c.vp.thang=12;
+    if(p=="nam"){yOpen=v;if(ovY!="*")ovY=v}
     if(p=="vp.ht"&&(v=="dc"||v=="bt"))c.vp.rutGon=false;
     touch(p.startsWith("cfg.")?null:c);
     if(p=="sv.mssv"&&v){setTimeout(()=>doFill(false),0);return}setTimeout(soft,0);return}
+  if(d.cc){const[i,f]=d.cc.split("|");db.cfg.ccs[+i][f]=t.value.trim();save();setTimeout(soft,0);return}
+  if(d.ccd){const[i,k]=d.ccd.split("|"),x=db.cfg.ccs[+i],S=new Set(x.d.split(" ").filter(Boolean));t.checked?S.add(k):S.delete(k);x.d=[...S].join(" ");save();return}
+  if(d.dvk!==undefined){DV.ds[+d.dvk].on=t.checked;return}
   if(d.hd){const[k,i,f]=d.hd.split("|"),A=k=="cfg"?db.cfg.hd:freeze(C()),m=A[+i];m[f]=t.value.trim();
     if(k=="c"&&m.sl&&f!="vt"&&m[f]){const c=C(),D=db.cfg.dv;if(m.sl=="kld"&&c.sv.khoaQL){let x=kOf(c);if(!x){x={ten:c.sv.khoaQL,truong:c.sv.truong||""};D.khoa.push(x)}x[f=="n"?"ln":"lc"]=m[f]}
+      else if(m.sl=="pdt"){const x=db.cfg.dt[heOf(c)];if(x&&f=="n"&&!x.n)x.n=m.n}
       else if(m.sl!="kld"&&trOf(c)){let x=trOf(c);if(!D.truong.includes(x))D.truong.push(x);x[(m.sl=="tld"?"l":"v")+(f=="n"?"n":"c")]=m[f]}}
     touch(k=="cfg"?null:C());setTimeout(soft,0);return}
   if(d.dv){const[k,i,f]=d.dv.split("|"),o=db.cfg.dv[k][+i],old=o[f];o[f]=t.value.trim();if(k=="truong"&&f=="ten")db.cfg.dv.khoa.forEach(x=>{if(x.truong==old)x.truong=o.ten});save();if(f=="ten"||f=="truong")setTimeout(soft,0);return}
@@ -1209,7 +1331,15 @@ document.addEventListener("change",e=>{
 });
 document.addEventListener("input",e=>{const t=e.target;if(t.id=="tfq")tfList();else if(t.id=="pSearch")renderSide();else if(t.id=="ovq"){pg.ov=1;rOvT()}});
 document.addEventListener("focusout",e=>{const t=e.target;if(t.classList&&t.classList.contains("bl"))saveBl(t)});
-document.addEventListener("paste",e=>{const b=e.target.closest&&e.target.closest(".bl");if(!b)return;e.preventDefault();document.execCommand("insertText",false,e.clipboardData.getData("text/plain").replace(/\r?\n+/g," "))});
+/* kéo thả đổi thứ tự căn cứ */
+function ccMove(i,j){const A=db.cfg.ccs;if(i==j||j<0||j>=A.length)return;A.splice(j,0,A.splice(i,1)[0]);save();soft()}
+let ccD=-1;const ccClr=()=>document.querySelectorAll(".cc.up,.cc.dn").forEach(x=>x.classList.remove("up","dn"));
+const ccAt=e=>{const r=ccD>=0&&e.target.closest&&e.target.closest("[data-ccr]");if(!r)return null;const b=r.getBoundingClientRect();return{r,i:+r.dataset.ccr,dn:e.clientY>b.top+b.height/2}};
+document.addEventListener("dragstart",e=>{const h=e.target.closest&&e.target.closest(".cch");if(!h)return;const r=h.closest(".cc");ccD=+r.dataset.ccr;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain","");e.dataTransfer.setDragImage(r,20,20);setTimeout(()=>r.classList.add("drag"),0)});
+document.addEventListener("dragover",e=>{const o=ccAt(e);if(ccD<0)return;e.preventDefault();ccClr();if(o&&o.i!=ccD)o.r.classList.add(o.dn?"dn":"up")});
+document.addEventListener("drop",e=>{if(ccD<0)return;e.preventDefault();const o=ccAt(e),i=ccD;ccD=-1;ccClr();if(o)ccMove(i,o.i+(o.dn?1:0)-(i<o.i+(o.dn?1:0)?1:0))});
+document.addEventListener("dragend",()=>{ccD=-1;ccClr();document.querySelectorAll(".cc.drag").forEach(x=>x.classList.remove("drag"))});
+document.addEventListener("paste",e=>{if(e.target.id=="dvT"){const h=e.clipboardData.getData("text/html");if(h){e.preventDefault();dvRead(h)}else setTimeout(()=>dvRead(e.target.value),0);return}const b=e.target.closest&&e.target.closest(".bl");if(!b)return;e.preventDefault();document.execCommand("insertText",false,e.clipboardData.getData("text/plain").replace(/\r?\n+/g," "))});
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&(e.target.id=="nM"||e.target.id=="nN")){e.preventDefault();createC()}if(e.key=="Escape"&&e.target.classList&&e.target.classList.contains("bl"))e.target.blur()});
 const FSUM={},fHas={fImp:()=>db.cases.length>0};
 function foldPref(id){try{return localStorage.getItem("kl-fold-"+id)}catch(e){return null}}
