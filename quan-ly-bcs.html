@@ -253,9 +253,10 @@ input.sc{width:64px;padding:4px 7px;text-align:right;border:1px solid var(--line
 <div class="tw"><table id="qpT"></table></div><div class="pager" id="qpPg"></div><p class="note"><i>Ghi chú: Ban cán sự đạt kết quả đánh giá từ "Hoàn thành" trở lên</i></p></div></section>
 <section id="s-log"><div class="card"><h2>Lịch sử thay đổi BCS</h2><div class="bar"><input class="search" id="gq" placeholder="Tìm mã lớp, tên, lý do..."><button class="g" id="gDl">Tải Excel lịch sử</button><div class="mute cntR" id="gn"></div></div>
 <div class="tw"><table id="gt"></table></div><div class="pager" id="gpg"></div></div></section>
-<section id="s-master"><div class="card fold" id="fDssv" data-fd="auto"><h2>Nạp DSSV (dữ liệu gốc sinh viên)</h2><p id="dInfo"></p>
+<section id="s-master"><div class="card fold" id="fDssv" data-fd="auto"><h2>DSSV (dữ liệu gốc sinh viên)</h2><p id="dInfo"></p>
 <p class="mute">Dùng để tự điền họ tên, SĐT, email khi nhập MSSV và kiểm tra BCS còn học, đúng lớp. App chỉ giữ các cột cần dùng: MSSV, họ tên, mã lớp SV, khóa, tình trạng, SĐT, email.</p>
-<div class="bar"><button class="b" id="dShcd">Lấy từ app SHCD học bù</button><span class="mute">hoặc</span><input type="file" id="dFile" accept=".xlsx,.xls,.csv" style="max-width:340px"><button class="g" id="dGo">Tải file DSSV</button></div><div class="msg" id="dMsg"></div></div>
+<div class="bar"><button class="b" onclick="location.href='index.html#dssv'">Cập nhật DSSV ở Trang chủ</button></div>
+<details><summary>Nạp riêng cho app này (khi không muốn đổi DSSV dùng chung)</summary><div class="bar" style="margin-top:8px"><button class="g" id="dShcd">Lấy từ app SHCD học bù</button><span class="mute">hoặc</span><input type="file" id="dFile" accept=".xlsx,.xls,.csv" style="max-width:340px"><button class="g" id="dGo">Tải file DSSV</button></div><div class="msg" id="dMsg"></div></details></div>
 <div class="card"><h2>Tình trạng được coi là còn học</h2><p class="mute">BCS có tình trạng không được tick sẽ bị đánh dấu "Không còn học".</p><div class="chk" id="mSt"></div></div>
 <div class="card"><h2>Danh sách sinh viên</h2><div class="bar"><input class="search" id="mq" placeholder="Tìm MSSV, tên, mã lớp..."><div class="mute cntR" id="mn"></div></div><div class="tw"><table id="mt"></table></div><div class="pager" id="mpg"></div></div></section>
 <section id="s-data"><div class="card"><h2>Dùng chung dữ liệu trên nhiều máy</h2>
@@ -680,6 +681,27 @@ async function fromShcd(){
   catch(e){msg.textContent=e.message||String(e)}
 }
 
+/* ---- DSSV dùng chung, cập nhật ở Trang chủ (xem dssv.js) ---- */
+async function pullDssv(){
+  let d;try{
+    d=await new Promise((res,rej)=>{const r=indexedDB.open("dssv",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+    const get=k=>new Promise((res,rej)=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+    const m=await get("meta");
+    if(m&&m.at>(db.dssvSh||0)){const s=await get("db");
+      if(s&&s.at>(db.dssvSh||0)&&takeDssv(s)){
+        db.dssvSh=s.at;db.dssvAt=s.at;db.dssvSrc=`Trang chủ (${s.src})`;syncSt();
+        /* file đồng bộ chưa mở: chỉ lưu trên máy, không đổi savedAt để khỏi bị hiểu là mới hơn file */
+        if(FS.h&&(!FS.ok||FS.stop))await kvPut("db",db);else save();
+        render()}}
+    d.transaction("kv","readwrite").objectStore("kv").put({at:db.dssvSh||0},"app:bcs");
+  }catch(e){console.warn("DSSV dùng chung:",e)}finally{if(d)d.close()}
+}
+function takeDssv(s){
+  const L=lightFrom(s.cols,s.students.map(x=>x.x));if(!L||!L.length)return false;
+  db.students=L;$("#iDssv").checked=false;return true;
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")pullDssv()});
+
 /* ---- danh sách lớp & CVHT ---- */
 function classFrom(h,r){
   const g=i=>i<0?"":String(r[i]??"").trim(),iK=h.indexOf("khóa"),iD=h.indexOf("khoa"),iE=h.lastIndexOf("email");
@@ -969,7 +991,7 @@ function renderLog(){
 async function dlLog(){const t=T();download2(`Lich_su_BCS_${slug(t.name)}.xlsx`,await xlsxOut([{name:"Lịch sử",rows:[["Thời gian","Khóa","Mã lớp","Tên lớp","Chức vụ","Trước","Sau","Lý do"],...t.log.map(x=>[dtstr(x.at),"K"+x.kk,x.ma,x.ten,x.pl,x.from,x.to,x.reason||""])]}]))}
 function renderMaster(){
   const sv=stVals();$("#mSt").innerHTML=sv.size?[...sv].sort((a,b)=>b[1]-a[1]).map(([v,n])=>`<label><input type="checkbox" value="${esc(v)}"${db.stOk.includes(v)?" checked":""}>${esc(v)} (${n})</label>`).join(""):'<span class="mute">Chưa có DSSV.</span>';
-  $("#dInfo").innerHTML=db.students.length?`Đang có <b>${db.students.length}</b> sinh viên, nạp từ ${esc(db.dssvSrc||"file")} lúc ${dtstr(db.dssvAt||Date.now())}.`+(oldDssv()?` <span class="no">Bản DSSV này nạp từ phiên bản cũ của app nên chưa lưu số CCCD/CMND. Bấm "Lấy từ app SHCD học bù" hoặc nạp lại file DSSV để có CCCD.</span>`:""):"Chưa có DSSV.";
+  $("#dInfo").innerHTML=db.students.length?`Đang có <b>${db.students.length}</b> sinh viên, nạp từ ${esc(db.dssvSrc||"file")} lúc ${dtstr(db.dssvAt||Date.now())}.`+(oldDssv()?` <span class="no">Bản DSSV này nạp từ phiên bản cũ của app nên chưa lưu số CCCD/CMND. Bấm "Lấy từ app SHCD học bù" hoặc nạp lại file DSSV để có CCCD.</span>`:""):"Chưa có DSSV. Tải một lần ở Trang chủ, app này tự nhận.";
   const q=$("#mq").value.trim(),C=[{l:"MSSV",v:s=>s.mssv},{l:"Họ và tên",v:s=>s.name},{l:"Mã lớp SV",v:s=>s.cls},{l:"Khóa",v:s=>s.khoa},{l:"Tình trạng",v:s=>s.st},{l:"SĐT",v:s=>s.phone},{l:"Email",v:s=>s.email},{l:"CCCD/CMND",v:s=>s.cccd||""}];
   const base=q?db.students.filter(s=>norm([s.mssv,s.name,s.cls,s.cccd||""].join(" ")).includes(norm(q))):db.students,L=tfApply("mt",base,C);
   $("#mn").innerHTML=`<b>${L.length}</b> / ${db.students.length} SV`+tfNote("mt");$("#mpg").innerHTML=pagerHTML("mt",L.length);
@@ -1550,7 +1572,7 @@ function actT(a){const t=T();if(!t)return;
   else if(a=="lock")lockT();
   else if(a=="reopen"){if(confirm("Mở lại học kỳ này? Kết quả đối chiếu sẽ tính lại theo DSSV hiện tại.")){t.snap=null;save();show(cur)}}
   else if(a=="del")delT(t.id)}
-function applyDb(d){db=d;fix();syncSt();clearTimeout(st);st=setTimeout(async()=>{try{const x=await idb();x.transaction("kv","readwrite").objectStore("kv").put(db,"db")}catch(e){}},50);buildSections();show(db.curT?(cur=="master"||cur=="data"?cur:"home"):"empty")}
+function applyDb(d){db=d;fix();syncSt();clearTimeout(st);st=setTimeout(async()=>{try{const x=await idb();x.transaction("kv","readwrite").objectStore("kv").put(db,"db")}catch(e){}},50);buildSections();show(db.curT?(cur=="master"||cur=="data"?cur:"home"):"empty");pullDssv()}
 
 /* ---- sự kiện ---- */
 document.addEventListener("click",e=>{
@@ -1673,7 +1695,7 @@ document.addEventListener("change",e=>{
   if(t.dataset.ps!==undefined){psz=+t.value;for(const k in pg)pg[k]=1;render();return}
   if(t.dataset.ef!==undefined&&E&&t.tagName=="SELECT"){edInput(t);return}
   if(t.id=="rsFile"){const f=t.files[0];if(!f)return;const r=new FileReader();
-    r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.terms))throw 0;if(!confirm("Khôi phục sẽ thay toàn bộ dữ liệu hiện tại. Tiếp tục?"))return;db=d;fix();syncSt();save();buildSections();show(db.curT?"home":"empty");$("#dataMsg").textContent="Đã khôi phục dữ liệu."}catch(x){$("#dataMsg").textContent="File không đúng định dạng sao lưu của app BCS."}};
+    r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.terms))throw 0;if(!confirm("Khôi phục sẽ thay toàn bộ dữ liệu hiện tại. Tiếp tục?"))return;db=d;fix();syncSt();save();buildSections();show(db.curT?"home":"empty");pullDssv();$("#dataMsg").textContent="Đã khôi phục dữ liệu."}catch(x){$("#dataMsg").textContent="File không đúng định dạng sao lưu của app BCS."}};
     r.readAsText(f);t.value=""}
 });
 document.addEventListener("input",e=>{const t=e.target;
@@ -1695,7 +1717,7 @@ try{if(localStorage.getItem("bcs-noside"))sideSet(true)}catch(e){}
   fix();syncSt();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   buildSections();show(db.curT?"home":"empty");
   try{const h=await kvGet("fh");if(h){FS.h=h;if((await h.queryPermission({mode:"readwrite"}))==="granted"){try{await fsLoad(true)}catch(e){FS.ok=false}}}}catch(e){}
-  fsUI();
+  fsUI();if(db.dssvSh)$("#iDssv").checked=false;pullDssv();
 })();
 document.addEventListener("keydown",e=>{const t=e.target;if(t.classList&&t.classList.contains("why")&&e.key=="Enter"&&!e.shiftKey){e.preventDefault();t.blur()}});
 
