@@ -109,7 +109,7 @@ th.fh .fi{font-size:11px;opacity:.55;white-space:nowrap}th.fh.on{color:var(--ora
 .cch{cursor:grab;user-select:none;text-align:center;color:var(--mute);font-weight:700;font-size:13px;line-height:1.2;padding:6px 0;border-radius:6px;background:#f2f7f8}.cch:hover{background:var(--soft);color:var(--teal)}.cch b{display:block;font-size:18px}
 .cc input[type=text]{padding:7px 10px;font-size:14px;font-weight:600;margin-bottom:8px}.cc textarea{min-height:60px;field-sizing:content}.ccd{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}.ccd label{display:flex;gap:6px;align-items:center;margin:0;color:var(--ink)}
 :is(.stp.done,.stp.skip,.xg) :is(.need,.lay):not(#x){background:#fff;border-color:var(--line)}.vbl .kh{width:13px;height:13px;vertical-align:-2px;margin-right:5px}
-select[data-dv]{min-width:min(345px,70vw)}select[data-hd]{min-width:130px}textarea.dai.dai{min-height:0;field-sizing:content;max-height:320px;resize:none;overflow-wrap:anywhere;line-height:1.4}.gp{display:flex;gap:9px;align-items:center;margin:6px 0 10px;font-size:14px;font-weight:600;color:#b42318}.gp .ir{margin:0}.tabs .ir{margin-left:6px}.trong{padding:70px 20px;text-align:center;color:var(--mute);font-size:16px}
+select[data-dv]{min-width:min(345px,70vw)}select[data-hd]{min-width:130px}textarea.dai.dai{min-height:0;field-sizing:content;max-height:320px;resize:none;overflow-wrap:anywhere;line-height:1.4}.gp{display:flex;gap:9px;align-items:center;margin:6px 0 10px;font-size:14px;font-weight:600;color:#b42318}.gp .ir{margin:0}.gp .dchip{white-space:nowrap;flex:none}.tabs .ir{margin-left:6px}.trong{padding:70px 20px;text-align:center;color:var(--mute);font-size:16px}
 .cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 10px}.cap label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px 16px}.fg2 select{text-overflow:ellipsis}.str{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.str .gc{flex:1 1 220px;min-width:0;width:auto;padding:7px 12px;font-size:14px}.str select.gc{padding-right:32px;text-overflow:ellipsis}.str textarea.gc{flex-basis:100%;min-height:0;field-sizing:content;max-height:220px}.stp .tt{margin:4px 0 0;font-size:14px}.sth select{width:auto;padding:6px 32px 6px 12px;font-size:14px;font-weight:600}.drr{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:12px 0 0;font-size:13px;color:var(--mute)}.drr .dchip{padding:3px 10px;font-size:13px}
 .dvl{display:flex;flex-direction:column;gap:6px;margin:12px 0;max-height:420px;overflow:auto}.dvl label{display:flex;gap:10px;align-items:flex-start;margin:0;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 12px}.dvl input{margin-top:4px}.dvl s{color:var(--mute)}
 .pi .sub{font-size:12px;color:var(--mute)}.sgrp{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;margin:6px 0 0}
@@ -611,12 +611,14 @@ function suggest(c){
 
 /* ---- nhắc việc ---- */
 function reminders(c){
-  const R=[],T0=today(),st=stateOf(c),add=(lv,d,t,go,k,p)=>R.push({c,lv,d,t,go,k,p}),du=k=>!!XONG[k](c);
+  const R=[],T0=today(),st=stateOf(c),du=k=>!!(XONG[k]&&XONG[k](c)),
+    /* bước đủ thông tin mà chưa bấm Xong thì vẫn nhắc hạn, chỉ tới nút Xong */
+    add=(lv,d,t,go,k,p)=>R.push(d&&k&&k<"7"&&du(k)?{c,lv,d,t:t+" Đã đủ thông tin, làm xong thì bấm Xong.",go,k,p:"xong."+k}:{c,lv,d,t,go,k,p});
   if(st.g=="run"&&!st.late){
     const s=curStep(c),K=stepKeys(c);
-    if(!stOf(c,"2")&&K.includes("2")&&c.kd.den&&!du("2")){const n=dayDiff(T0,c.kd.den);if(n<0)add("r",c.kd.den,`Quá hạn nộp bản kiểm điểm ${-n} ngày. Chưa nộp thì ghi nhận và chuyển bước tiếp theo.`,"vb:kd","2","kd.st");else if(n<=3)add("o",c.kd.den,n?`Còn ${n} ngày là hết hạn nộp bản kiểm điểm.`:"Hôm nay hết hạn nộp bản kiểm điểm.","vb:kd","2","kd.st")}
-    if(!stOf(c,"3")&&c.b3.han&&!du("3")){const n=dayDiff(T0,c.b3.han);if(n<0)add("r",c.b3.han,"Đã hết hạn phản hồi của CVHT, Khoa. Lập biên bản làm việc.","vb:bb3","3","b3.gioBB");else if(n<=2)add("o",c.b3.han,"Sắp hết hạn phản hồi của CVHT, Khoa.","vb:bb3","3","b3.gioBB")}
-    const h=(c.so.qdhd||{}).ngay;if(!c.vp.rutGon&&h&&!stOf(c,"6.2")&&!du("6.2")){const l=addD(h,10),n=dayDiff(T0,l);add(n<0?"r":n<=4?"o":"i",l,n<0?`Quá hạn họp Hội đồng ${-n} ngày (10 ngày từ ngày thành lập).`:`Hội đồng phải có biên bản chậm nhất ${sD(l)}, còn ${n} ngày.`,"vb:bbhd","6.2","so.bb.ngay")}
+    if(!stOf(c,"2")&&K.includes("2")&&c.kd.den){const n=dayDiff(T0,c.kd.den);if(n<0)add("r",c.kd.den,`Quá hạn nộp bản kiểm điểm ${-n} ngày. Chưa nộp thì ghi nhận và chuyển bước tiếp theo.`,"vb:kd","2","kd.st");else if(n<=3)add("o",c.kd.den,n?`Còn ${n} ngày là hết hạn nộp bản kiểm điểm.`:"Hôm nay hết hạn nộp bản kiểm điểm.","vb:kd","2","kd.st")}
+    if(!stOf(c,"3")&&c.b3.han){const n=dayDiff(T0,c.b3.han);if(n<0)add("r",c.b3.han,"Đã hết hạn phản hồi của CVHT, Khoa. Lập biên bản làm việc.","vb:bb3","3","b3.gioBB");else if(n<=2)add("o",c.b3.han,"Sắp hết hạn phản hồi của CVHT, Khoa.","vb:bb3","3","b3.gioBB")}
+    const h=(c.so.qdhd||{}).ngay;if(!c.vp.rutGon&&h&&!stOf(c,"6.2")){const l=addD(h,10),n=dayDiff(T0,l);add(n<0?"r":n<=4?"o":"i",l,n<0?`Quá hạn họp Hội đồng ${-n} ngày (10 ngày từ ngày thành lập).`:`Hội đồng phải có biên bản chậm nhất ${sD(l)}, còn ${n} ngày.`,"vb:bbhd","6.2","so.bb.ngay")}
     if(c.vp.ht=="kt"&&c.vp.ngay){const l=addM(c.vp.ngay,12),n=dayDiff(T0,l);if(n<0)add("r",l,"Đã quá thời hiệu 12 tháng của hình thức khiển trách.","hs","","vp.ngay");else if(n<=60)add("o",l,`Thời hiệu xử lý khiển trách còn ${n} ngày.`,"hs","","vp.ngay")}
     const q=(c.so.qd||{}).ngay,e=c.vp.ht=="dc"&&q&&!stOf(c,"7")?denOf(c):"";if(e&&!c.vp.lyDo){const n=dayDiff(T0,e);if(n<=45)add(n<0?"r":"o",e,n<0?"Đã hết thời hạn đình chỉ theo ngày quyết định, bước 7 chưa bấm Xong.":`Còn ${n} ngày là hết thời hạn đình chỉ, bước 7 chưa bấm Xong.`,"td","7","so.qd.ngay")}
     if(!R.length&&s&&XONG[s]&&du(s))add("i","",`Bước ${s} đã đủ thông tin, làm xong thì bấm Xong.`,"td",s);
@@ -632,8 +634,8 @@ const gap=c=>{const T0=today();return reminders(c).filter(x=>x.lv=="r"||x.d&&day
 const urgent=c=>{const r=gap(c)[0];return r?r.t:""};
 /* việc gấp nằm ở tab nào: việc của một bước có ở Tiến độ và ở văn bản của bước đó */
 const vbCua=r=>r.go.startsWith("vb:")?r.go.slice(3):r.k&&SK[r.k][3].length?SK[r.k][3][0]:"";
-const gapO=(c,tab)=>gap(c).filter(r=>tab=="hs"?r.go=="hs":tab=="td"?r.go!="hs":tab=="vb"?vbCua(r):false);
-const gapP=L=>L.map(r=>`<p class="gp">${iRed(r.t)}<span>${esc(r.t)}</span></p>`).join("");
+const gapO=(c,tab)=>gap(c).filter(r=>tab=="hs"?r.go=="hs"||r.p=="vp.lyDo":tab=="td"?r.go!="hs":tab=="vb"?vbCua(r):false);
+const gapP=L=>L.map(r=>`<p class="gp">${iRed(r.t)}<span>${esc(r.t)}</span>${r.p&&r.p.startsWith("xong.")&&cur=="vb"?`<button class="dchip" data-p="${r.p}">Tới nút Xong</button>`:""}</p>`).join("");
 
 /* ---- lấy thông tin sinh viên từ DSSV ở Trang chủ, app SHCD, BCS trên cùng trình duyệt ---- */
 let SRC=null;
@@ -1044,7 +1046,7 @@ function rHs(){
   ${F("sv.nganh","Ngành",{need:1})}${F("sv.cn","Chuyên ngành",{ph:"để trống nếu không ghi"})}${F("sv.khoaQL","Khoa quản lý",{w:"w2",need:1,li:"dlK",ph:"Khoa Quản trị"})}${F("sv.truong","Trường thành viên",{w:"w2",li:"dlT",au:tr&&tr.ten})}
   ${F("sv.tdMax","Thời gian đào tạo tối đa",{ph:"HKC 2028"})}${F("sv.email","Email trường")}${F("sv.email2","Email cá nhân")}${F("sv.phone","Điện thoại")}</div>
   <div class="bar" style="margin:14px 0 0"><button class="g" data-act="fill">Lấy lại từ DSSV</button><span class="mute" id="svMsg"></span></div></div>
-  <div class="card"><h2>Hành vi vi phạm</h2>${gapP(gapO(c,"hs"))}<div class="fg">
+  <div class="card"><h2>Hành vi vi phạm</h2>${gapP(gapO(c,"hs").filter(r=>r.go=="hs"))}<div class="fg">
   ${F("vp.hv","Hành vi theo phụ lục",{t:"sel",raw:hvOpts(c.vp.hv),w:"wf"})}${F("vp.ngay","Ngày vi phạm hoặc phát hiện",{t:"date",h:"Dùng để nhắc thời hiệu 12 tháng của khiển trách."})}${F("vp.link","Link minh chứng",{w:"w2",ph:"https://drive.google.com/..."})}
   ${F("vp.nd","Nội dung vi phạm ghi vào văn bản",{t:"area",need:1,w:"wf",ph:"sử dụng phiếu điểm chứng chỉ TOEIC không hợp pháp để xét chuẩn đầu ra tiếng Anh...",h:'Viết tiếp sau chữ "sinh viên đã có hành vi ...". Câu này đi vào mọi văn bản.'})}
   ${F("vp.khi","Thời điểm, địa điểm xảy ra",{ph:"vào ngày 02/8/2026 tại phòng thi B2.411",w:"w2",h:"Ghi vào tờ trình."})}
@@ -1118,7 +1120,7 @@ function tnSet(c,v){
 }
 function gcSet(c,k,v){const o=c.st[k]=c.st[k]||{};o.n=v;if(k=="1"&&c.close&&c.close.tn)c.close.n=v}
 /* Dữ liệu nhập ở Văn bản, Tiến độ chỉ đọc lại. XONG cho biết bước nào đã đủ thông tin, còn bước chỉ xong khi người dùng bấm Xong. */
-const XONG={"2":c=>c.kd.st,"3":c=>c.b3.gioBB&&(c.b3.ngayBB||c.b3.ngay),"4":c=>(c.so.tt||{}).ngay,"5":c=>(c.so.qdhd||{}).ngay,"6.1":c=>(c.so.xin||{}).ngay,"6.2":c=>(c.so.bb||{}).ngay&&phieu(c).du,"7":c=>(c.so.qd||{}).ngay,"8":c=>(c.so.ttx||{}).ngay};
+const XONG={"2":c=>c.kd.st,"3":c=>c.b3.cv&&c.b3.gioBB&&(c.b3.ngayBB||c.b3.ngay),"4":c=>(c.so.tt||{}).ngay,"5":c=>(c.so.qdhd||{}).ngay,"6.1":c=>(c.so.xin||{}).ngay,"6.2":c=>(c.so.bb||{}).ngay&&phieu(c).du,"7":c=>(c.so.qd||{}).ngay,"8":c=>(c.so.ttx||{}).ngay};
 const phieu=c=>{const V=["dy","kdy","ky"],n=voters(c),s=V.reduce((a,k)=>a+(+c.vote[k]||0),0);return{n,s,co:V.some(k=>c.vote[k]!==undefined&&c.vote[k]!==""),du:s>0&&s==n}};
 /* ô của từng bước ở Tiến độ, cùng dữ liệu với Văn bản nên sửa bên nào bên kia cũng đổi */
 const soT=(c,k,l,m,h)=>F(`so.${k}.so`,"Số "+l,{x:1,ph:"Có số thì điền"})+F(`so.${k}.ngay`,"Ngày "+l,{t:"date",need:m.need,x:1,h});
@@ -1205,7 +1207,8 @@ function rVb(){
 }
 /* nhảy tới ô còn thiếu */
 function jump(p){
-  if(!p)return;if(p=="hd"||p.startsWith("hd.")){show("hd");const e=document.querySelector("#s-hd .need");if(e)e.focus();return}
+  if(!p)return;if(p.startsWith("xong.")){if(cur!="td")show("td");const e=document.querySelector(`#s-td [data-st="${p.slice(5)}|done"]`);if(e){e.scrollIntoView({block:"center"});e.focus()}return}
+  if(p=="hd"||p.startsWith("hd.")){show("hd");const e=document.querySelector("#s-hd .need");if(e)e.focus();return}
   const id="f-"+p.replace(/\W/g,"-"),go=()=>{const s=document.querySelector("section.on #"+id);if(s){s.scrollIntoView({block:"center"});s.focus();return true}};
   if(go())return;const n=NHA(p);if(n&&docsFor(C()).some(d=>d[0]==n))toGo("vb:"+n);else show(p.startsWith("cfg.")?"cfg":"hs");setTimeout(go,30);
 }
