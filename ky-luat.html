@@ -517,6 +517,13 @@ const UEH="Đại học Kinh tế Thành phố Hồ Chí Minh";
 const PDT="Phó Trưởng ban Đào tạo",HEL={cq:"Đại học chính quy",vl:"Vừa làm vừa học, liên thông",sdh:"Sau đại học"};
 /* căn cứ pháp lý: d là danh sách văn bản dùng căn cứ đó, thứ tự trong mảng là thứ tự trên văn bản */
 const CCD={qdhd:"QĐ thành lập Hội đồng",qdkl:"QĐ kỷ luật",rg:"QĐ kỷ luật rút gọn",xyk:"Thông tin xin ý kiến"};
+/* khoa, viện thuộc trường nào (theo trang UEH), dùng khi danh bạ của người dùng chưa có đơn vị đó */
+const DVG={
+  "Trường Kinh doanh":["Khoa Quản trị","Khoa Kinh doanh quốc tế - Marketing","Khoa Tài chính","Khoa Ngân hàng","Khoa Kế toán","Khoa Du lịch","Viện Phát triển Nguồn nhân lực và Kinh doanh"],
+  "Trường Kinh tế, Luật và Quản lý nhà nước":["Khoa Kinh tế","Khoa Tài chính công","Khoa Luật","Khoa Quản lý nhà nước","Khoa Toán - Thống kê","Khoa Ngoại ngữ","Viện Khoa học chính trị - xã hội","Viện Kinh tế Môi trường Đông Nam Á","Viện Nghiên cứu chính sách nông nghiệp và sức khỏe","Viện Tài chính bền vững","Viện Toán ứng dụng"],
+  "Trường Công nghệ và Thiết kế":["Khoa Công nghệ thông tin kinh doanh","Khoa Thiết kế Truyền thông","Viện Công nghệ thông minh và tương tác","Viện Đổi mới sáng tạo","Viện Đô thị thông minh và Quản lý"],
+  "Trường Tài năng":["Khoa Tài năng kinh doanh","Viện Đào tạo quốc tế","Viện Khoa học quốc tế"],
+  "UEH Mekong":["Khoa Tài chính - Kế toán","Khoa Kinh doanh quản lý","Khoa Công nghệ","Khoa Cơ bản"]};
 const DCFG=()=>({
   kyQD:{tren:"KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC",ten:""},kyTT:{tren:"KT. TRƯỞNG BAN\nPHÓ TRƯỞNG BAN",ten:""},
   cb:{ten:"",cv:"Chuyên viên Ban Chăm sóc người học, phụ trách công tác xử lý kỷ luật người học UEH"},
@@ -531,8 +538,7 @@ const DCFG=()=>({
   dt:{cq:{n:"",cv:PDT},vl:{n:"",cv:PDT},sdh:{n:"",cv:PDT}},
   web:{dv:"https://www.ueh.edu.vn/gioi-thieu/lanh-dao/lanh-dao-cac-don-vi"},
   hd:[{n:"",cv:"Phó Giám đốc UEH",vt:"Chủ tịch"},{n:"",cv:"Phó Trưởng ban phụ trách Ban Chăm sóc người học",vt:"Ủy viên TT"},{sl:"tld",vt:"Ủy viên"},{sl:"tvp",vt:"Ủy viên"},{sl:"kld",vt:"Ủy viên"},{sl:"pdt",vt:"Ủy viên"},{n:"",cv:"Trưởng ban Tài chính - Kế hoạch đầu tư",vt:"Ủy viên"},{n:"",cv:"Bí thư Đoàn Thanh niên UEH",vt:"Ủy viên"},{n:"",cv:"Chủ tịch Hội Sinh viên UEH",vt:"Ủy viên"},{n:"",cv:"Phó Trưởng ban Chăm sóc người học",vt:"Thư ký"},{n:"",cv:"Chuyên viên Ban Chăm sóc người học",vt:"Thư ký"}],
-  dv:{truong:[{ten:"Trường Kinh doanh"},{ten:"Trường Kinh tế, Luật và Quản lý nhà nước"},{ten:"Trường Công nghệ và Thiết kế"}],
-    khoa:[["Khoa Quản trị",0],["Khoa Ngân hàng",0],["Khoa Ngoại ngữ",1],["Khoa Toán - Thống kê",1],["Khoa Công nghệ thông tin kinh doanh",2]].map(([ten,i])=>({ten,truong:["Trường Kinh doanh","Trường Kinh tế, Luật và Quản lý nhà nước","Trường Công nghệ và Thiết kế"][i]}))},
+  dv:{truong:Object.keys(DVG).map(ten=>({ten})),khoa:Object.entries(DVG).flatMap(([truong,K])=>K.map(ten=>({ten,truong})))},
   imgs:[]});
 const SLOT={tld:"Lãnh đạo Trường thành viên",tvp:"Chánh Văn phòng Trường",kld:"Lãnh đạo Khoa",pdt:PDT};
 let cur="ov",curDoc="tt";
@@ -545,6 +551,9 @@ function fix(){
   if(!c.dt&&c.hd){c.dt=D.dt;const i=c.hd.findIndex(m=>!m.sl&&hn(m.cv)==hn(PDT));if(i>=0){c.dt.cq.n=c.hd[i].n||"";c.hd[i]={sl:"pdt",vt:c.hd[i].vt}}}
   for(const k in D){if(c[k]===undefined)c[k]=D[k];else if(!Array.isArray(D[k]))for(const j in D[k])if(c[k][j]===undefined)c[k][j]=D[k][j]}
   db.cases.forEach(x=>{const n=newCase();for(const k in n){if(x[k]===undefined)x[k]=n[k];else if(k=="kd"||k=="b3"||k=="sv")for(const j in n[k])if(x[k][j]===undefined)x[k][j]=n[k][j]}x.nam=yearOf(x)});
+  /* khoa trong danh bạ từng bị nhớ kèm mã, ví dụ "Khoa CNTK - Khoa ...": đưa về tên đúng, trùng thì gộp */
+  c.dv.khoa=c.dv.khoa.filter(k=>{const t=boMa(k.ten);if(t==k.ten)return true;const o=c.dv.khoa.find(z=>z!==k&&dvKey(z.ten)==dvKey(t));if(!o){k.ten=t;return true}for(const f in k)if(!o[f])o[f]=k[f];return false});
+  db.cases.forEach(khopKhoa);
   if(!db.cases.some(x=>x.id==db.curC))db.curC=null;
 }
 const C=()=>db.cases.find(x=>x.id==db.curC)||null;
@@ -642,14 +651,28 @@ async function fillSv(c,force){
   const S=await loadSrc(),x=S.M.get(String(c.sv.mssv||"").trim());if(!x)return S.M.size?"none":"nosrc";
   const l=S.L.get(x.cls)||{},ten=x.tl||l.ten||"",set=(k,v)=>{if(v&&(force||!c.sv[k]))c.sv[k]=v};
   set("name",x.name);set("dob",x.dob);set("lop",ten?ten+(x.cls?` (${x.cls})`:""):x.cls);set("khoa",String(x.khoa||"").replace(/^K(?=\d)/i,"").replace(/^khóa\s*/i,""));set("he",x.he);set("nganh",x.nganh);set("cn",x.cn);set("email",x.email);set("email2",x.email2);set("phone",x.phone);
-  const q=x.kql||l.dv;if(q)set("khoaQL",/^(khoa|viện|trung tâm)/i.test(q)?q:"Khoa "+q);
+  const q=x.kql||l.dv;if(q){const k=chuanKhoa(q);set("khoaQL",/^(khoa|viện|trung tâm)/i.test(k)?k:"Khoa "+k)}khopKhoa(c);
   if(l.cv&&!c.b3.cv)c.b3.cv=nice(l.cv);if(l.ce&&!c.b3.mail)c.b3.mail=l.ce;
   return "ok";
 }
 
 /* ---- hội đồng ---- */
-const kOf=c=>db.cfg.dv.khoa.find(k=>hn(k.ten)==hn(c.sv.khoaQL||""))||null;
-const trOf=c=>{const n=c.sv.truong||(kOf(c)||{}).truong||"";return db.cfg.dv.truong.find(t=>hn(t.ten)==hn(n))||(n?{ten:n}:null)};
+const kTim=t=>{const n=dvKey(t||"");return n?db.cfg.dv.khoa.find(k=>dvKey(k.ten)==n)||null:null};
+const kOf=c=>kTim(c.sv.khoaQL);
+const trCua=t=>(kTim(t)||{}).truong||Object.keys(DVG).find(k=>DVG[k].some(x=>dvKey(x)==dvKey(t||"")))||"";
+/* DSSV ghi "CNTK - Khoa Công nghệ...": bỏ mã, chỉ giữ "Khoa/Viện ..."; tên có gạch thật như "Khoa Toán - Thống kê" thì giữ */
+const boMa=s=>String(s||"").replace(/\s+/g," ").trim().replace(/^.*\s[-–]\s*(?=(khoa|viện|trung tâm)\s)/i,"").replace(/^(khoa\s+)?[A-Z][A-Z0-9.]{1,9}\s*[-–]\s*(?=\S)/,"");
+function chuanKhoa(s){
+  const t=boMa(s);if(!t)return"";const A=[...db.cfg.dv.khoa.map(k=>k.ten),...Object.values(DVG).flat()];
+  for(const x of[t,"Khoa "+t,"Viện "+t]){const o=A.find(k=>dvKey(k)==dvKey(x));if(o)return o}
+  return t!=s&&!/^(khoa|viện|trung tâm|trường|phân hiệu|ueh|ban)\b/i.test(t)?"Khoa "+t:t;
+}
+/* khớp khoa với danh bạ rồi điền trường thành viên; trường do người dùng tự nhập thì giữ (trA là giá trị app đã điền) */
+function khopKhoa(c){
+  if(c.sv.khoaQL)c.sv.khoaQL=chuanKhoa(c.sv.khoaQL);
+  if(!c.sv.truong||c.sv.truong==c.trA){const t=trCua(c.sv.khoaQL);if(t){c.sv.truong=c.trA=t}else if(c.sv.truong){c.sv.truong="";delete c.trA}}
+}
+const trOf=c=>{const n=c.sv.truong||trCua(c.sv.khoaQL);return db.cfg.dv.truong.find(t=>hn(t.ten)==hn(n))||(n?{ten:n}:null)};
 /* hệ đào tạo của hồ sơ, để chọn Phó Trưởng ban Đào tạo phụ trách */
 function heOf(c){
   const h=norm([c.sv.he,c.sv.khoa,c.sv.lop].filter(Boolean).join(" "));
@@ -1159,6 +1182,7 @@ function dvRead(s){
 }
 function dvApply(){
   const V=db.cfg.dv;let n=0;for(const x of DV.ds){if(!x.on)continue;let o=V[x.k].find(z=>dvKey(z.ten)==dvKey(x.ten));if(!o){o={ten:x.ten};V[x.k].push(o)}x.ch.forEach(c=>o[c.f]=c.v);n++}
+  db.cases.forEach(khopKhoa);
   DV={msg:`<span class="ok">Đã cập nhật ${n} đơn vị.</span>`};save();soft();
 }
 async function loadImgs(fs){
@@ -1182,7 +1206,7 @@ async function importWb(){
       const moi="6.1"in B;let nam="";
       R.slice(bi+1).forEach((r,ri)=>{const g=i=>i>=0&&i!==undefined?String(r[i]||"").trim():"";const ym=r.join(" ").match(/^\s*NĂM\s+(\d{4})/i);if(ym){nam=ym[1];return}
         const t=g(cT),nd=g(cV);if(!t||!nd)return;const c=newCase(),k=g(cK),ml=t.match(/[\w.+-]+@[\w.-]+/g)||[],ms=(t.match(/MSSV\s*:?\s*(\d{6,})/i)||[])[1]||"";
-        c.sv.name=t.split(/MSSV|[\w.+-]+@/i)[0].replace(/^(sinh viên|học viên|sv)\s+/i,"").replace(/[\s:;,-]+$/,"").trim();if(!c.sv.name)return;c.sv.mssv=ms;c.sv.email=ml.find(x=>/ueh/i.test(x))||"";c.sv.email2=ml.find(x=>!/ueh/i.test(x))||"";if(/^(khoa|viện)/i.test(k))c.sv.khoaQL=k;
+        c.sv.name=t.split(/MSSV|[\w.+-]+@/i)[0].replace(/^(sinh viên|học viên|sv)\s+/i,"").replace(/[\s:;,-]+$/,"").trim();if(!c.sv.name)return;c.sv.mssv=ms;c.sv.email=ml.find(x=>/ueh/i.test(x))||"";c.sv.email2=ml.find(x=>!/ueh/i.test(x))||"";if(/^(khoa|viện)/i.test(k))c.sv.khoaQL=k;khopKhoa(c);
         c.vp.nd=nd;c.nam=moi?String(new Date().getFullYear()>2026?2026:new Date().getFullYear()):nam;c.imp=1;c.created=Date.UTC(+c.nam||2026,0,1)+out.length*60000;
         const mv=moi?g(B["4"]):g(B["5"]),n=norm(mv).split("-->").pop();c.vp.ht=/an treo/.test(n)?"nn":/buoc thoi hoc/.test(n)?"bt":/dinh chi/.test(n)?"dc":/canh cao/.test(n)?"cc":/khien trach/.test(n)?"kt":/nhac nho|an treo/.test(n)?"nn":"";
         if(c.vp.ht=="dc"){const m=n.match(/(\d+)\s*(nam|thang)/);c.vp.thang=m?(m[2]=="nam"?+m[1]*12:+m[1]):12;c.vp.xtn=/tot nghiep/.test(n)}
@@ -1310,6 +1334,7 @@ document.addEventListener("change",e=>{
     if(p=="vp.hv")setHv(c,v);else sp(r,q,p=="sv.mssv"?cleanId(v):v);
     if(/^so\.\w+\.so$/.test(p))sp(r,q,v.replace(/\s*\/.*$/,"").replace(/^số\s*/i,""));
     if(p=="vp.ht"&&v=="dc"&&!c.vp.thang)c.vp.thang=12;
+    if(p=="sv.khoaQL"||p=="sv.truong")khopKhoa(c);
     if(p=="nam"){yOpen=v;if(ovY!="*")ovY=v}
     if(p=="vp.ht"&&(v=="dc"||v=="bt"))c.vp.rutGon=false;
     touch(p.startsWith("cfg.")?null:c);
