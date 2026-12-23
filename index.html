@@ -28,6 +28,15 @@ h1{margin:0 0 18px;text-align:center;font-size:30px;font-weight:800;color:var(--
 .soon{margin-top:6px;padding:7px 16px;border-radius:6px;background:var(--soft);color:var(--mute);font-weight:600;font-size:14px}
 .empty{text-align:center;color:var(--mute)}
 .foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:8px}
+.ds{padding:16px 22px 14px}.ds p{margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips:empty{display:none}
+.chip{padding:3px 11px;border-radius:999px;background:#fff1e8;color:var(--orange-d);font-size:13px;font-weight:600}.chip.ok{background:#dff3ea;color:#1c7a52}
+.dsbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dsbar input,.dsbar select{padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:14px;max-width:100%}
+.dsbar .btn{margin:0;border:0;font:inherit;font-weight:600;cursor:pointer}.dsbar button:disabled{opacity:.5;cursor:default}
+.lk{background:none;border:0;padding:6px;color:var(--teal);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer}
+.ds .dsmsg{margin:10px 0 0;color:#1c7a52;font-weight:500}.ds .dsmsg.bad{color:#b3261e}.dsmsg:empty{display:none}
+.ds .dsnote{margin:10px 0 0;color:var(--mute);font-size:13px}[hidden]{display:none!important}
 @media (max-width:600px){h1{font-size:23px}main{padding-top:24px}}
 </style>
 </head>
@@ -36,6 +45,7 @@ h1{margin:0 0 18px;text-align:center;font-size:30px;font-weight:800;color:var(--
 <main>
 <h1>Công cụ quản lý</h1>
 <input class="search" id="q" placeholder="Tìm công cụ: học bù, chính thức, ban cán sự, kỷ luật...">
+<section class="group" id="dssv"></section>
 <div id="list"></div>
 <p class="foot">Dữ liệu của các công cụ lưu ngay trên trình duyệt của máy đang dùng (và file JSON bạn chọn đồng bộ), không gửi lên GitHub. Cập nhật lần cuối: 23/12/2026.</p>
 </main>
@@ -82,5 +92,6 @@ function render(){
 document.getElementById("q").addEventListener("input", render);
 render();
 </script>
+<script src="dssv.js"></script>
 </body>
 </html>

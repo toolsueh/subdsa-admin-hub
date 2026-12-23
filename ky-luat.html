@@ -584,8 +584,9 @@ function reminders(c){
   return R;
 }
 
-/* ---- lấy thông tin sinh viên từ app SHCD, BCS trên cùng trình duyệt ---- */
+/* ---- lấy thông tin sinh viên từ DSSV ở Trang chủ, app SHCD, BCS trên cùng trình duyệt ---- */
 let SRC=null;
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")SRC=null});
 async function openDb(n){
   if(indexedDB.databases){const L=await indexedDB.databases();if(!L.some(x=>x.name==n))return null}else return null;
   return await new Promise(res=>{const r=indexedDB.open(n);r.onsuccess=()=>{const d=r.result,end=v=>{d.close();res(v)};try{const q=d.transaction("kv").objectStore("kv").get("db");q.onsuccess=()=>end(q.result||null);q.onerror=()=>end(null)}catch(e){end(null)}};r.onerror=()=>res(null)});
@@ -593,7 +594,9 @@ async function openDb(n){
 const nice=s=>{s=String(s||"").replace(/\s+/g," ").trim();return s&&s==s.toUpperCase()?s.toLowerCase().replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):s};
 async function loadSrc(){
   if(SRC&&Date.now()-SRC.at<6e5)return SRC;
-  const[s,b]=await Promise.all([openDb("shcd"),openDb("bcs")]),M=new Map(),L=new Map();
+  const[s0,b,d]=await Promise.all([openDb("shcd"),openDb("bcs"),openDb("dssv")]);
+  /* ưu tiên DSSV dùng chung ở Trang chủ; chỉ dùng bản của SHCD khi chưa có hoặc SHCD mới hơn */
+  const s=d&&(d.students||[]).length&&!(s0&&(s0.dssvSh||0)>d.at)?d:s0,M=new Map(),L=new Map();
   if(b){(b.students||[]).forEach(x=>M.set(String(x.mssv),{name:nice(x.name),cls:x.cls,tl:x.tl,khoa:x.khoa,email:x.email,phone:x.phone,tt:x.st}));
     (b.terms||[]).forEach(t=>Object.values(t.classes||{}).forEach(c=>L.set(c.ma,{ten:c.ten,dv:c.dv,cv:(c.gv||{}).ten,ce:(c.gv||{}).email})))}
   if(s&&s.cols&&s.students&&s.students.length){
@@ -1089,7 +1092,7 @@ async function createC(){
   db.cases.push(c);db.curC=c.id;touch(c);$("#pDlg").close();show("hs");const s=prior(c);if(s.length)toast(`Sinh viên này đã có ${s.length} quyết định kỷ luật trước đó.`);
 }
 function setHv(c,v){const old=hvOf(c.vp.hv);c.vp.hv=v;const h=hvOf(v),s=suggest(c);if(h&&h[3]&&(!c.vp.nd||old&&c.vp.nd==old[3]))c.vp.nd=h[3];if(s.ht&&!c.vp.ht){c.vp.ht=s.ht;if(s.ht=="dc"&&!c.vp.thang)c.vp.thang=12}}
-async function doFill(force){const c=C(),r=await fillSv(c,force);if(r=="ok")touch(c);soft();const m=$("#svMsg");if(m)m.innerHTML=r=="ok"?'<span class="ok">Đã lấy thông tin từ DSSV.</span>':r=="none"?'<span class="no">Không thấy MSSV này trong DSSV.</span>':"Trình duyệt này chưa có dữ liệu app SHCD học bù hoặc Quản lý BCS. Nhập tay hoặc mở app đó để nạp DSSV trước."}
+async function doFill(force){const c=C(),r=await fillSv(c,force);if(r=="ok")touch(c);soft();const m=$("#svMsg");if(m)m.innerHTML=r=="ok"?'<span class="ok">Đã lấy thông tin từ DSSV.</span>':r=="none"?'<span class="no">Không thấy MSSV này trong DSSV.</span>':"Trình duyệt này chưa có DSSV. Nhập tay hoặc cập nhật DSSV ở Trang chủ trước."}
 const act={
 fill:()=>doFill(true),useht(){const c=C();c.vp.ht=suggest(c).ht;if(c.vp.ht=="dc"&&!c.vp.thang)c.vp.thang=12;touch(c);soft()},
 vote(){const c=C();c.vote={dy:String(voters(c)),kdy:"0",ky:"0"};touch(c);soft()},
