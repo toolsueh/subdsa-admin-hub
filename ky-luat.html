@@ -108,6 +108,10 @@ th.fh .fi{font-size:11px;opacity:.55;white-space:nowrap}th.fh.on{color:var(--ora
 .cc{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px 12px;align-items:start;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:12px;margin-bottom:10px}.cc.drag{opacity:.45}.cc.up{box-shadow:0 -4px 0 -1px var(--orange)}.cc.dn{box-shadow:0 4px 0 -1px var(--orange)}
 .cch{cursor:grab;user-select:none;text-align:center;color:var(--mute);font-weight:700;font-size:13px;line-height:1.2;padding:6px 0;border-radius:6px;background:#f2f7f8}.cch:hover{background:var(--soft);color:var(--teal)}.cch b{display:block;font-size:18px}
 .cc input[type=text]{padding:7px 10px;font-size:14px;font-weight:600;margin-bottom:8px}.cc textarea{min-height:60px;field-sizing:content}.ccd{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}.ccd label{display:flex;gap:6px;align-items:center;margin:0;color:var(--ink)}
+.nq{display:flex;gap:8px}.nq select{flex:0 0 42%;min-width:0}.nq input{flex:1;min-width:0}@media(max-width:700px){.nq{flex-direction:column}}
+#kdD{width:min(1180px,96vw);max-height:94vh}#kdD .db{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:16px 20px}@media(max-width:800px){#kdD .db{grid-template-columns:minmax(0,1fr)}}
+.kdi{max-height:72vh;overflow:auto;background:#cfdde0;border-radius:10px;padding:10px}.kdi img{width:100%;display:block;margin-bottom:10px;background:#fff}.kdi pre{white-space:pre-wrap;background:#fff;margin:0;padding:14px;font:14px/1.5 inherit}
+.kdr{max-height:64vh;overflow:auto;padding-right:6px}.kdf{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;margin-bottom:10px}.kdf>input[type=checkbox]{margin-top:30px}.kdf small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.kdf textarea{min-height:64px;field-sizing:content;max-height:200px}
 .dvl{display:flex;flex-direction:column;gap:6px;margin:12px 0;max-height:420px;overflow:auto}.dvl label{display:flex;gap:10px;align-items:flex-start;margin:0;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 12px}.dvl input{margin-top:4px}.dvl s{color:var(--mute)}
 .pi .sub{font-size:12px;color:var(--mute)}.sgrp{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;margin:6px 0 0}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 16px}.fg .w2{grid-column:span 2}.fg .wf{grid-column:1/-1}@media(max-width:700px){.fg .w2{grid-column:auto}}
@@ -188,6 +192,7 @@ tbody tr[data-c]{cursor:pointer}
 <label for="nY" style="margin-top:12px">Năm hồ sơ</label><select id="nY"></select>
 <div class="msg" id="nMsg"></div>
 <div class="bar"><button class="b" id="pOk">Tạo hồ sơ</button><button class="g" id="pCancel">Hủy</button></div></div></dialog>
+<dialog id="kdD"></dialog><input type="file" id="kdFile" accept=".pdf,.docx,image/png,image/jpeg,image/webp" hidden>
 <div class="tfpop" id="tfPop" hidden></div><div id="toast" hidden></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -499,11 +504,11 @@ const hvOf=k=>{const[g,i]=String(k||"").split("|");const G=PL[+g];return k&&G&&G
 const hvOpts=k=>`<option value="">Chọn hành vi trong phụ lục</option>`+PL.map((g,i)=>`<optgroup label="${esc(g[0])}">${g[1].map((h,j)=>`<option value="${i}|${j}"${k==i+"|"+j?" selected":""}>${esc(h[0])}${h[1]?` (mức ${h[1]})`:""}</option>`).join("")}</optgroup>`).join("");
 
 /* Các bước theo quy trình CSNH.QT.18 */
-const STEPS=[["1","Tiếp nhận thông tin, minh chứng","Xem có thuộc phạm vi vi phạm kỷ luật không. Nếu không, bấm Kết thúc hồ sơ ở trang Hồ sơ.",[]],
+const STEPS=[["1","Tiếp nhận thông tin, minh chứng","Xem có thuộc phạm vi vi phạm kỷ luật không. Chọn Không tiếp nhận thì hồ sơ tự kết thúc.",[]],
 ["2","Sinh viên viết bản kiểm điểm","Không nộp hoặc không phản hồi thì ghi nhận khuyết điểm ý thức tổ chức kỷ luật và vẫn làm tiếp bước sau.",["m2","kd"]],
 ["3","Làm việc với Ban cán sự, CVHT và đại diện Khoa","Lấy ý kiến qua email hoặc họp trực tiếp, lập biên bản. Lớp không còn phân công CVHT thì bấm Bỏ qua và ghi lý do.",["m3","bb3"]],
 ["4","Họp xét và trình Ban Giám đốc","Tờ trình đề nghị thành lập Hội đồng. Hồ sơ rút gọn thì đề nghị thẳng hình thức kỷ luật.",["tt"]],
-["5","Quyết định thành lập Hội đồng","Điền số và ngày sau khi văn bản được ban hành, các văn bản sau tự lấy theo.",["qdhd"],"so.qdhd"],
+["5","Quyết định thành lập Hội đồng","Số do Văn phòng cấp trên Smart Office. Có ngày ban hành thì điền để app nhắc hạn họp Hội đồng.",["qdhd"],"so.qdhd"],
 ["6.1","Xin ý kiến Hội đồng trên Smart Office","Gửi thông tin xin ý kiến kèm hướng dẫn bấm Duyệt.",["xyk"],"so.xin"],
 ["6.2","Biên bản Hội đồng","Chậm nhất 10 ngày từ ngày thành lập Hội đồng.",["bbhd"],"so.bb"],
 ["7","Ban hành quyết định kỷ luật","Gửi quyết định đến sinh viên, đơn vị liên quan và cập nhật trên UIS.",["qdkl"],"so.qd"],
@@ -553,7 +558,8 @@ function fix(){
   db.cases.forEach(x=>{const n=newCase();for(const k in n){if(x[k]===undefined)x[k]=n[k];else if(k=="kd"||k=="b3"||k=="sv")for(const j in n[k])if(x[k][j]===undefined)x[k][j]=n[k][j]}x.nam=yearOf(x)});
   /* khoa trong danh bạ từng bị nhớ kèm mã, ví dụ "Khoa CNTK - Khoa ...": đưa về tên đúng, trùng thì gộp */
   c.dv.khoa=c.dv.khoa.filter(k=>{const t=boMa(k.ten);if(t==k.ten)return true;const o=c.dv.khoa.find(z=>z!==k&&dvKey(z.ten)==dvKey(t));if(!o){k.ten=t;return true}for(const f in k)if(!o[f])o[f]=k[f];return false});
-  db.cases.forEach(khopKhoa);
+  /* trước đây một ô email chung: địa chỉ đầu là CVHT, còn lại là lãnh đạo Khoa */
+  db.cases.forEach(x=>{khopKhoa(x);const b=x.b3;if(b.mail&&b.mailK===undefined){const L=b.mail.split(/[,;\s]+/).filter(Boolean);if(L.length>1){b.mail=L[0];b.mailK=L.slice(1).join(", ")}}});
   if(!db.cases.some(x=>x.id==db.curC))db.curC=null;
 }
 const C=()=>db.cases.find(x=>x.id==db.curC)||null;
@@ -582,7 +588,7 @@ const curStep=c=>stepKeys(c).find(k=>!stOf(c,k))||"";
 const denOf=c=>{const h=c.vp.ht,q=(c.so.qd||{}).ngay;if(c.vp.den&&h!="bt")return c.vp.den;if(h=="kt")return addM(q,3);if(h=="cc")return addM(q,6);if(h=="dc")return addM(q,c.vp.thang||12);return""};
 function stateOf(c){
   const T0=today();
-  if(c.close)return{g:"end",t:c.close.k=="khong"?"Không phải vi phạm":c.close.k=="nhac"?"Nhắc nhở, không ra QĐ":c.close.k=="som"?"Chấm dứt trước hạn":"Đã kết thúc"};
+  if(c.close)return{g:"end",t:c.close.k=="khong"?c.close.tn?"Không tiếp nhận":"Không phải vi phạm":c.close.k=="nhac"?"Nhắc nhở, không ra QĐ":c.close.k=="som"?"Chấm dứt trước hạn":"Đã kết thúc"};
   if(stOf(c,"7")=="done"){const h=c.vp.ht,den=denOf(c);
     if(h=="bt")return{g:"end",t:"Đã ban hành QĐ"};
     if(h=="dc"){if(stOf(c,"9")=="done")return{g:"end",t:"Đã thu nhận lại"};return den&&den<T0?c.vp.lyDo?{g:"hold",t:"Quá hạn, đã ghi lý do",ly:1}:{g:"run",t:"Hết hạn, chờ thu nhận lại",late:1}:{g:"hold",t:den?"Đang thi hành đến "+sD(den):"Đang thi hành"}}
@@ -707,7 +713,9 @@ const htNgan=c=>{const h=c.vp.ht;if(!h)return miss("hình thức kỷ luật","v
 const denT=c=>{const d=denOf(c);return d?sD(d):miss("ngày hết hạn","so.qd.ngay")};
 const NM=c=>V(c,"sv.name","họ và tên"),MS=c=>V(c,"sv.mssv","MSSV"),LOP=c=>V(c,"sv.lop","lớp"),KH=c=>V(c,"sv.khoa","khóa"),HE=c=>V(c,"sv.he","hệ đào tạo");
 const DOB=c=>c.sv.dob?sD(c.sv.dob):miss("ngày sinh","sv.dob");
-const soVB=(c,k,duoi,l)=>{const o=c.so[k]||{};return`số ${o.so?o.so+duoi:miss("số",`so.${k}.so`)+duoi} ${o.ngay?lD(o.ngay):miss("ngày ban hành",`so.${k}.ngay`)}`};
+/* số văn bản do Văn phòng cấp trên Smart Office: chưa có thì chừa chỗ trống, không báo thiếu */
+const TRS="…………",TRN=()=>`ngày …… tháng …… năm ${new Date().getFullYear()}`;
+const soVB=(c,k,duoi)=>{const o=c.so[k]||{};return`số ${o.so||TRS}${duoi} ${o.ngay?lD(o.ngay):TRN()}`};
 const DQ="/QĐ-ĐHKT-CSNH",DB="/BB-ĐHKT-CSNH";
 const HEAD=(kind,c,o={})=>({k:"head",L:kind=="bo"?[["BỘ GIÁO DỤC VÀ ĐÀO TẠO",0],["ĐẠI HỌC KINH TẾ",1],["THÀNH PHỐ HỒ CHÍ MINH",1]]:[["ĐẠI HỌC KINH TẾ",0],["THÀNH PHỐ HỒ CHÍ MINH",0],["BAN CHĂM SÓC NGƯỜI HỌC",1]],so:o.so,date:o.date===null?null:"Thành phố Hồ Chí Minh, "+lDb(o.date)});
 const soH=(c,k,duoi)=>`Số:${(c.so[k]||{}).so?" "+c.so[k].so:"\u00a0".repeat(10)}${duoi}`;
@@ -743,7 +751,7 @@ kd(c){const S=c.sv,ln=n=>({k:"dots",n});return{pg:[709,850,567,1134],b:[
   KY({plain:[]},{pre:"~~............., ngày ........ tháng ........ năm 20......~~",lines:["Người viết kiểm điểm"],sub:"~~(Ký, ghi rõ họ tên)~~",name:S.name||" "}),
   P("gc","~~Tùy trường hợp cụ thể, sinh viên tự điều chỉnh nội dung Bản kiểm điểm.~~",{ind:0,sz:11,sb:14})]}},
 m3(c){const b=c.b3,L=db.cfg.lh,M={al:"l",ind:0,sb:0,sa:10},kq=c.sv.khoaQL||miss("Khoa","sv.khoaQL"),Q=b.xh||"Quý Thầy/Cô",han=b.han?`${b.gioHan||"11g30"} ngày ${sD(b.han)} (${wd(b.han)})`:miss("hạn phản hồi","b3.han");
-  return{mail:1,to:b.mail||"",su:`Ban Chăm sóc người học lấy ý kiến và thống nhất hình thức kỷ luật người học vi phạm - Sinh viên ${low(c.sv.khoaQL||"")}`.trim(),b:[
+  return{mail:1,to:[b.mail,b.mailK||(kOf(c)||{}).mail].filter(Boolean).join(", "),su:`Ban Chăm sóc người học lấy ý kiến và thống nhất hình thức kỷ luật người học vi phạm - Sinh viên ${low(c.sv.khoaQL||"")}`.trim(),b:[
   P("kg",`Kính gửi ${Q},`,M),
   P("cc",`Căn cứ các quy định hiện hành của UEH về công tác xử lý kỷ luật người học và ${L.qt?`{{Quy trình hướng dẫn thực hiện trình tự xử lý kỷ luật người học tại UEH|${L.qt}}}`:"Quy trình hướng dẫn thực hiện trình tự xử lý kỷ luật người học tại UEH"}, Ban Chăm sóc người học (DSA) triển khai thực hiện bước xem xét cho ý kiến từ Cố vấn học tập (cán bộ quản lý khóa học) và đại diện Lãnh đạo ${kq}, thống nhất về hình thức xử lý đối với trường hợp người học vi phạm, cụ thể như sau:`,M),
   P("tt",`**1.** ${up(loai(c))} vi phạm: **${NM(c)}** (MSSV: ${MS(c)})\n- Lớp: ${LOP(c)}\n- Khóa: ${KH(c)} - ${HE(c)}\n**2.** Thông tin vi phạm: ${up(loai(c))} ${ndOf(c)}.\n**3.** Minh chứng: ${c.vp.link?`{{tại đây|${c.vp.link}}}`:miss("link minh chứng","vp.link")}\n**4.** Hình thức xử lý kỷ luật (theo quy định): **${htNgan(c)}.**`,M),
@@ -788,7 +796,7 @@ xyk(c){o={lh:1.4},q=c.so.qdhd||{},im=db.cfg.imgs||[],I=i=>im[i]?[{k:"img",im:im[
   ...ccL("xyk").map(x=>P({ctsv:"c1",qtkl:"c2"}[x.id]||"c"+x.id,x.t,o)),P("c3","Căn cứ vào nội dung vi phạm, mức xử lý theo quy định và thời gian đào tạo, Ban Chăm sóc người học (DSA) xin ý kiến Hội đồng về hình thức kỷ luật đối với người học vi phạm, cụ thể như sau:",o),
   P("i","**I. Thông tin xin ý kiến:**",o),P("i1",`**1. Nội dung vi phạm:** ${up(loai(c))} ${ndOf(c)}.`,o),
   P("i2",`**1.1. Thông tin ${loai(c)}:**\n- Họ và tên: **${c.sv.name?c.sv.name.toUpperCase():NM(c)}**\n- Sinh ngày: ${DOB(c)}\n- MSSV: ${MS(c)}\n- Lớp: ${LOP(c)}\n- Khóa: ${KH(c)} - ${HE(c)}\n- Thời gian đào tạo tối đa: ${V(c,"sv.tdMax","thời gian đào tạo tối đa")}\n- Hình thức kỷ luật đề xuất: **${htNgan(c)}.**`,{...o,ind:42}),
-  P("i3",`**1.2. Thành phần cho ý kiến:** Căn cứ theo Quyết định số ${q.so||miss("số","so.qdhd.so")}${DQ} ngày ${q.ngay?sD(q.ngay):miss("ngày ban hành","so.qdhd.ngay")} của Giám đốc ${UEH} về việc thành lập Hội đồng kỷ luật người học UEH xem xét kỷ luật đối với ${loai(c)} ${NM(c)} (file đính kèm trên hệ thống).`,{...o,ind:42}),
+  P("i3",`**1.2. Thành phần cho ý kiến:** Căn cứ theo Quyết định số ${q.so||TRS}${DQ} ${q.ngay?"ngày "+sD(q.ngay):TRN()} của Giám đốc ${UEH} về việc thành lập Hội đồng kỷ luật người học UEH xem xét kỷ luật đối với ${loai(c)} ${NM(c)} (file đính kèm trên hệ thống).`,{...o,ind:42}),
   P("ii","**II. Hình thức cho ý kiến:**\n**1. Hình thức:** Quý Thầy, Cô Hội đồng Kỷ luật người học cho ý kiến thông qua chức năng **“Duyệt”** trên hệ thống Smart Office.\n**2. Hướng dẫn chi tiết:**",o),
   P("b1","Bước 1: Quý Thầy, Cô có thể xem minh chứng tại mục **“Danh sách hồ sơ”**",o),...I(0),P("b2","Bước 2: Quý Thầy, Cô xem tiêu đề văn bản xin ý kiến Hội đồng kỷ luật và nhấn nút **“Duyệt”** để xem thông tin",o),...I(1),
   P("b3","Bước 3: Quý Thầy, Cô xem nội dung chi tiết (1) và bấm đồng thuận (3) để cho ý kiến. ~~Trường hợp có ý kiến khác, nhập thông tin vào ô Ý kiến (2) và bấm đồng thuận (3) để hoàn tất~~",o),...I(2),P("b4","Bước 4: Quý Thầy, Cô xem lại thông tin tại mục Lịch sử",o),...I(3),P("het","-Hết-",{al:"c",ind:0})]}},
@@ -957,7 +965,7 @@ function renderSide(){
   $("#pList").innerHTML=K.map(y=>{
     const A=Y[y],rk=x=>x.u?0:x.s.g=="run"?1:x.s.g=="hold"?2:3;A.sort((a,b)=>rk(a)-rk(b));
     const nu=A.filter(x=>x.u).length,act=A.filter(x=>rk(x)<3),end=A.filter(x=>rk(x)==3),op=q||yOpen==y,all=q||!act.length||endOpen.has(y)||inC&&end.some(x=>x.c.id==db.curC);
-    return`<div class="yr"><button class="yb" data-yr="${esc(y)}" aria-expanded="${!!op}"><b>Năm ${esc(y)}</b><span>${A.length} hồ sơ${act.length?`, ${act.length} đang theo dõi`:""}</span>${nu?iRed(`${nu} hồ sơ quá hạn hoặc còn từ 30 ngày trở xuống`,nu):""}</button>${op?`<div class="plist">${act.map(it).join("")}${all?end.map(it).join(""):`<button class="g" data-endt="${esc(y)}" style="padding:6px 10px;font-size:13px">Xem ${end.length} hồ sơ đã kết thúc</button>`}${endOpen.has(y)&&!q&&act.length&&end.length?`<button class="g" data-endt="${esc(y)}" style="padding:6px 10px;font-size:13px">Ẩn hồ sơ đã kết thúc</button>`:""}</div>`:""}</div>`}).join("")||`<span class="mute">${q?"Không tìm thấy hồ sơ.":"Chưa có hồ sơ nào."}</span>`;
+    return`<div class="yr"><button class="yb" data-yr="${esc(y)}" aria-expanded="${!!op}"><b>Năm ${esc(y)}</b><span>${A.length} hồ sơ${act.length?`, ${act.length} đang theo dõi`:""}</span>${nu?iRed(`${nu} hồ sơ quá hạn hoặc còn từ 30 ngày trở xuống`,nu):""}</button>${op?`<div class="plist">${act.map(it).join("")}${all||!end.length?end.map(it).join(""):`<button class="g" data-endt="${esc(y)}" style="padding:6px 10px;font-size:13px">Xem ${end.length} hồ sơ đã kết thúc</button>`}${endOpen.has(y)&&!q&&act.length&&end.length?`<button class="g" data-endt="${esc(y)}" style="padding:6px 10px;font-size:13px">Ẩn hồ sơ đã kết thúc</button>`:""}</div>`:""}</div>`}).join("")||`<span class="mute">${q?"Không tìm thấy hồ sơ.":"Chưa có hồ sơ nào."}</span>`;
   $("#rList").innerHTML=[["ov","Tổng quan","Việc cần làm, danh sách, thống kê"],["cfg","Thiết lập","Người ký, Hội đồng, căn cứ, danh bạ"]].map(x=>`<div class="pi" aria-current="${cur==x[0]}"><button class="pbtn" data-t="${x[0]}"><strong>${x[1]}</strong><span class="sub">${x[2]}</span></button></div>`).join("");
 }
 const TABS=[["hs","Hồ sơ"],["td","Tiến độ"],["hd","Hội đồng"],["vb","Văn bản"]];
@@ -976,7 +984,7 @@ function show(id){
 const RD={ov:rOv,hs:rHs,td:rTd,hd:rHd,vb:rVb,cfg:rCfg};
 function render(){head();renderSide();if(RD[cur])RD[cur]();foldSync()}
 /* vẽ lại mà giữ con trỏ ở ô đang đứng */
-function soft(){const a=document.activeElement,id=a&&a.id&&a.dataset&&(a.dataset.f!==undefined||a.dataset.hd!==undefined||a.dataset.dv!==undefined||a.dataset.cc!==undefined)?a.id:"",y=window.scrollY,dk=document.querySelector(".desk"),dy=dk?dk.scrollLeft:0;render();if(id){const e=document.getElementById(id);if(e){e.focus({preventScroll:true})}}window.scrollTo(0,y);const d2=document.querySelector(".desk");if(d2)d2.scrollLeft=dy}
+function soft(){const a=document.activeElement,id=a&&a.id&&a.dataset&&(a.dataset.f!==undefined||a.dataset.hd!==undefined||a.dataset.dv!==undefined||a.dataset.cc!==undefined||a.dataset.nn!==undefined)?a.id:"",y=window.scrollY,dk=document.querySelector(".desk"),dy=dk?dk.scrollLeft:0;render();if(id){const e=document.getElementById(id);if(e){e.focus({preventScroll:true})}}window.scrollTo(0,y);const d2=document.querySelector(".desk");if(d2)d2.scrollLeft=dy}
 function touch(c){if(c)c.upd=Date.now();save()}
 
 /* ---- Tổng quan ---- */
@@ -1023,11 +1031,11 @@ function rHs(){
   ${F("sv.nganh","Ngành",{need:1})}${F("sv.cn","Chuyên ngành",{ph:"để trống nếu không ghi"})}${F("sv.khoaQL","Khoa quản lý",{need:1,li:"dlK",ph:"Khoa Quản trị"})}${F("sv.truong","Trường thành viên",{li:"dlT",ph:tr?tr.ten:"tự lấy theo danh bạ khoa"})}
   ${F("sv.tdMax","Thời gian đào tạo tối đa",{ph:"HKC 2028"})}${F("sv.email","Email trường")}${F("sv.email2","Email cá nhân")}${F("sv.phone","Điện thoại")}</div>
   <div class="bar" style="margin:14px 0 0"><button class="g" data-act="fill">Lấy lại từ DSSV</button><span class="mute" id="svMsg"></span></div></div>
-  <div class="card"><h2>Hành vi vi phạm</h2><div class="fg">
+  <div class="card"><h2>Hành vi vi phạm</h2><div class="bar"><button class="b" data-act="kdup">Đọc bản kiểm điểm</button><span class="mute">Chọn file scan PDF, ảnh hoặc Word, app đọc rồi đưa bạn xem lại trước khi điền. File không rời khỏi máy.</span></div><div class="fg">
   ${F("vp.hv","Hành vi theo phụ lục",{t:"sel",raw:hvOpts(c.vp.hv),w:"w2"})}${F("vp.ngay","Ngày vi phạm hoặc phát hiện",{t:"date",h:"Dùng để nhắc thời hiệu 12 tháng của khiển trách."})}${F("vp.link","Link minh chứng",{ph:"https://drive.google.com/..."})}
   ${F("vp.nd","Nội dung vi phạm ghi vào văn bản",{t:"area",need:1,w:"wf",ph:"sử dụng phiếu điểm chứng chỉ TOEIC không hợp pháp để xét chuẩn đầu ra tiếng Anh...",h:'Viết tiếp sau chữ "sinh viên đã có hành vi ...". Câu này đi vào mọi văn bản.'})}
   ${F("vp.khi","Thời điểm, địa điểm xảy ra",{ph:"vào ngày 02/8/2026 tại phòng thi B2.411",w:"w2",h:"Ghi vào tờ trình."})}
-  ${F("vp.canCu","Căn cứ xác minh (nếu có)",{t:"area",w:"wf",ph:"Căn cứ Công văn số ... ngày ... của ..., sinh viên ... chưa từng dự thi ...",h:"Có nội dung này thì tờ trình dùng thay cho câu \"Qua quá trình xác minh và làm việc...\"."})}</div></div>
+  ${F("vp.canCu","Căn cứ xác minh (nếu có)",{t:"area",w:"wf",ph:"Căn cứ Công văn số ... ngày ... của ..., sinh viên ... chưa từng dự thi ...",h:"Có nội dung này thì tờ trình dùng thay cho câu \"Qua quá trình xác minh và làm việc...\"."})}${c.kd.db?F("kd.db","Diễn biến theo bản kiểm điểm",{t:"area",w:"wf",h:"Để tham khảo, không ghi vào văn bản."}):""}</div></div>
   <div class="card"><h2>Hình thức kỷ luật đề xuất</h2><div class="fg">
   ${F("vp.ht","Hình thức",{t:"sel",need:1,op:[["","Chưa chọn"],...Object.entries(HT)]})}
   ${h=="dc"?F("vp.thang","Thời hạn đình chỉ (tháng)",{t:"num",ph:"12",h:"Tối đa 12 tháng."}):""}${h&&h!="bt"&&h!="nn"?F("vp.den","Hết hạn ngày",{t:"date",h:c.vp.den?"Đang dùng ngày nhập tay. Xóa để app tự tính.":den?`Tự tính: ${sD(den)}, theo ngày QĐ kỷ luật.`:"Tự tính khi có ngày QĐ kỷ luật."}):""}
@@ -1038,24 +1046,54 @@ function rHs(){
 }
 
 /* ---- Tiến độ ---- */
+/* số của hồ sơ cũ vẫn giữ và vẫn ghi vào văn bản, chỉ hiện để xem */
+const mailF=c=>F("b3.mail","Email CVHT",{ph:"cvht@ueh.edu.vn"})+F("b3.mailK","Email lãnh đạo Khoa",{ph:(kOf(c)||{}).mail||"lanhdaokhoa@ueh.edu.vn",h:(kOf(c)||{}).mail&&!c.b3.mailK?"Đang lấy theo danh bạ khoa.":""});
+const soCu=(c,k)=>(c.so[k]||{}).so?`Số đã lưu: ${esc(c.so[k].so)}.`:"";
+/* ghi chú chọn sẵn cho từng bước, lấy từ cách ghi của các hồ sơ đã làm; ghi chú tự nhập cũng được nhớ thêm vào danh sách */
+const GC={
+  "1":["Đã liên hệ trao đổi, làm rõ vấn đề"],
+  "1k":["Không thuộc phạm vi vi phạm kỷ luật","Không đủ minh chứng","Đã trao đổi, sinh viên nhận thức và sửa đổi, không tiến hành kỷ luật","Theo dõi 12 tháng, nếu tái phạm thì xử lý kỷ luật","Chuyển Khoa xử lý, nhắc nhở"],
+  "2":["Đã liên hệ email","Đã liên hệ email và điện thoại","Đã xác nhận làm bản kiểm điểm","Đã nhận bản kiểm điểm","Sinh viên đến viết bản kiểm điểm trực tiếp","Tiếp nhận bản kiểm điểm từ Ban Đào tạo","Không phản hồi, ghi nhận khuyết điểm ý thức tổ chức kỷ luật","Chưa liên hệ được qua điện thoại, quá thời hạn"],
+  "3":["Đã gửi email, chờ phản hồi","Đã gửi email và trình Smart Office","CVHT, Khoa thống nhất hình thức đề xuất","Khóa đã tốt nghiệp, không còn phân công CVHT","Hệ này chưa có cán bộ quản lý khóa học","Chưa họp với BCS, CVHT, đại diện lãnh đạo Khoa"],
+  "4":["Đã trình ký","Đã soạn dự thảo, chưa trình ký","Hết thời gian đào tạo tối đa nên đề xuất Buộc thôi học"],
+  "5":["Đã trình ký","Đã ban hành","Đã soạn dự thảo, chưa trình ký"],
+  "6.1":["Đã gửi xin ý kiến, chờ phản hồi","Hội đồng thống nhất hình thức đề xuất","Hội đồng đề nghị đổi hình thức"],
+  "6.2":["Đã trình ký","Đã trình ký và ban hành"],
+  "7":["Đã trình ký","Đã ban hành, đã gửi sinh viên và đơn vị","Đã cập nhật UIS","Không xử lý"],
+  "8":["Đương nhiên hết hiệu lực, không cần làm hồ sơ","Đã liên hệ nhắc sinh viên nộp hồ sơ","Đã nhận đủ giấy đề nghị và phiếu lý lịch tư pháp","Đã trình ký tờ trình","Không xử lý"],
+  "9":["Đã có quyết định thu nhận","Đã thông báo sinh viên","Không xử lý"]};
+const tnOf=c=>{const s=c.st["1"]||{};return s.tn||(s.s=="done"?"co":"")};
+function gcF(c,k){
+  const K=k=="1"&&tnOf(c)=="khong"?"1k":k,A=[...GC[K]],v=(c.st[k]||{}).n||"",cnt={};
+  db.cases.forEach(x=>{const n=((x.st||{})[k]||{}).n;if(!n||n.length<4||n.length>110||/\d{1,2}\/\d|^mức kỷ luật/i.test(n)||A.some(a=>norm(a)==norm(n))||k=="1"&&tnOf(x)!=tnOf(c))return;cnt[n]=(cnt[n]||0)+1});
+  const B=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,10),o=a=>`<option${a==v?" selected":""}>${esc(a)}</option>`;
+  return`<div class="wf"><label for="f-st-${k.replace(/\W/g,"-")}-n">${k=="1"?"Lý do, ghi chú":"Ghi chú"}</label><div class="nq"><select data-nq="${k}" aria-label="Chọn ghi chú có sẵn"><option value="">Chọn có sẵn…</option>${A.map(o).join("")}${B.length?`<optgroup label="Đã dùng ở hồ sơ khác">${B.map(o).join("")}</optgroup>`:""}</select><input type="text" id="f-st-${k.replace(/\W/g,"-")}-n" data-nn="${k}" value="${esc(v)}" placeholder="hoặc tự nhập"></div></div>`;
+}
+/* bước 1: không tiếp nhận thì kết thúc hồ sơ, chọn lại tiếp nhận thì mở ra */
+function tnSet(c,v){
+  const o=c.st["1"]=c.st["1"]||{};o.tn=v;o.s=v?"done":"";if(v&&!o.d)o.d=today();
+  if(v=="khong"){if(!c.close||c.close.tn)c.close={k:"khong",tn:1,n:o.n||"",at:Date.now()}}else if(c.close&&c.close.tn)c.close=null;
+}
+function gcSet(c,k,v){const o=c.st[k]=c.st[k]||{};o.n=v;if(k=="1"&&c.close&&c.close.tn)c.close.n=v}
 function rTd(){
   const c=C(),K=stepKeys(c),now=curStep(c),X={
-  "2":()=>`${F("kd.den","Hạn nộp",{t:"date"})}${F("kd.gio","Giờ")}${F("kd.tu","Nhận bản giấy từ ngày",{t:"date"})}${F("kd.st","Kết quả",{t:"sel",op:[["","Chưa có kết quả"],["nop","Đã nộp, thừa nhận vi phạm"],["khong","Không nộp hoặc không phản hồi"]]})}`,
+  "1":()=>`<div><label for="tnS">Kết quả</label><select id="tnS">${[["","Chưa xem xét"],["co","Tiếp nhận vi phạm"],["khong","Không tiếp nhận"]].map(([a,b])=>`<option value="${a}"${tnOf(c)==a?" selected":""}>${b}</option>`).join("")}</select></div>`,
+  "2":()=>`${F("kd.den","Hạn nộp",{t:"date"})}${F("kd.gio","Giờ")}${F("kd.tu","Nhận bản giấy từ ngày",{t:"date"})}${F("kd.st","Kết quả",{t:"sel",op:[["","Chưa có kết quả"],["nop","Đã nộp, thừa nhận vi phạm"],["khong","Không nộp hoặc không phản hồi"]]})}<div style="align-self:end"><button class="g" data-act="kdup">Đọc bản kiểm điểm từ file scan</button></div>`,
   "3":()=>`${F("b3.cv","CVHT (cán bộ quản lý khóa học)",{ph:"ThS. Nguyễn Văn A"})}${F("b3.cvc","Chức vụ CVHT",{ph:"Giảng viên Khoa ..."})}${F("b3.kn","Đại diện lãnh đạo Khoa",{ph:(kOf(c)||{}).ln||"tự lấy theo danh bạ"})}${F("b3.kv","Chức vụ",{ph:(kOf(c)||{}).lc||"Trưởng khoa ..."})}
-    ${F("b3.mail","Email nhận",{w:"w2",ph:"cvht@ueh.edu.vn, khoa@ueh.edu.vn"})}${F("b3.han","Hạn phản hồi",{t:"date"})}${F("b3.gioHan","Giờ",{ph:"11g30"})}${F("b3.ngay","Ngày lấy ý kiến",{t:"date"})}${F("b3.ht","Hình thức, địa điểm")}${F("b3.ngayBB","Ngày lập biên bản",{t:"date"})}${F("b3.gioBB","Giờ hoàn thành",{ph:"11g30"})}
+    ${mailF(c)}${F("b3.han","Hạn phản hồi",{t:"date"})}${F("b3.gioHan","Giờ",{ph:"11g30"})}${F("b3.ngay","Ngày lấy ý kiến",{t:"date"})}${F("b3.ht","Hình thức, địa điểm")}${F("b3.ngayBB","Ngày lập biên bản",{t:"date"})}${F("b3.gioBB","Giờ hoàn thành",{ph:"11g30"})}
     ${F("b3.bcs","Ban cán sự dự họp (nếu có, mỗi người một dòng)",{t:"area",w:"w2"})}${F("b3.yk","Ý kiến và trao đổi",{t:"area",w:"w2",ph:"Để trống thì ghi: Thống nhất với đề xuất xử lý kỷ luật của Ban Chăm sóc người học."})}
     ${stOf(c,"3")=="skip"?F("b3.skip","Lý do bỏ qua (ghi vào tờ trình)",{t:"area",w:"wf",ph:"Sinh viên thuộc Khóa 44, không còn được phân công Cố vấn học tập"}):""}`,
   "4":()=>F("so.tt.ngay","Ngày tờ trình",{t:"date"}),
-  "5":()=>F("so.qdhd.so","Số quyết định",{t:"num",ph:"chỉ nhập số, ví dụ 4993"})+F("so.qdhd.ngay","Ngày ban hành",{t:"date"}),
+  "5":()=>F("so.qdhd.ngay","Ngày ban hành",{t:"date",h:soCu(c,"qdhd")}),
   "6.1":()=>F("so.xin.ngay","Ngày xin ý kiến trên Smart Office",{t:"date"}),
-  "6.2":()=>{const n=voters(c),s=["dy","kdy","ky"].reduce((a,k)=>a+(+c.vote[k]||0),0),any=["dy","kdy","ky"].some(k=>c.vote[k]);return F("so.bb.so","Số biên bản",{t:"num"})+F("so.bb.ngay","Ngày biên bản",{t:"date"})+F("vote.dy","Đồng ý",{t:"num",h:`Trên tổng ${n} phiếu (không tính Thư ký).`})+F("vote.kdy","Không đồng ý",{t:"num"})+F("vote.ky","Không có ý kiến",{t:"num"})+`<div style="align-self:center"><button class="g" data-act="vote" style="padding:6px 12px;font-size:13px">Tất cả ${n} đồng ý</button>${any&&s!=n?`<small class="no">Tổng đang là ${s}, chưa khớp ${n} phiếu.</small>`:""}</div>`},
-  "7":()=>F("so.qd.so","Số quyết định",{t:"num"})+F("so.qd.ngay","Ngày ban hành",{t:"date",h:denOf(c)?`Hiệu lực đến ${sD(denOf(c))}.`:""}),
-  "8":()=>F("so.ttx.so","Số tờ trình xóa kỷ luật",{t:"num"})+F("so.ttx.ngay","Ngày tờ trình xóa kỷ luật",{t:"date"})+F("vp.gdn","Đã nhận giấy đề nghị xóa kỷ luật",{t:"ck"})+F("vp.ltp","Đã nhận phiếu lý lịch tư pháp",{t:"ck"})};
+  "6.2":()=>{const n=voters(c),s=["dy","kdy","ky"].reduce((a,k)=>a+(+c.vote[k]||0),0),any=["dy","kdy","ky"].some(k=>c.vote[k]);return F("so.bb.ngay","Ngày biên bản",{t:"date",h:soCu(c,"bb")})+F("vote.dy","Đồng ý",{t:"num",h:`Trên tổng ${n} phiếu (không tính Thư ký).`})+F("vote.kdy","Không đồng ý",{t:"num"})+F("vote.ky","Không có ý kiến",{t:"num"})+`<div style="align-self:center"><button class="g" data-act="vote" style="padding:6px 12px;font-size:13px">Tất cả ${n} đồng ý</button>${any&&s!=n?`<small class="no">Tổng đang là ${s}, chưa khớp ${n} phiếu.</small>`:""}</div>`},
+  "7":()=>F("so.qd.ngay","Ngày ban hành",{t:"date",h:[denOf(c)?`Hiệu lực đến ${sD(denOf(c))}.`:"Dùng để tính ngày hết hạn.",soCu(c,"qd")].join(" ")}),
+  "8":()=>F("so.ttx.ngay","Ngày tờ trình xóa kỷ luật",{t:"date",h:soCu(c,"ttx")})+F("vp.gdn","Đã nhận giấy đề nghị xóa kỷ luật",{t:"ck"})+F("vp.ltp","Đã nhận phiếu lý lịch tư pháp",{t:"ck"})};
   const L=reminders(c).filter(r=>r.lv!="i"&&!lateRe(c));
   $("#s-td").innerHTML=lyCard(c)+(L.length?`<div class="card"><h2>Cần chú ý</h2><div class="rem">${L.map(r=>`<button class="${r.lv}" data-t="${r.go}"><span>${esc(r.t)}</span><time>${sD(r.d)}</time></button>`).join("")}</div></div>`:"")+
   `<div class="card"><h2>Tiến độ xử lý</h2><div class="prog">${K.map(k=>`<i class="${stOf(c,k)||(k==now?"now":"")}" title="Bước ${k}"></i>`).join("")}</div>${c.vp.rutGon?'<p class="mute">Hồ sơ rút gọn, không qua bước 5 và 6.</p>':""}${K.map(k=>{const s=SK[k],st=c.st[k]||{},v=st.s||"";
     return`<div class="stp ${v||(k==now?"now":"")}"><div class="stn">${v=="done"?"✓":k}</div><div><div class="sth"><h3>Bước ${k}. ${esc(s[1])}</h3><div class="seg">${[["","Chưa"],["done","Xong"],["skip","Bỏ qua"]].map(o=>`<button data-st="${k}|${o[0]}" class="k-${o[0]}${v==o[0]?" on":""}" aria-pressed="${v==o[0]}">${o[1]}</button>`).join("")}</div></div><p class="hint">${esc(s[2])}</p>
-    <div class="fg">${X[k]?X[k]():""}${s[4]||k=="4"?"":F(`st.${k}.d`,"Ngày thực hiện",{t:"date"})}${F(`st.${k}.n`,"Ghi chú",{w:X[k]&&k!="8"?"":"w2"})}</div>
+    <div class="fg">${X[k]?X[k]():""}${s[4]||k=="4"?"":F(`st.${k}.d`,"Ngày thực hiện",{t:"date"})}${gcF(c,k)}</div>
     ${s[3].length?`<div class="dchips">${s[3].map(d=>`<button class="dchip" data-doc="${d}">✎ ${esc(DK[d][1])}</button>`).join("")}</div>`:""}</div></div>`}).join("")}</div>`;
 }
 
@@ -1068,17 +1106,107 @@ function rHd(){
   ${hdTable(M,"c")}<div class="bar" style="margin:14px 0 0"><button class="g" data-act="hadd">+ Thêm thành viên</button>${c.hd?'<button class="g" data-act="hreset">Lấy lại Hội đồng mặc định</button>':""}<button class="b" data-doc="qdhd">Soạn quyết định thành lập</button><span class="mute cntR">${M.length} thành viên, ${voters(c)} người cho ý kiến${q?` · hạn họp ${sD(addD(q,10))}`:""}</span></div></div>`;
 }
 
+/* ---- đọc bản kiểm điểm scan ----
+   Nhận dạng chữ chạy trong trình duyệt (vendor/ocr), file không gửi đi đâu. Đọc được chữ đánh máy, không đọc được chữ viết tay. */
+let KDR=null,OCRW=null;
+const OCRD=()=>new URL("vendor/ocr/",location.href).href;
+const kdMsg=t=>{const e=$("#kdM");if(e)e.textContent=t};
+async function ocrWorker(){
+  if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement("script");s.src=OCRD()+"tesseract.min.js";s.onload=ok;s.onerror=()=>no(new Error("không tải được bộ đọc chữ"));document.head.appendChild(s)});
+  return OCRW||(OCRW=await Tesseract.createWorker("vie",1,{workerPath:OCRD()+"worker.min.js",corePath:OCRD()+"tesseract-core-simd-lstm.wasm.js",langPath:OCRD().replace(/\/$/,"")}));
+}
+const cvOf=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
+async function kdTrang(f){ /* mỗi trang: canvas để xem và nhận dạng, t là chữ có sẵn trong file */
+  if(/\.docx$/i.test(f.name)){const z=await unzip(await f.arrayBuffer()),x=await z.get("word/document.xml")||"",d=new DOMParser().parseFromString(x,"text/xml");
+    return[{t:[...d.getElementsByTagName("w:p")].map(p=>[...p.getElementsByTagName("*")].map(e=>e.nodeName=="w:t"?e.textContent:e.nodeName=="w:tab"?" ":e.nodeName=="w:br"?"\n":"").join("")).join("\n")}]}
+  if(/\.pdf$/i.test(f.name)||f.type=="application/pdf"){
+    const L=await import(OCRD()+"pdf.min.js");L.GlobalWorkerOptions.workerSrc=OCRD()+"pdf.worker.min.js";
+    const d=await L.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise,out=[];
+    for(let i=1;i<=Math.min(d.numPages,4);i++){const p=await d.getPage(i),v=p.getViewport({scale:1}),V=p.getViewport({scale:1700/v.width}),c=cvOf(Math.round(V.width),Math.round(V.height));
+      await p.render({canvasContext:c.getContext("2d"),viewport:V}).promise;const t=(await p.getTextContent()).items.map(x=>x.str+(x.hasEOL?"\n":"")).join("");out.push({c,t:t.trim().length>150?t:""})}
+    return out}
+  const b=await createImageBitmap(f),k=Math.min(2.5,1700/b.width),c=cvOf(Math.round(b.width*k),Math.round(b.height*k));c.getContext("2d").drawImage(b,0,0,c.width,c.height);return[{c,t:""}];
+}
+const kdGap=s=>[...s].map(ch=>{const x=norm(ch);return x.length==1?x:ch=="\n"?"\n":" "}).join("");
+function kdTach(raw){
+  const s=String(raw).normalize("NFC").replace(/[ \t\u00a0]+/g," ").replace(/ ?\n ?/g,"\n").replace(/\n{2,}/g,"\n"),g=kdGap(s),o={};
+  const lay=re=>{const m=re.exec(g);if(!m)return"";const i=m.index+m[0].indexOf(m[1],m[0].length-m[1].length-(m[2]||"").length);return[...s].slice(i,i+m[1].length).join("")};
+  const gon=t=>t.replace(/[.…_·]{3,}[\s\S]*$/,"").replace(/\n/g," ").replace(/^[\s:.,;-]+|[\s:,;-]+$/g,"").trim();
+  const doan=t=>t.replace(/[.…_]{4,}/g," ").replace(/\n/g," ").replace(/ {2,}/g," ").replace(/^(?:[^\p{L}\d]+|\p{L}{1,2}(?=\s*[^\p{L}\d\s]))+/u,"").trim();
+  let n=gon(lay(/(?:(?:toi|em) ten(?: la)?|ho va ten|ho ten) ?:? ?([^\n]+?)(?=[, .]* ?sinh ngay|\n|$)/)).split(" ").filter(w=>w.length<9);
+  const hoa=n.findIndex(w=>w!=w.toUpperCase());if(hoa>=2)n=n.slice(0,hoa);if(n.length>1)o.name=nice(n.join(" "));
+  o.dob=viD(lay(/sinh ngay ?:? ?([\d][\d\/.\- ]{6,12})/).replace(/ /g,""));
+  o.lop=gon(lay(/lop ?: ?([^\n]+?)(?=[ ;.,]*(?:khoa ?:|he ?:|mss?v|\n))/));
+  o.khoa=gon(lay(/khoa ?: ?([^\n]+?)(?=[ ;.,]*(?:he ?:|mss?v|\n))/)).replace(/^(CH)?\s*K(?=\d)/i,"");
+  o.he=gon(lay(/(?:^|[^a-z])he ?: ?([^\n]+?)(?=[ :;.,]*(?:mss?v|mshv|\n))/));
+  if(/^chinh quy$/.test(norm(o.he)))o.he="Đại học chính quy";if(/^sdh$/i.test(o.he))o.he="Cao học";
+  o.mssv=(lay(/ms[sh]v ?:?\s*([\d][\d ]{7,14})/)||(g.match(/(?:^|\D)([3-9]\d{10,11})(?!\d)/)||[])[1]||"").replace(/\D/g,"");
+  o.phone=lay(/dien thoai[^:\n]*:? ?([\d][\d .]{7,15})/).replace(/\D/g,"");if(o.phone.length<9||o.phone.length>11)o.phone="";
+  /* chữ @ hay bị đọc thành "(5", "(ø"... nên dựng lại từ tên miền và MSSV */
+  let m=/email ?:? ?([^\n]+)/i.exec(s),e=(m?m[1]:"").replace(/\s/g,"");
+  if(e){if(/st\.u[ec][hb]\./i.test(e)){let u=e.split(/st\.u[ec][hb]\./i)[0].replace(/@$/,"");const a=/^([a-z]+)\./i.exec(u);u=a&&o.mssv?a[1]+"."+o.mssv:u.replace(/\W?[(@][^a-z]?$/i,"").replace(/[^\w.]+$/,"");if(u)o.email=u.toLowerCase()+"@st.ueh.edu.vn"}
+    else{const x=e.replace(/\(?[@øØ©®]+g?mail\.com.*$/i,"@gmail.com").match(/[\w.+-]+@[\w.-]+\.\w{2,}/);if(x)o.email2=x[0]}}
+  o.khi=doan(lay(/thoi diem xay ra(?: su viec)? ?:?([\s\S]*?)(?=(?:trinh tu )?dien bien|nguyen nhan dan)/)).replace(/[.]$/,"");
+  o.db=doan(lay(/(?:trinh tu )?dien bien(?: su viec)? ?:?([\s\S]*?)(?=nguyen nhan dan|tu xac dinh muc|(?:toi|em)(?: xin)? cam doan|$)/));
+  o.nn=doan(lay(/nguyen nhan dan den su viec ?:?([\s\S]*?)(?=tu xac dinh muc|(?:toi|em)(?: xin)? cam doan|$)/));
+  o.ngay=viD(o.khi.replace(/\s/g,""));
+  const k=[...g.matchAll(/ngay ?[ .]*(\d{1,2})[ .]*thang[ .]*(\d{1,2})[ .]*nam[ .]*(20\d\d)/g)].pop();o.viet=k?viD(`${k[1]}/${k[2]}/${k[3]}`):"";if(o.viet>today())o.viet="";
+  o.hoi=/nhan thuc|nhan loi|thua nhan|sai trai|la sai|hoi han|rut kinh nghiem/.test(g);
+  const w=hn(o.khi+" "+o.db+" "+o.nn),v=norm(w),hv=t=>{for(let i=0;i<PL.length;i++){const j=PL[i][1].findIndex(h=>h[0].startsWith(t));if(j>=0)return i+"|"+j}return""};
+  o.hv=/thi hộ|thi thay|thi giùm/.test(w)?hv("Nhờ thi hộ"):/học hộ|học thay|điểm danh hộ/.test(w)?hv("Học thay"):/toeic|vstep|ielts|chung chi/.test(v)?hv("Hồ sơ, chứng chỉ không hợp pháp"):/bang/.test(v)&&/xet tuyen|trung tuyen|nhap hoc|dau vao/.test(v)?hv("Hồ sơ, văn bằng"):/giao thong|mot chieu|csgt|cagt|nong do con/.test(v)?hv("Vi phạm an toàn giao thông"):/tai lieu/.test(v)&&/thi|kiem tra/.test(v)?hv("Mang tài liệu"):"";
+  o.nd=kdNd(o.hv,v);
+  return o;
+}
+const kdNd=(k,v="")=>{const h=hvOf(k);if(!h)return"";if(!/chuẩn đầu ra/.test(h[0]))return h[3]||"";const T=["TOEIC","VSTEP","IELTS"].find(x=>v.includes(x.toLowerCase()));return`sử dụng chứng chỉ ${T||"ngoại ngữ"} không hợp pháp để xét chuẩn đầu ra tiếng Anh`};
+async function kdDoc(f){
+  const c=C(),D=$("#kdD");if(!c)return;KDR={c};
+  D.innerHTML=`<div class="dh">Đọc bản kiểm điểm</div><div style="padding:26px"><p id="kdM">Đang mở file…</p><button class="g" data-act="kdno">Hủy</button></div>`;if(!D.open)D.showModal();const me=KDR;
+  try{
+    const P=await kdTrang(f);let cf=0,n=0,loi="";
+    for(let i=0;i<P.length;i++){if(P[i].t){cf+=99;n++;continue}if(!P[i].c)continue;
+      kdMsg(`Đang đọc chữ trang ${i+1}/${P.length}… Lần đầu mất thêm vài giây để tải bộ đọc chữ.`);
+      try{const r=await(await ocrWorker()).recognize(P[i].c);if(KDR!==me)return;P[i].cf=r.data.confidence;P[i].t=r.data.confidence>=60?r.data.text:"";cf+=r.data.confidence;n++}catch(e){loi="Không chạy được bộ đọc chữ ("+(e.message||e)+"). Bạn nhìn ảnh bên trái để gõ."}}
+    if(KDR!==me)return;
+    const t=P.map(p=>p.t).join("\n"),o=kdTach(t),co=["name","mssv","khi","db"].filter(k=>o[k]).length;
+    if(!loi&&!co)loi="App không đọc được bản này, có thể do viết tay hoặc ảnh mờ. Bạn nhìn ảnh bên trái rồi gõ vào các ô, không phải mở file riêng.";
+    else if(!loi&&P.some(p=>p.cf<60))loi="Có trang viết tay hoặc mờ nên app không đọc được, bạn xem ảnh bên trái để bổ sung.";
+    /* thông tin nhân thân ưu tiên DSSV */
+    const m=JSON.parse(JSON.stringify(c));if(!m.sv.mssv&&o.mssv)m.sv.mssv=o.mssv;let src="";try{if(m.sv.mssv)src=await fillSv(m)}catch(e){}if(KDR!==me)return;
+    const R=[["sv.mssv","MSSV",o.mssv],["sv.name","Họ và tên",o.name],["sv.dob","Ngày sinh",o.dob,"d"],["sv.lop","Lớp",o.lop],["sv.khoa","Khóa",o.khoa],["sv.he","Hệ đào tạo",o.he],["sv.phone","Điện thoại",o.phone],["sv.email","Email trường",o.email],["sv.email2","Email cá nhân",o.email2],
+      ["vp.hv","Hành vi theo phụ lục",o.hv,"hv"],["vp.nd","Nội dung vi phạm ghi vào văn bản",o.nd,"a"],["vp.ngay","Ngày vi phạm hoặc phát hiện",o.ngay,"d"],["vp.khi","Thời điểm, địa điểm xảy ra",o.khi,"a"],["kd.db","Diễn biến theo bản kiểm điểm (để tham khảo)",o.db,"a"],["kd.viet","Ngày sinh viên viết",o.viet,"d"]]
+      .map(([p,l,v="",k])=>{const cu=gp(c,p)||"",ds=!cu&&p.startsWith("sv.")&&p!="sv.mssv"?gp(m,p)||"":"",co=cu||ds;return{p,l,k,v:v||ds,co,on:!!(v||ds)&&!cu&&!(p=="vp.khi"&&(v.length>80||/\s(tôi|em)\s/i.test(v))),h:cu?norm(cu)==norm(v)?"Hồ sơ đã có, khớp với bản kiểm điểm.":`Hồ sơ đang ghi: ${k=="d"?sD(cu):k=="hv"?(hvOf(cu)||[""])[0]:cu}`:ds?v&&norm(v)!=norm(ds)?`Lấy theo DSSV. Bản kiểm điểm ghi: ${k=="d"?sD(v):v}`:"Lấy theo DSSV.":""}}).map(r=>r.h.startsWith("Lấy theo DSSV")?{...r,v:r.co}:r);
+    const xung=c.sv.mssv&&o.mssv&&c.sv.mssv!=o.mssv;
+    if(xung)R.forEach(r=>r.on=false);
+    Object.assign(KDR,{R,hoi:o.hoi,v:norm(o.khi+" "+o.db+" "+o.nn)});
+    D.innerHTML=`<div class="dh">Xem lại thông tin từ bản kiểm điểm</div><div class="db"><div class="kdi">${P.map(p=>p.c?`<img alt="Trang bản kiểm điểm" src="${p.c.toDataURL("image/jpeg",.8)}">`:`<pre>${esc(p.t)}</pre>`).join("")}</div>
+    <div>${xung?`<div class="sug o" style="margin-top:0"><span class="no">Bản này ghi MSSV ${esc(o.mssv)}, khác hồ sơ đang mở (${esc(c.sv.mssv)}).</span> Kiểm tra lại có chọn nhầm file không.</div>`:""}${loi?`<div class="sug o" style="margin-top:0">${esc(loi)}</div>`:'<p class="mute" style="margin-top:0">So với ảnh bên trái, sửa chỗ đọc sai. Chỉ những dòng có dấu chọn mới được điền.</p>'}
+    <div class="kdr" style="margin-top:12px">${R.map((r,i)=>`<div class="kdf"><input type="checkbox" id="kdc${i}"${r.on?" checked":""} aria-label="Điền ${esc(r.l)}"><div><label for="kdv${i}">${r.l}</label>${r.k=="hv"?`<select id="kdv${i}" data-kdhv="${i}">${hvOpts(r.v)}</select>`:r.k=="a"?`<textarea id="kdv${i}">${esc(r.v)}</textarea>`:`<input type="text" id="kdv${i}" value="${esc(r.k=="d"?sD(r.v):r.v)}"${r.k=="d"?' placeholder="ngày/tháng/năm"':""}>`}${r.h?`<small>${esc(r.h)}</small>`:""}</div></div>`).join("")}
+    <div class="kdf"><input type="checkbox" id="kdB2" style="margin-top:4px"${xung||stOf(c,"2")?"":" checked"}><label for="kdB2" style="color:var(--ink);margin:0">Đánh dấu xong bước 2, đã nhận bản kiểm điểm</label></div>
+    <div class="kdf"><input type="checkbox" id="kdTN" style="margin-top:4px"${!xung&&!c.kd.st&&o.hoi?" checked":""}><label for="kdTN" style="color:var(--ink);margin:0">Sinh viên đã thừa nhận vi phạm (ghi vào tờ trình)</label></div></div>
+    <div class="bar" style="margin:14px 0 0"><button class="b" data-act="kdok">Điền vào hồ sơ</button><button class="g" data-act="kdno">Hủy</button></div></div></div>`;
+  }catch(e){if(KDR===me)kdMsg("Không mở được file: "+(e.message||e)+". Dùng file PDF, ảnh JPG, PNG hoặc Word .docx.")}
+}
+function kdHv(k){const R=KDR&&KDR.R;if(!R)return;const i=R.findIndex(r=>r.p=="vp.hv"),j=R.findIndex(r=>r.p=="vp.nd"),t=$("#kdv"+j);$("#kdc"+i).checked=!!k;const nd=kdNd(k,KDR.v);if(nd&&(!t.value.trim()||t.value.trim()==R[j].v)){t.value=R[j].v=nd;$("#kdc"+j).checked=true}}
+function kdLuu(){
+  const{c,R}=KDR,G=[];for(const[i,r]of R.entries()){if(!$("#kdc"+i).checked)continue;let v=$("#kdv"+i).value.trim();if(!v)continue;if(r.k=="d"){v=viD(v);if(!okD(v)){$("#kdv"+i).classList.add("need");$("#kdv"+i).focus();toast(`${r.l} chưa đúng dạng ngày/tháng/năm.`);return}}G.push([r.p,r.p=="sv.mssv"?cleanId(v):v])}
+  const nd=G.find(x=>x[0]=="vp.nd");for(const[p,v]of G)if(p=="vp.hv")setHv(c,v);else sp(c,p,v);if(nd)c.vp.nd=nd[1];
+  if(/cao hoc|thac si|tien si/.test(norm(c.sv.he||"")))c.sv.loai="học viên";
+  if($("#kdB2").checked){const o=c.st["2"]=c.st["2"]||{};o.s="done";o.d=o.d||c.kd.viet||today();if(!o.n)o.n="Đã nhận bản kiểm điểm"}
+  if($("#kdTN").checked)c.kd.st="nop";
+  $("#kdD").close();KDR=null;touch(c);const xong=()=>{khopKhoa(c);touch(c);soft();toast(`Đã điền ${G.length} ô từ bản kiểm điểm.`)};c.sv.mssv?fillSv(c).then(xong,xong):xong();
+}
+
 /* ---- Văn bản ---- */
 const DF={ /* ô nhập nhanh theo từng văn bản */
 m2:()=>F("kd.den","Hạn nộp",{t:"date",need:1})+F("kd.gio","Giờ")+F("kd.tu","Nhận bản giấy từ ngày",{t:"date"}),kd:()=>"",
-m3:()=>F("b3.xh","Xưng hô",{ph:"Quý Thầy/Cô"})+F("b3.mail","Email nhận")+F("b3.han","Hạn phản hồi",{t:"date",need:1})+F("b3.gioHan","Giờ",{ph:"11g30"}),
+m3:c=>F("b3.xh","Xưng hô",{ph:"Quý Thầy/Cô"})+mailF(c)+F("b3.han","Hạn phản hồi",{t:"date",need:1})+F("b3.gioHan","Giờ",{ph:"11g30"}),
 bb3:c=>F("b3.ngay","Ngày lấy ý kiến",{t:"date",need:1})+F("b3.ngayBB","Ngày biên bản",{t:"date"})+F("b3.gioBB","Giờ hoàn thành",{ph:"11g30",need:1})+F("b3.cv","CVHT",{need:1})+F("b3.cvc","Chức vụ CVHT")+F("b3.kn","Đại diện Khoa",{ph:(kOf(c)||{}).ln||"",need:!(kOf(c)||{}).ln})+F("b3.kv","Chức vụ",{ph:(kOf(c)||{}).lc||"",need:!(kOf(c)||{}).lc}),
 tt:()=>F("so.tt.ngay","Ngày tờ trình",{t:"date"})+F("kd.st","Bản kiểm điểm",{t:"sel",need:1,op:[["","Chưa có kết quả"],["nop","Đã nộp, thừa nhận vi phạm"],["khong","Không nộp hoặc không phản hồi"]]})+(stOf(C(),"3")=="skip"?F("b3.skip","Lý do không họp BCS, CVHT",{w:"w2"}):""),
-qdhd:()=>F("so.qdhd.so","Số quyết định",{t:"num",ph:"để trống khi trình ký"})+F("so.qdhd.ngay","Ngày ban hành",{t:"date"}),
-xyk:()=>F("so.qdhd.so","Số QĐ thành lập HĐ",{t:"num",need:1})+F("so.qdhd.ngay","Ngày QĐ thành lập HĐ",{t:"date",need:1})+F("so.xin.ngay","Ngày xin ý kiến",{t:"date"})+F("sv.tdMax","Thời gian đào tạo tối đa",{need:1}),
-bbhd:()=>F("so.bb.so","Số biên bản",{t:"num"})+F("so.bb.ngay","Ngày biên bản",{t:"date"})+F("so.xin.ngay","Ngày xin ý kiến",{t:"date",need:1})+F("vote.dy","Đồng ý",{t:"num",need:1})+F("vote.kdy","Không đồng ý",{t:"num"})+F("vote.ky","Không ý kiến",{t:"num"}),
-qdkl:c=>F("so.qd.so","Số quyết định",{t:"num",ph:"để trống khi trình ký"})+F("so.qd.ngay","Ngày ban hành",{t:"date"})+(c.vp.rutGon?F("b3.ngayBB","Ngày biên bản làm việc",{t:"date",need:1}):F("so.qdhd.so","Số QĐ thành lập HĐ",{t:"num",need:1})+F("so.qdhd.ngay","Ngày QĐ thành lập HĐ",{t:"date",need:1})+F("so.bb.so","Số biên bản HĐ",{t:"num",need:1})+F("so.bb.ngay","Ngày biên bản HĐ",{t:"date",need:1})),
-gdn:()=>"",ttx:()=>F("so.ttx.so","Số tờ trình",{t:"num",ph:"để trống khi trình ký"})+F("so.ttx.ngay","Ngày tờ trình",{t:"date"})+F("so.qd.so","Số QĐ kỷ luật",{t:"num",need:1})+F("so.qd.ngay","Ngày QĐ kỷ luật",{t:"date",need:1})};
+qdhd:c=>F("so.qdhd.ngay","Ngày ban hành",{t:"date",h:soCu(c,"qdhd")}),
+xyk:c=>F("so.qdhd.ngay","Ngày QĐ thành lập HĐ",{t:"date",h:soCu(c,"qdhd")})+F("so.xin.ngay","Ngày xin ý kiến",{t:"date"})+F("sv.tdMax","Thời gian đào tạo tối đa",{need:1}),
+bbhd:c=>F("so.bb.ngay","Ngày biên bản",{t:"date",h:soCu(c,"bb")})+F("so.xin.ngay","Ngày xin ý kiến",{t:"date",need:1})+F("vote.dy","Đồng ý",{t:"num",need:1})+F("vote.kdy","Không đồng ý",{t:"num"})+F("vote.ky","Không ý kiến",{t:"num"}),
+qdkl:c=>F("so.qd.ngay","Ngày ban hành",{t:"date",h:soCu(c,"qd")})+(c.vp.rutGon?F("b3.ngayBB","Ngày biên bản làm việc",{t:"date",need:1}):F("so.qdhd.ngay","Ngày QĐ thành lập HĐ",{t:"date",h:soCu(c,"qdhd")})+F("so.bb.ngay","Ngày biên bản HĐ",{t:"date",h:soCu(c,"bb")})),
+gdn:()=>"",ttx:c=>F("so.ttx.ngay","Ngày tờ trình",{t:"date",h:soCu(c,"ttx")})+F("so.qd.ngay","Ngày QĐ kỷ luật",{t:"date",need:1,h:soCu(c,"qd")})};
 function rVb(){
   const c=C(),L=docsFor(c);if(!L.some(d=>d[0]==curDoc))curDoc=(L.find(d=>d[2]==curStep(c))||L[0])[0];
   const D=docOf(c,curDoc),mi=missOf(c,D),nE=D.b.filter(b=>b.ed).length+(D.suE?1:0),fs=DF[curDoc](c);
@@ -1111,7 +1239,7 @@ function rCfg(){
   <datalist id="dlDT">${(g.dt.ds||[]).map(x=>`<option value="${esc(x)}">`).join("")}</datalist><div class="fg">${Object.keys(HEL).map(k=>F(`cfg.dt.${k}.n`,HEL[k],{need:1,li:"dlDT",ph:"ThS. ..."})+F(`cfg.dt.${k}.cv`,"Chức vụ ghi trên văn bản")).join("")}</div></div>
   <div class="card" id="dvC"><h2>Cập nhật danh bạ từ trang web UEH</h2><div id="dvU">${dvUI()}</div></div>
   <div class="card"><h2>Danh bạ trường thành viên</h2><div class="tw"><table class="hdt">${TH(["#","Trường","Lãnh đạo dự Hội đồng","Chức vụ","Chánh Văn phòng","Chức vụ",""])}<tbody>${dv("truong",[["ten","Tên trường"],["ln","Họ và tên"],["lc","Hiệu trưởng Trường ..."],["vn","Họ và tên"],["vc","Chánh Văn phòng Trường ..."]])}</tbody></table></div><button class="g" data-dva="truong" style="margin-top:12px">+ Thêm trường</button></div>
-  <div class="card"><h2>Danh bạ khoa, viện</h2><div class="tw"><table class="hdt">${TH(["#","Khoa, viện","Thuộc trường","Lãnh đạo Khoa","Chức vụ",""])}<tbody>${dv("khoa",[["ten","Khoa ..."],["truong"],["ln","Họ và tên"],["lc","Trưởng khoa ..."]])}</tbody></table></div><button class="g" data-dva="khoa" style="margin-top:12px">+ Thêm khoa</button></div>
+  <div class="card"><h2>Danh bạ khoa, viện</h2><div class="tw"><table class="hdt">${TH(["#","Khoa, viện","Thuộc trường","Lãnh đạo Khoa","Chức vụ","Email lãnh đạo Khoa",""])}<tbody>${dv("khoa",[["ten","Khoa ..."],["truong"],["ln","Họ và tên"],["lc","Trưởng khoa ..."],["mail","khoa@ueh.edu.vn"]])}</tbody></table></div><button class="g" data-dva="khoa" style="margin-top:12px">+ Thêm khoa</button></div>
   <div class="card"><h2>Căn cứ pháp lý</h2><p class="mute">Kéo ô số thứ tự để đổi chỗ, thứ tự ở đây là thứ tự trên văn bản. Sửa, thêm hay bỏ thì bản xem trước và file Word của mọi hồ sơ đổi theo.</p>${g.ccs.map((x,i)=>`<div class="cc" data-ccr="${i}"><div class="cch" draggable="true" title="Kéo để đổi thứ tự"><b>⠿</b>${i+1}</div><div><input type="text" id="cc${x.id}n" data-cc="${i}|ten" value="${esc(x.ten||"")}" placeholder="Tên gọi ngắn, chỉ để dễ nhớ" aria-label="Tên gọi ngắn"><textarea id="cc${x.id}t" class="${x.t?"":"need"}" data-cc="${i}|t" placeholder="Căn cứ Quyết định số ... ngày ... của ... về việc ...;" aria-label="Nội dung căn cứ">${esc(x.t||"")}</textarea><div class="ccd">${Object.keys(CCD).map(k=>`<label><input type="checkbox" data-ccd="${i}|${k}"${x.d.split(" ").includes(k)?" checked":""}>${CCD[k]}</label>`).join("")}</div></div><div class="a2"><button class="ib" data-ccm="${i}|${i-1}" title="Đưa lên" aria-label="Đưa lên"${i?"":" disabled"}>↑</button><button class="ib" data-ccm="${i}|${i+1}" title="Đưa xuống" aria-label="Đưa xuống"${i<g.ccs.length-1?"":" disabled"}>↓</button><button class="x" data-ccx="${i}">Bỏ</button></div></div>`).join("")}<div class="bar" style="margin:14px 0 0"><button class="b" data-act="ccadd">+ Thêm căn cứ</button><button class="g" data-act="ccreset">Lấy lại căn cứ gốc</button></div>
   <div class="card"><h2>Hình hướng dẫn trên Smart Office</h2><p class="mute">Dùng trong văn bản Thông tin xin ý kiến, mỗi hình theo sau một bước. Chọn một file Word xin ý kiến cũ để app tự lấy hình, hoặc chọn 4 hình theo thứ tự.</p><div class="bar"><input type="file" id="gFile" accept=".docx,image/png,image/jpeg" multiple style="max-width:380px">${g.imgs.length?'<button class="x" data-act="imgdel">Bỏ hình</button>':""}</div><div class="msg" id="gMsg"></div><div class="imgs">${g.imgs.map((m,i)=>`<img src="${m.d}" alt="Hình bước ${i+1}">`).join("")}</div></div>`;
 }
@@ -1287,8 +1415,8 @@ vote(){const c=C();c.vote={dy:String(voters(c)),kdy:"0",ky:"0"};touch(c);soft()}
 hadd(){const c=C();freeze(c).push({n:"",cv:"",vt:"Ủy viên"});touch(c);soft()},hreset(){const c=C();if(confirm("Bỏ phần chỉnh riêng và lấy lại Hội đồng mặc định?")){c.hd=null;touch(c);soft()}},
 chadd(){db.cfg.hd.push({n:"",cv:"",vt:"Ủy viên"});save();soft()},ccreset(){const D=DCFG().ccs,A=db.cfg.ccs.filter(x=>!D.some(y=>y.id==x.id));if(confirm(`Lấy lại nội dung và thứ tự 6 căn cứ gốc của app?${A.length?" Căn cứ bạn tự thêm vẫn giữ, xếp ở cuối.":""}`)){db.cfg.ccs=[...D,...A];save();soft()}},
 ccadd(){const x={id:uid(),ten:"",t:"",d:"qdhd qdkl rg"};db.cfg.ccs.push(x);save();soft();$("#cc"+x.id+"t").focus()},
-dvget:()=>dvGet(),dvpaste:()=>dvPaste(),dvread:()=>dvRead($("#dvT").value),dvok:()=>dvApply(),dvno(){DV={};dvR()},imgdel(){db.cfg.imgs=[];save();soft()},
-reopen(){const c=C();c.close=null;touch(c);soft()},
+kdup(){$("#kdFile").click()},kdno(){$("#kdD").close();KDR=null},kdok:()=>kdLuu(),dvget:()=>dvGet(),dvpaste:()=>dvPaste(),dvread:()=>dvRead($("#dvT").value),dvok:()=>dvApply(),dvno(){DV={};dvR()},imgdel(){db.cfg.imgs=[];save();soft()},
+reopen(){const c=C();if(c.close&&c.close.tn)c.st["1"].tn="co";c.close=null;touch(c);soft()},
 close(){const c=C();$("#clS")&&$("#clS").remove();const d=document.createElement("dialog");d.id="clS";d.innerHTML=`<div class="dh">Kết thúc hồ sơ</div><div class="db"><label for="clK">Lý do</label><select id="clK"><option value="khong">Không phải hành vi vi phạm kỷ luật (bước 1b)</option><option value="nhac">Nhắc nhở, chuyển Khoa xử lý, không ra quyết định</option><option value="som">Chấm dứt hiệu lực trước thời hạn</option><option value="khac">Kết thúc khác</option></select><label for="clN" style="margin-top:12px">Ghi chú</label><textarea id="clN"></textarea><div class="bar"><button class="b" data-act="closeok">Kết thúc hồ sơ</button><button class="g" data-act="closeno">Hủy</button></div></div>`;document.body.appendChild(d);d.showModal()},
 closeno(){$("#clS").remove()},closeok(){const c=C();c.close={k:$("#clK").value,n:$("#clN").value.trim(),at:Date.now()};$("#clS").remove();touch(c);soft()},
 del(){const c=C();if(!confirm(`Xóa hẳn hồ sơ ${c.sv.name||""} (${c.sv.mssv||"chưa có MSSV"})? Không lấy lại được, trừ khi có bản sao lưu.`))return;db.cases=db.cases.filter(x=>x!==c);db.curC=null;save();show("ov")},
@@ -1313,7 +1441,7 @@ document.addEventListener("click",e=>{
   if(d.ly){const c=C();c.vp.lyDo=LYDO[+d.ly];touch(c);soft();return}
   if(d.gm){const c=C(),D=docOf(c,curDoc);copyRich(docHtml(c,D,false),mailPlain(D));toast("Đã sao chép bản có in đậm. Muốn giữ định dạng thì dán đè lên nội dung trong Gmail.");return}
   if(d.act&&act[d.act]){act[d.act]();return}
-  if(d.st!==undefined){const c=C(),[k,s]=d.st.split("|"),o=c.st[k]=c.st[k]||{};o.s=s;if(s=="done"&&!o.d&&!SK[k][4]&&k!="4")o.d=today();touch(c);soft();return}
+  if(d.st!==undefined){const c=C(),[k,s]=d.st.split("|"),o=c.st[k]=c.st[k]||{};if(k=="1"){if(s=="done"){if(tnOf(c)!="khong")tnSet(c,"co")}else tnSet(c,"")}o.s=s;if(s=="done"&&!o.d&&!SK[k][4]&&k!="4")o.d=today();touch(c);soft();return}
   if(d.rst){const c=C();if(c.ov[curDoc]){delete c.ov[curDoc][d.rst];if(!Object.keys(c.ov[curDoc]).length)delete c.ov[curDoc]}touch(c);soft();return}
   if(d.hm||d.hx){const[k,i,s]=(d.hm||d.hx).split("|"),A=k=="cfg"?db.cfg.hd:freeze(C());if(d.hm){const j=+i+ +s;if(j>=0&&j<A.length)[A[+i],A[j]]=[A[j],A[+i]]}else A.splice(+i,1);touch(k=="cfg"?null:C());soft();return}
   if(d.ccm){const[i,j]=d.ccm.split("|");ccMove(+i,+j);return}
@@ -1339,6 +1467,11 @@ document.addEventListener("change",e=>{
     if(p=="vp.ht"&&(v=="dc"||v=="bt"))c.vp.rutGon=false;
     touch(p.startsWith("cfg.")?null:c);
     if(p=="sv.mssv"&&v){setTimeout(()=>doFill(false),0);return}setTimeout(soft,0);return}
+  if(t.id=="tnS"){const c=C();tnSet(c,t.value);touch(c);setTimeout(soft,0);return}
+  if(d.nq){if(t.value){const c=C();gcSet(c,d.nq,t.value);touch(c);setTimeout(soft,0)}return}
+  if(d.nn){const c=C();gcSet(c,d.nn,t.value.trim());touch(c);setTimeout(soft,0);return}
+  if(t.id=="kdFile"){const f=t.files[0];if(f)kdDoc(f);t.value="";return}
+  if(d.kdhv!==undefined){kdHv(t.value);return}
   if(d.cc){const[i,f]=d.cc.split("|");db.cfg.ccs[+i][f]=t.value.trim();save();setTimeout(soft,0);return}
   if(d.ccd){const[i,k]=d.ccd.split("|"),x=db.cfg.ccs[+i],S=new Set(x.d.split(" ").filter(Boolean));t.checked?S.add(k):S.delete(k);x.d=[...S].join(" ");save();return}
   if(d.dvk!==undefined){DV.ds[+d.dvk].on=t.checked;return}
@@ -1354,7 +1487,7 @@ document.addEventListener("change",e=>{
   if(t.id=="rsFile"||t.id=="bsFile"){const f=t.files[0],bs=t.id=="bsFile";if(!f)return;const r=new FileReader();
     r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||!Array.isArray(x.cases))throw 0;if(bs||x.boSung){bsNap(x);return}if(db.cases.length&&!confirm(`Khôi phục sẽ thay toàn bộ ${db.cases.length} hồ sơ hiện tại bằng ${x.cases.length} hồ sơ trong file. Tiếp tục?`))return;db=x;fix();save();show("data");$("#dataMsg").textContent=`Đã nạp dữ liệu: ${db.cases.length} hồ sơ.`}catch(x){$("#dataMsg").textContent="File không đúng định dạng dữ liệu của app Kỷ luật."}};r.readAsText(f);t.value=""}
 });
-document.addEventListener("input",e=>{const t=e.target;if(t.id=="tfq")tfList();else if(t.id=="pSearch")renderSide();else if(t.id=="ovq"){pg.ov=1;rOvT()}});
+document.addEventListener("input",e=>{const t=e.target;if(/^kdv\d/.test(t.id)){$("#kdc"+t.id.slice(3)).checked=!!t.value.trim();return}if(t.id=="tfq")tfList();else if(t.id=="pSearch")renderSide();else if(t.id=="ovq"){pg.ov=1;rOvT()}});
 document.addEventListener("focusout",e=>{const t=e.target;if(t.classList&&t.classList.contains("bl"))saveBl(t)});
 /* kéo thả đổi thứ tự căn cứ */
 function ccMove(i,j){const A=db.cfg.ccs;if(i==j||j<0||j>=A.length)return;A.splice(j,0,A.splice(i,1)[0]);save();soft()}
