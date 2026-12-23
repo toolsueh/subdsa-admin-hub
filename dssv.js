@@ -195,18 +195,24 @@ async function publish(d,src){
 
 /* ---- giao diện ---- */
 const box=document.getElementById("dssv"),$=s=>box.querySelector(s),vn=n=>n.toLocaleString("vi-VN"),E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-box.innerHTML=`<h2>Dữ liệu sinh viên (DSSV) dùng chung</h2><div class="ds">
+box.innerHTML=`<h2><span id="dsTitle">Dữ liệu sinh viên (DSSV) dùng chung</span><button class="dsx" id="dsX">Đóng ✕</button></h2><div class="ds">
 <p id="dsInfo">Đang xem dữ liệu…</p><div class="chips" id="dsApps"></div>
 <div class="dsbar"><input type="file" id="dsFile" accept=".xlsx,.xlsm,.xls,.csv,.txt,.tsv" aria-label="Chọn file DSSV">
 <select id="dsMode" aria-label="Cách cập nhật"><option value="merge">Ghép theo MSSV (giữ sinh viên cũ)</option><option value="replace">Thay toàn bộ danh sách</option></select>
 <button class="btn" id="dsGo">Cập nhật DSSV</button><button class="lk" id="dsShcd" hidden>Dùng bản đang có trong SHCD</button><button class="lk" id="dsUndo" hidden>Hoàn tác lần cập nhật gần nhất</button></div>
 <p class="dsmsg" id="dsMsg" role="status"></p>
 <p class="dsnote">Tải file xuất từ hệ thống quản lý sinh viên, giữ nguyên các cột. Chỉ cần làm ở đây một lần, SHCD, Quản lý BCS và Kỷ luật tự dùng bản này.</p></div>`;
+/* mở từ nút trên thanh đầu trang, hoặc từ link index.html#dssv trong các app */
+const opener=document.getElementById("dsOpen"),open=()=>{if(!box.open)box.showModal()},fromHash=()=>{if(location.hash=="#dssv"){history.replaceState(null,"",location.pathname+location.search);open()}};
+opener.onclick=open;$("#dsX").onclick=()=>box.close();
+box.addEventListener("mousedown",e=>{if(e.target==box)box.close()});
+window.addEventListener("hashchange",fromHash);fromHash();
 const say=(t,bad)=>{const m=$("#dsMsg");m.textContent=t;m.classList.toggle("bad",!!bad)};
 async function refresh(){
   const[m,prev,s,b]=await get("meta","prev","app:shcd","app:bcs");
   const newer=s&&s.at>(m?m.at:0);
   $("#dsInfo").innerHTML=m?`Đang có <b>${vn(m.n)}</b> sinh viên, ${m.cols} cột. Nguồn: ${E(m.src)}, cập nhật lúc <b>${new Date(m.at).toLocaleString("vi-VN")}</b>.`+(newer?" App SHCD đang có bản mới hơn (từ file đồng bộ).":""):"Chưa có DSSV dùng chung trên trình duyệt này.";
+  opener.innerHTML="Cập nhật DSSV"+`<small>${m?`${vn(m.n)} SV · ${new Date(m.at).toLocaleDateString("vi-VN")}`:"Chưa có dữ liệu"}</small>`;
   const chip=(n,a)=>{const ok=a&&a.at>=m.at;return `<span class="chip${ok?" ok":""}">${n}: ${ok?"đã nhận bản này":"tự nhận khi mở"}</span>`};
   $("#dsApps").innerHTML=m?chip("SHCD",s)+chip("Quản lý BCS",b)+'<span class="chip ok">Kỷ luật: đọc trực tiếp</span>':"";
   $("#dsShcd").hidden=!(newer||!m&&indexedDB.databases&&await hasDb("shcd"));$("#dsUndo").hidden=!prev;
