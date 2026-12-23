@@ -114,7 +114,7 @@ th.fh .fi{font-size:11px;opacity:.55;white-space:nowrap}th.fh.on{color:var(--ora
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 16px}.fg .w2{grid-column:span 2}.fg .wf{grid-column:1/-1}@media(max-width:700px){.fg .w2{grid-column:auto}}
 .fg label.ck{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px;margin:0}.fg label.ck input{margin-top:4px}
 .fg small{display:block;color:var(--mute);font-size:12px;margin-top:3px;line-height:1.4}.fg textarea{min-height:74px;field-sizing:content;max-height:320px}
-input.need,textarea.need,select.need{background:#fffbe6;border-color:#ecd36b}
+input.need,textarea.need,select.need,.ck.need{background:#fff6c9;border-color:#e6c84f}input.lay,textarea.lay,select.lay,.ck.lay{background:#e6f6ec;border-color:#9fd3b3}.fg label.ck.need,.fg label.ck.lay{border:1.5px solid #e6c84f;border-radius:8px;padding:8px 10px;align-self:end}.fg label.ck.lay{border-color:#9fd3b3}.lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;font-size:13px;color:var(--mute)}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1.5px solid #e6c84f;background:#fff6c9;vertical-align:-2px;margin-right:6px}.lg i.x{border-color:#9fd3b3;background:#e6f6ec}.stp .fg{grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px 14px;margin-top:10px}
 .sug{background:#eef7f8;border:1px solid #cfe5e9;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:14px;line-height:1.55}.sug.o{background:#fff7ee;border-color:#f8d9c2}.sug button{padding:4px 12px;font-size:13px;margin-left:8px}
 .stp{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.stp:last-child{border-bottom:0}
 .stn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#eef2f3;color:var(--mute);font-size:14px}.stp.done .stn{background:var(--ok);color:#fff}.stp.now .stn{background:var(--orange);color:#fff;box-shadow:0 0 0 5px rgba(242,107,42,.18)}.stp.skip .stn{background:#fff;border:2px dashed #b9c8cc}
@@ -503,7 +503,7 @@ const hvOpts=k=>`<option value="">Chọn hành vi trong phụ lục</option>`+PL
 /* Các bước theo quy trình CSNH.QT.18 */
 const STEPS=[["1","Tiếp nhận thông tin, minh chứng","Xem có thuộc phạm vi vi phạm kỷ luật không. Chọn Không tiếp nhận thì hồ sơ tự kết thúc.",[]],
 ["2","Sinh viên viết bản kiểm điểm","Không nộp hoặc không phản hồi thì ghi nhận khuyết điểm ý thức tổ chức kỷ luật và vẫn làm tiếp bước sau.",["m2","kd"]],
-["3","Làm việc với CVHT và đại diện Khoa","Lấy ý kiến qua email hoặc họp trực tiếp, lập biên bản. Lớp không còn phân công CVHT thì bấm Bỏ qua, lý do ghi ở Tờ trình.",["m3","bb3"]],
+["3","Làm việc với CVHT và đại diện Khoa","Lấy ý kiến qua email hoặc họp trực tiếp, lập biên bản. Lớp không còn phân công CVHT thì bấm Bỏ qua và ghi lý do.",["m3","bb3"]],
 ["4","Họp xét và trình Ban Giám đốc","Tờ trình đề nghị thành lập Hội đồng. Hồ sơ rút gọn thì đề nghị thẳng hình thức kỷ luật.",["tt"]],
 ["5","Quyết định thành lập Hội đồng","Số do Văn phòng cấp trên Smart Office. Có ngày ban hành thì điền để app nhắc hạn họp Hội đồng.",["qdhd"],"so.qdhd"],
 ["6.1","Xin ý kiến Hội đồng trên Smart Office","Gửi thông tin xin ý kiến kèm hướng dẫn bấm Duyệt.",["xyk"],"so.xin"],
@@ -761,7 +761,7 @@ bb3(c){const b=c.b3,cb=db.cfg.cb,o={lh:1.2,sb:5,sa:5},k=kOf(c)||{},kn=b.kn||k.ln
   P("vv",`V/v lấy ý kiến và thống nhất hình thức xử lý kỷ luật đối với\n${loai(c)} vi phạm ${NM(c)} (MSSV: ${MS(c)})`,{al:"c",ind:0}),RL(110,8),
   P("tg",`**Thời gian lấy ý kiến:** ${b.ngay?up(`ngày ${sD(b.ngay)}`):miss("ngày lấy ý kiến","b3.ngay")}.\n**Địa điểm:** ${b.ht||miss("hình thức, địa điểm","b3.ht")}.\nChúng tôi gồm:`,o),
   P("a",`**A. Đại diện Ban Chăm sóc người học**\n- ${cb.ten||miss("cán bộ phụ trách","cfg.cb.ten")} - ${cb.cv}.`,o),
-  P("b",`**B. Cố vấn học tập (cán bộ quản lý khóa học)${b.bcs?", Ban cán sự lớp":""}:**\n- ${b.cv||miss("CVHT","b3.cv")}${b.cvc?" - "+b.cvc:""}.${b.bcs?"\n"+b.bcs.split("\n").filter(x=>x.trim()).map(x=>"- "+x.trim().replace(/^-\s*/,"").replace(/\.$/,"")+".").join("\n"):""}`,o),
+  P("b",`**B. Cố vấn học tập (cán bộ quản lý khóa học)${b.bcs?", Ban cán sự lớp":""}:**\n- ${b.cv||miss("CVHT","b3.cv")}${cvT(c)}.${b.bcs?"\n"+b.bcs.split("\n").filter(x=>x.trim()).map(x=>"- "+x.trim().replace(/^-\s*/,"").replace(/\.$/,"")+".").join("\n"):""}`,o),
   P("c",`**C. Đại diện Lãnh đạo Khoa/Viện/Trung tâm:**\n- ${kn||miss("đại diện lãnh đạo Khoa","b3.kn")} - ${kv||miss("chức vụ","b3.kv")}.`,o),
   P("lap","Lập biên bản cuộc họp về các nội dung sau:",o),
   P("n1",`**1. Nội dung vấn đề:**\n- Ban Chăm sóc người học thông tin đến Cố vấn học tập (cán bộ quản lý khóa học) và đại diện Lãnh đạo ${c.sv.khoaQL||miss("Khoa","sv.khoaQL")} thông tin ${loai(c)} vi phạm kỷ luật.\n- Thông tin ${loai(c)} vi phạm:\n+ Họ và tên: ${NM(c)}\n+ Lớp: ${LOP(c)}\n+ Khóa: ${KH(c)} - ${HE(c)}\n- Thông tin vi phạm: ${up(loai(c))} ${ndOf(c)}.\n- Hình thức xử lý kỷ luật (theo quy định): **${htNgan(c)}.**`,o),
@@ -938,9 +938,10 @@ const gmail=d=>{const q=new URLSearchParams({view:"cm",fs:"1",to:d.to||"",su:d.s
 let toastT;function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,3200)}
 /* ô nhập gắn với dữ liệu: đường dẫn "cfg." là thiết lập, còn lại là hồ sơ đang mở */
 const root=p=>p.startsWith("cfg.")?[db.cfg,p.slice(4)]:[C(),p];
+/* au: chữ app tự tra được, hiện thật trong ô khi chưa nhập (không lưu vào hồ sơ, nên đổi khoa thì đổi theo); x: đã có thì tô xanh */
 function F(p,l,o={}){
-  const[r,q]=root(p),v=gp(r,q)??"",nd=o.need&&(v===""||v==null)?" need":"",at=`data-f="${p}" id="f-${p.replace(/\W/g,"-")}"${o.ph?` placeholder="${esc(o.ph)}"`:""}`;let x;
-  if(o.t=="ck")return`<label class="ck ${o.w||""}"><input type="checkbox" ${at}${v?" checked":""}><span>${l}${o.h?`<small>${o.h}</small>`:""}</span></label>`;
+  const[r,q]=root(p),v0=gp(r,q)??"",tu=v0===""&&!!o.au,v=tu?o.au:v0,nd=v===""||v===false?o.need?" need":"":tu||o.x?" lay":"",at=`data-f="${p}" id="f-${p.replace(/\W/g,"-")}"${o.ph?` placeholder="${esc(o.ph)}"`:""}`;let x;
+  if(o.t=="ck")return`<label class="ck${nd} ${o.w||""}"><input type="checkbox" ${at}${v?" checked":""}><span>${l}${o.h?`<small>${o.h}</small>`:""}</span></label>`;
   if(o.t=="sel")x=`<select class="${nd}" ${at}>${o.raw||o.op.map(([k,t])=>`<option value="${esc(k)}"${String(v)==k?" selected":""}>${esc(t)}</option>`).join("")}</select>`;
   else if(o.t=="area")x=`<textarea class="${nd}" ${at}>${esc(v)}</textarea>`;
   else if(o.t=="date")x=`<div class="dtw"><input class="${nd}" type="text" inputmode="numeric" data-dt="1" ${at.includes("placeholder")?at:at+' placeholder="ngày/tháng/năm"'} value="${esc(sD(v))}"><input type="date" class="dtp" data-dp="${p}" value="${esc(v)}" tabindex="-1" aria-label="Chọn ${esc(l)} trên lịch"></div>`;
@@ -1027,7 +1028,7 @@ function rHs(){
   $("#s-hs").innerHTML=KDL()+(c.close?`<div class="banner">Hồ sơ đã kết thúc: <b>${esc(stateOf(c).t)}</b>${c.close.n?" · "+esc(c.close.n):""}</div>`:"")+lyCard(c)+`<div class="card"><h2>Thông tin người học</h2><div class="fg">
   ${F("sv.mssv","MSSV",{need:1,t:"num",h:'Nhập xong tự lấy thông tin từ DSSV.'})}${F("sv.name","Họ và tên",{need:1})}${F("sv.dob","Ngày sinh",{t:"date",need:1})}${F("sv.loai","Đối tượng",{t:"sel",op:[["sinh viên","Sinh viên"],["học viên","Học viên"]]})}${F("nam","Năm hồ sơ",{t:"sel",op:yOps(c.nam),h:"Theo năm tiếp nhận, không theo ngày quyết định."})}
   ${F("sv.lop","Lớp",{need:1,w:"w2",ph:"Tên lớp (mã lớp), ví dụ: AD001 - Quản trị - K49 (DH49AD001)"})}${F("sv.khoa","Khóa",{need:1,ph:"49 (2023 - 2026)"})}${F("sv.he","Hệ đào tạo",{need:1,li:"dlH",ph:"Đại học chính quy"})}
-  ${F("sv.nganh","Ngành",{need:1})}${F("sv.cn","Chuyên ngành",{ph:"để trống nếu không ghi"})}${F("sv.khoaQL","Khoa quản lý",{need:1,li:"dlK",ph:"Khoa Quản trị"})}${F("sv.truong","Trường thành viên",{li:"dlT",ph:tr?tr.ten:"tự lấy theo danh bạ khoa"})}
+  ${F("sv.nganh","Ngành",{need:1})}${F("sv.cn","Chuyên ngành",{ph:"để trống nếu không ghi"})}${F("sv.khoaQL","Khoa quản lý",{need:1,li:"dlK",ph:"Khoa Quản trị"})}${F("sv.truong","Trường thành viên",{li:"dlT",au:tr&&tr.ten})}
   ${F("sv.tdMax","Thời gian đào tạo tối đa",{ph:"HKC 2028"})}${F("sv.email","Email trường")}${F("sv.email2","Email cá nhân")}${F("sv.phone","Điện thoại")}</div>
   <div class="bar" style="margin:14px 0 0"><button class="g" data-act="fill">Lấy lại từ DSSV</button><span class="mute" id="svMsg"></span></div></div>
   <div class="card"><h2>Hành vi vi phạm</h2><div class="fg">
@@ -1037,7 +1038,7 @@ function rHs(){
   ${F("vp.canCu","Căn cứ xác minh (nếu có)",{t:"area",w:"wf",ph:"Căn cứ Công văn số ... ngày ... của ..., sinh viên ... chưa từng dự thi ...",h:"Có nội dung này thì tờ trình dùng thay cho câu \"Qua quá trình xác minh và làm việc...\"."})}${c.kd.db?F("kd.db","Diễn biến theo bản kiểm điểm",{t:"area",w:"wf",h:"Để tham khảo, không ghi vào văn bản."}):""}</div></div>
   <div class="card"><h2>Hình thức kỷ luật đề xuất</h2><div class="fg">
   ${F("vp.ht","Hình thức",{t:"sel",need:1,op:[["","Chưa chọn"],...Object.entries(HT)]})}
-  ${h=="dc"?F("vp.thang","Thời hạn đình chỉ (tháng)",{t:"num",ph:"12",h:"Tối đa 12 tháng."}):""}${h&&h!="bt"&&h!="nn"?F("vp.den","Hết hạn ngày",{t:"date",h:c.vp.den?"Đang dùng ngày nhập tay. Xóa để app tự tính.":den?`Tự tính: ${sD(den)}, theo ngày QĐ kỷ luật.`:"Tự tính khi có ngày QĐ kỷ luật."}):""}
+  ${h=="dc"?F("vp.thang","Thời hạn đình chỉ (tháng)",{t:"num",au:"12",h:"Tối đa 12 tháng."}):""}${h&&h!="bt"&&h!="nn"?F("vp.den","Hết hạn ngày",{t:"date",au:den,h:c.vp.den?"Đang dùng ngày nhập tay. Xóa để app tự tính.":den?"Tự tính theo ngày QĐ kỷ luật.":"Tự tính khi có ngày QĐ kỷ luật."}):""}
   ${h=="dc"?F("vp.xtn",'Ghi thêm "và xét tốt nghiệp"',{t:"ck"}):""}${h=="kt"||h=="cc"||c.vp.rutGon?F("vp.rutGon","Xử lý rút gọn, không lập Hội đồng",{t:"ck",w:"w2",h:"Khoản 3 Điều 23: hành vi đã có quy định rõ hình thức, đủ chứng cứ, không phức tạp, không phải đình chỉ hoặc buộc thôi học."}):""}</div>
   ${s.why?`<div class="sug${s.re?" o":""}">${s.why}${s.ht&&s.ht!=h?`<button class="b" data-act="useht">Dùng ${HT[s.ht].toLowerCase()}</button>`:s.ht?' <span class="ok">✓ khớp với hình thức đang chọn</span>':""}${s.ht&&HTM[h]&&HTM[h]<HTM[s.ht]?'<br><span class="no">Hình thức đang chọn thấp hơn mức theo quy định.</span>':""}</div>`:""}
   ${h=="dc"&&(+c.vp.thang>12||den&&(c.so.qd||{}).ngay&&den>addM(c.so.qd.ngay,12))?'<div class="sug o"><span class="no">Thời hạn đình chỉ vượt 12 tháng, trái khoản 3 Điều 22.</span></div>':""}
@@ -1046,7 +1047,31 @@ function rHs(){
 
 /* ---- Tiến độ ---- */
 /* số của hồ sơ cũ vẫn giữ và vẫn ghi vào văn bản, chỉ hiện để xem */
-const mailF=c=>F("b3.mail","Email CVHT",{ph:"cvht@ueh.edu.vn"})+F("b3.mailK","Email lãnh đạo Khoa",{ph:(kOf(c)||{}).mail||"lanhdaokhoa@ueh.edu.vn",h:(kOf(c)||{}).mail&&!c.b3.mailK?"Đang lấy theo danh bạ khoa.":""});
+/* chức vụ CVHT: Cố vấn học tập (ghép lớp của sinh viên), Chuyên viên (kèm tên ban), hoặc chữ khác đã nhập từ trước */
+const CVH="Cố vấn học tập",CVN="Chuyên viên";
+const cvK=v=>!v?"":/^(cố vấn học tập|cvht)$/i.test(v.trim())?"h":/^chuyên viên(\s|$)/i.test(v.trim())?"n":"x";
+const cvB=v=>(v||"").trim().replace(/^chuyên viên\s*/i,"");
+const cvT=c=>{const v=c.b3.cvc,k=cvK(v);return k=="h"?` - ${CVH} lớp ${LOP(c)}`:k=="n"&&!cvB(v)?` - ${CVN} ${miss("ban của chuyên viên","b3.cvc")}`:v?" - "+v:c.b3.cv?" - "+miss("chức vụ CVHT","b3.cvc"):""};
+function cvF(c,o){
+  const v=c.b3.cvc||"",k=cvK(v),b=cvB(v),cl=(z,co)=>co?o.x?" lay":"":z?" need":"",B=[...new Set(["Ban Đào tạo",...db.cases.map(x=>cvK(x.b3.cvc)=="n"?cvB(x.b3.cvc):"").filter(Boolean)])];
+  return`<div><label for="f-b3-cvc">Chức vụ CVHT</label><select id="f-b3-cvc" data-cvc="1" class="${cl(o.need,k)}"><option value="">Chọn chức vụ</option><option value="h"${k=="h"?" selected":""}>${CVH}</option><option value="n"${k=="n"?" selected":""}>${CVN}</option>${k=="x"?`<option value="x" selected>${esc(v)}</option>`:""}</select>${k=="h"?`<small>Văn bản ghi: ${CVH} lớp ${esc(c.sv.lop||"(chưa có lớp ở Hồ sơ)")}</small>`:""}</div>`+
+    (k=="n"?`<div><label for="f-b3-cvb">Chuyên viên ban nào</label><input type="text" id="f-b3-cvb" data-cvb="1" list="dlBan" class="${cl(o.need,b)}" value="${esc(b)}" placeholder="Nhập tên ban"><datalist id="dlBan">${B.map(x=>`<option value="${esc(x)}">`).join("")}</datalist></div>`:"");
+}
+/* khai báo ô nhập dùng chung cho Văn bản và Tiến độ */
+const O=c=>{const k=kOf(c)||{},n=phieu(c).n;return{
+  "kd.den":["Hạn nộp",{t:"date",need:1}],"kd.gio":["Giờ",{}],"kd.tu":["Nhận bản giấy từ ngày",{t:"date"}],
+  "kd.st":["Kết quả bản kiểm điểm",{t:"sel",need:1,op:[["","Chưa có kết quả"],...Object.entries(KDST)]}],
+  "b3.xh":["Xưng hô",{au:"Quý Thầy/Cô"}],"b3.mail":["Email CVHT",{need:1}],"b3.mailK":["Email lãnh đạo Khoa",{need:1,au:k.mail}],
+  "b3.han":["Hạn phản hồi",{t:"date",need:1}],"b3.gioHan":["Giờ hạn phản hồi",{au:"11g30"}],
+  "b3.ngay":["Ngày lấy ý kiến",{t:"date",need:1}],"b3.ngayBB":["Ngày biên bản",{t:"date",need:1,au:c.b3.ngay}],"b3.gioBB":["Giờ hoàn thành",{need:1}],"b3.ht":["Hình thức, địa điểm",{need:1}],
+  "b3.cv":["CVHT",{need:1}],"b3.kn":["Đại diện Khoa",{need:1,au:k.ln}],"b3.kv":["Chức vụ đại diện Khoa",{need:1,au:k.lc}],
+  "b3.skip":["Lý do không lấy ý kiến CVHT, Khoa",{w:"w2",ph:"Sinh viên thuộc Khóa 44, không còn được phân công Cố vấn học tập"}],
+  "so.tt.ngay":["Ngày tờ trình",{t:"date",need:1}],"so.xin.ngay":["Ngày xin ý kiến",{t:"date",need:1}],
+  "vote.dy":["Đồng ý",{t:"num",need:1,h:`Trên tổng ${n} phiếu, không tính Thư ký.`}],"vote.kdy":["Không đồng ý",{t:"num"}],"vote.ky":["Không ý kiến",{t:"num"}],
+  "vp.gdn":["Đã nhận giấy đề nghị xóa kỷ luật",{t:"ck"}],"vp.ltp":["Đã nhận phiếu lý lịch tư pháp",{t:"ck"}]}};
+/* m rỗng: ở Văn bản; m={need,x:1}: ở Tiến độ, ô vàng khi còn phải nhập, ô xanh khi đã có */
+const oF=(c,P,m)=>{const D=O(c);return P.map(p=>{if(p=="b3.cvc")return cvF(c,m||{need:1});const[l,o]=D[p];return F(p,l,m?{...o,need:(o.need||o.t=="ck")&&m.need,x:1}:o)}).join("")};
+const phF=c=>{const p=phieu(c);return`<div style="align-self:center"><button class="g" data-act="vote" style="padding:6px 12px;font-size:13px">Tất cả ${p.n} đồng ý</button>${p.co&&p.s!=p.n?`<small class="no">Tổng đang là ${p.s}, chưa khớp ${p.n} phiếu.</small>`:""}</div>`};
 const DKN={m2:"Email yêu cầu",kd:"Bản kiểm điểm",m3:"Email lấy ý kiến",bb3:"Biên bản làm việc",tt:"Tờ trình",qdhd:"Quyết định",xyk:"Thông tin xin ý kiến",bbhd:"Biên bản Hội đồng",qdkl:"Quyết định kỷ luật",gdn:"Giấy đề nghị",ttx:"Tờ trình xóa kỷ luật"};
 /* gợi ý ghi chú cho từng bước, bước 1 để trống tự viết */
 const GC={
@@ -1080,25 +1105,27 @@ function doi(c,f){
   K.forEach((k,i)=>{const x=!!XONG[k](c);if(x==b[i])return;const o=c.st[k]=c.st[k]||{};if(x&&!o.s){o.s="done";o.a=1;T.push(k)}else if(!x&&o.a&&o.s=="done"){o.s="";delete o.a}});
   if(T.length)toast(`Bước ${T.join(", ")} đã tự đánh dấu xong.`);
 }
-/* tóm tắt từng bước, lấy từ dữ liệu đã nhập ở Văn bản */
-const TT={
-  "2":c=>[c.kd.den&&`Hạn nộp ${c.kd.gio?c.kd.gio+" ":""}ngày ${sD(c.kd.den)}`,c.kd.st&&KDST[c.kd.st]],
-  "3":c=>{const b=c.b3;return[stOf(c,"3")=="skip"?b.skip&&"Lý do: "+b.skip:b.han&&`Hạn phản hồi ${b.gioHan?b.gioHan+" ":""}ngày ${sD(b.han)}`,b.cv&&"CVHT "+b.cv,b.ngay&&`Lấy ý kiến ngày ${sD(b.ngay)}`,b.gioBB&&(b.ngayBB||b.ngay)&&`Biên bản ngày ${sD(b.ngayBB||b.ngay)}`]},
-  "4":c=>[ngS(c,"tt","Tờ trình")],"5":c=>[ngS(c,"qdhd","Ban hành")],"6.1":c=>[ngS(c,"xin","Gửi xin ý kiến")],
-  "6.2":c=>{const h=(c.so.qdhd||{}).ngay,p=phieu(c);return[ngS(c,"bb","Biên bản")||h&&!stOf(c,"6.2")&&`Chậm nhất ngày ${sD(addD(h,10))}`,p.co&&`${+c.vote.dy||0} đồng ý, ${+c.vote.kdy||0} không đồng ý, ${+c.vote.ky||0} không ý kiến`]},
-  "7":c=>[ngS(c,"qd","Ban hành"),(c.so.qd||{}).ngay&&denOf(c)&&`Hiệu lực đến ${sD(denOf(c))}`],
-  "8":c=>[c.vp.gdn&&"Đã nhận giấy đề nghị",c.vp.ltp&&"Đã nhận phiếu lý lịch tư pháp",ngS(c,"ttx","Tờ trình")]};
+/* ô của từng bước ở Tiến độ, cùng dữ liệu với Văn bản nên sửa bên nào bên kia cũng đổi */
+const soT=(c,k,l,m,h)=>F(`so.${k}.so`,"Số "+l,{x:1,ph:"Có số thì điền"})+F(`so.${k}.ngay`,"Ngày "+l,{t:"date",need:m.need,x:1,h});
+const TD={
+  "2":(c,m)=>oF(c,["kd.den","kd.gio","kd.tu","kd.st"],m),
+  "3":(c,m)=>stOf(c,"3")=="skip"?oF(c,["b3.skip"],m):oF(c,["b3.cv","b3.cvc","b3.kn","b3.kv","b3.mail","b3.mailK","b3.han","b3.gioHan","b3.ngay","b3.ht","b3.ngayBB","b3.gioBB"],m),
+  "4":(c,m)=>oF(c,["so.tt.ngay"],m),"5":(c,m)=>soT(c,"qdhd","quyết định",m),"6.1":(c,m)=>oF(c,["so.xin.ngay"],m),
+  "6.2":(c,m)=>{const h=(c.so.qdhd||{}).ngay;return soT(c,"bb","biên bản",m,h&&!(c.so.bb||{}).ngay?`Chậm nhất ${sD(addD(h,10))}.`:"")+oF(c,["vote.dy","vote.kdy","vote.ky"],m)+phF(c)},
+  "7":(c,m)=>soT(c,"qd","quyết định",m,denOf(c)?`Hiệu lực đến ${sD(denOf(c))}.`:""),
+  "8":(c,m)=>oF(c,["vp.gdn","vp.ltp"],m)+soT(c,"ttx","tờ trình",m),
+  "9":(c,m)=>F("st.9.d","Ngày thu nhận lại",{t:"date",need:m.need})};
 const KDST={nop:"Đã nộp, thừa nhận vi phạm",khong:"Không nộp hoặc không phản hồi"};
-const ngS=(c,k,t)=>{const o=c.so[k]||{};return o.ngay||o.so?`${t}${o.so?" số "+o.so:""}${o.ngay?" ngày "+sD(o.ngay):""}`:""};
+
 function rTd(){
   const c=C(),K=stepKeys(c),now=curStep(c);
   const L=reminders(c).filter(r=>r.lv!="i"&&!lateRe(c));
   $("#s-td").innerHTML=lyCard(c)+(L.length?`<div class="card"><h2>Cần chú ý</h2><div class="rem">${L.map(r=>`<button class="${r.lv}" data-t="${r.go}"><span>${esc(r.t)}</span><time>${sD(r.d)}</time></button>`).join("")}</div></div>`:"")+
-  `<div class="card"><h2>Tiến độ xử lý</h2><div class="prog">${K.map(k=>`<i class="${stOf(c,k)||(k==now?"now":"")}" title="Bước ${k}"></i>`).join("")}</div><p class="mute" style="margin:8px 0 0">Nhập thông tin ở Văn bản, các bước dưới đây tự cập nhật theo.${c.vp.rutGon?" Hồ sơ rút gọn, không qua bước 5 và 6.":""}</p>${K.map(k=>{const s=SK[k],st=c.st[k]||{},v=st.s||"",I=(TT[k]?TT[k](c):[]).filter(Boolean);
-    if(st.d&&!I.length&&k!="9"&&k!="1")I.push(`Ngày ${sD(st.d)}`);
+  `<div class="card"><h2>Tiến độ xử lý</h2><div class="prog">${K.map(k=>`<i class="${stOf(c,k)||(k==now?"now":"")}" title="Bước ${k}"></i>`).join("")}</div><p class="lg"><span><i></i>Còn trống, cần nhập</span><span><i class="x"></i>Đã có, lấy từ Văn bản hoặc danh bạ</span><span>Nhập ở đây hay ở Văn bản đều được, hai bên tự khớp.${c.vp.rutGon?" Hồ sơ rút gọn, không qua bước 5 và 6.":""}</span></p>${K.map(k=>{const s=SK[k],st=c.st[k]||{},v=st.s||"",m={need:!v&&(k<"8"||stOf(c,"7")=="done"),x:1},du=!v&&XONG[k]&&XONG[k](c);
     return`<div class="stp ${v||(k==now?"now":"")}"><div class="stn">${v=="done"?"✓":k}</div><div><div class="sth"><h3>Bước ${k}. ${esc(s[1])}</h3>${k=="1"?`<select id="tnS" aria-label="Kết quả tiếp nhận">${[["","Chưa xem xét"],["co","Tiếp nhận vi phạm"],["khong","Không tiếp nhận"]].map(([a,b])=>`<option value="${a}"${tnOf(c)==a?" selected":""}>${b}</option>`).join("")}</select>`:`<div class="seg">${[["","Chưa"],["done","Xong"],["skip","Bỏ qua"]].map(o=>`<button data-st="${k}|${o[0]}" class="k-${o[0]}${v==o[0]?" on":""}" aria-pressed="${v==o[0]}">${o[1]}</button>`).join("")}</div>`}</div>
-    ${I.length?`<p class="tt">${esc(I.join(" · "))}</p>`:k==now?`<p class="hint">${esc(s[2])}</p>`:""}
-    <div class="str">${k=="9"?F("st.9.d","Ngày thu nhận lại",{t:"date"}):""}${s[3].map(d=>`<button class="dchip" data-doc="${d}">✎ ${esc(DKN[d]||DK[d][1])}</button>`).join("")}${gcF(c,k)}</div></div></div>`}).join("")}</div>`;
+    ${du?`<p class="tt ok">Đã đủ thông tin. Làm xong thì bấm Xong.</p>`:k==now?`<p class="hint">${esc(s[2])}</p>`:""}${st.d&&k!="9"&&k!="1"&&!(XONG[k]&&XONG[k](c))?`<p class="tt">Ngày thực hiện: ${sD(st.d)}</p>`:""}
+    ${TD[k]&&(v!="skip"||k=="3")?`<div class="fg">${TD[k](c,m)}</div>`:""}
+    <div class="str">${s[3].map(d=>`<button class="dchip" data-doc="${d}">✎ ${esc(DKN[d]||DK[d][1])}</button>`).join("")}${gcF(c,k)}</div></div></div>`}).join("")}</div>`;
 }
 
 /* ---- Hội đồng ---- */
@@ -1130,22 +1157,22 @@ function csSet(p,x){
 const SoN=(...L)=>`<div class="wf fg2">${L.map(([k,t,o])=>`<div class="cap">${F(`so.${k}.so`,"Số "+t,{ph:"Có số thì điền"})}${F(`so.${k}.ngay`,"Ngày "+t,{t:"date",...o})}</div>`).join("")}</div>`;
 const QH=["qdhd","QĐ thành lập Hội đồng"],BH=["bb","biên bản Hội đồng"],QK=["qd","QĐ kỷ luật"];
 const DF={ /* ô nhập theo từng văn bản, mỗi thông tin một nơi, trừ số và ngày văn bản */
-m2:()=>F("kd.den","Hạn nộp",{t:"date",need:1})+F("kd.gio","Giờ")+F("kd.tu","Nhận bản giấy từ ngày",{t:"date"}),
-kd:()=>F("kd.st","Kết quả",{t:"sel",need:1,op:[["","Chưa có kết quả"],...Object.entries(KDST)]}),
-m3:c=>F("b3.xh","Xưng hô",{ph:"Quý Thầy/Cô"})+mailF(c)+F("b3.han","Hạn phản hồi",{t:"date",need:1})+F("b3.gioHan","Giờ",{ph:"11g30"}),
-bb3:c=>F("b3.ngay","Ngày lấy ý kiến",{t:"date",need:1})+F("b3.ngayBB","Ngày biên bản",{t:"date",h:"Để trống nếu cùng ngày."})+F("b3.gioBB","Giờ hoàn thành",{ph:"11g30",need:1})+F("b3.ht","Hình thức, địa điểm",{need:1})+F("b3.cv","CVHT",{need:1,ph:"ThS. Nguyễn Văn A"})+F("b3.cvc","Chức vụ CVHT",{ph:"Giảng viên Khoa ..."})+F("b3.kn","Đại diện Khoa",{ph:(kOf(c)||{}).ln||"",need:!(kOf(c)||{}).ln})+F("b3.kv","Chức vụ",{ph:(kOf(c)||{}).lc||"",need:!(kOf(c)||{}).lc})+`<div class="wf fg2">${chonF("b3.bcs","Ban cán sự dự họp")}${chonF("b3.yk","Ý kiến và trao đổi")}</div>`,
-tt:c=>F("so.tt.ngay","Ngày tờ trình",{t:"date"})+(stOf(c,"3")=="skip"?F("b3.skip","Lý do không lấy ý kiến CVHT, Khoa",{w:"w2",ph:"Sinh viên thuộc Khóa 44, không còn được phân công Cố vấn học tập"}):""),
+m2:c=>oF(c,["kd.den","kd.gio","kd.tu"]),
+kd:c=>oF(c,["kd.st"]),
+m3:c=>oF(c,["b3.xh","b3.mail","b3.mailK","b3.han","b3.gioHan"]),
+bb3:c=>oF(c,["b3.ngay","b3.ngayBB","b3.gioBB","b3.ht","b3.cv","b3.cvc","b3.kn","b3.kv"])+`<div class="wf fg2">${chonF("b3.bcs","Ban cán sự dự họp")}${chonF("b3.yk","Ý kiến và trao đổi")}</div>`,
+tt:c=>oF(c,["so.tt.ngay",...(stOf(c,"3")=="skip"?["b3.skip"]:[])]),
 qdhd:c=>SoN(QH),
-xyk:c=>SoN(QH)+F("so.xin.ngay","Ngày xin ý kiến",{t:"date"}),
-bbhd:c=>{const p=phieu(c);return SoN(BH)+F("vote.dy","Đồng ý",{t:"num",need:1,h:`Trên tổng ${p.n} phiếu, không tính Thư ký.`})+F("vote.kdy","Không đồng ý",{t:"num"})+F("vote.ky","Không ý kiến",{t:"num"})+`<div style="align-self:center"><button class="g" data-act="vote" style="padding:6px 12px;font-size:13px">Tất cả ${p.n} đồng ý</button>${p.co&&p.s!=p.n?`<small class="no">Tổng đang là ${p.s}, chưa khớp ${p.n} phiếu.</small>`:""}</div>`},
+xyk:c=>SoN(QH)+oF(c,["so.xin.ngay"]),
+bbhd:c=>SoN(BH)+oF(c,["vote.dy","vote.kdy","vote.ky"])+phF(c),
 qdkl:c=>SoN([...QK,{h:denOf(c)?`Hiệu lực đến ${sD(denOf(c))}.`:"Dùng để tính ngày hết hạn."}],...(c.vp.rutGon?[]:[QH,BH])),
-gdn:()=>SoN(QK)+F("vp.gdn","Đã nhận giấy đề nghị xóa kỷ luật",{t:"ck"})+F("vp.ltp","Đã nhận phiếu lý lịch tư pháp",{t:"ck"}),
+gdn:c=>SoN(QK)+oF(c,["vp.gdn","vp.ltp"]),
 ttx:c=>SoN(["ttx","tờ trình xóa kỷ luật"],[...QK,{need:1}])};
 /* thông tin một văn bản dùng lại từ văn bản khác: [đường dẫn, tên] */
 const DR={tt:()=>[["kd.st","Bản kiểm điểm"]],bbhd:()=>[["so.xin.ngay","Xin ý kiến"]],
   qdkl:c=>c.vp.rutGon?[[c.b3.ngayBB||!c.b3.ngay?"b3.ngayBB":"b3.ngay","Biên bản làm việc"]]:[]};
 const drR=c=>{const L=(DR[curDoc]?DR[curDoc](c):[]).map(([p,l])=>[p,l,gp(c,p)]).filter(x=>x[2]);return L.length?`<p class="drr">Lấy từ văn bản khác: ${L.map(([p,l,v])=>`<button class="dchip" data-p="${p}" title="Bấm để sửa">${esc(l)}: ${esc(p=="kd.st"?KDST[v]||v:sD(v)||v)}</button>`).join("")}</p>`:""};
-/* mỗi ô nằm ở văn bản nào */
+/* ô còn thiếu thì mở ở văn bản nào */
 const NHA=p=>p.startsWith("vote.")?"bbhd":p=="kd.st"?"kd":p.startsWith("kd.")?"m2":p=="b3.skip"?"tt":/^b3\.(xh|mail|mailK|han|gioHan)$/.test(p)?"m3":p.startsWith("b3.")||p=="st.3.s"?"bb3":/^vp\.(gdn|ltp)$/.test(p)?"gdn":({tt:"tt",qdhd:"qdhd",xin:"xyk",bb:"bbhd",qd:"qdkl",ttx:"ttx"})[(p.match(/^so\.(\w+)/)||[])[1]]||"";
 function rVb(){
   const c=C(),L=docsFor(c);if(!L.some(d=>d[0]==curDoc))curDoc=(L.find(d=>d[2]==curStep(c))||L[0])[0];
@@ -1407,6 +1434,7 @@ document.addEventListener("change",e=>{
     touch(p.startsWith("cfg.")?null:c);
     if(p=="sv.mssv"&&v){setTimeout(()=>doFill(false),0);return}setTimeout(soft,0);return}
   if(t.id=="tnS"){const c=C();tnSet(c,t.value);touch(c);setTimeout(soft,0);return}
+  if(d.cvc||d.cvb){const c=C();c.b3.cvc=d.cvb?(CVN+" "+t.value.trim()).trim():t.value=="h"?CVH:t.value=="n"?CVN:"";touch(c);setTimeout(()=>{soft();const e=d.cvc&&document.getElementById("f-b3-cvb");if(e&&!e.value)e.focus()},0);return}
   if(d.cs){csSet(d.cs,t.value);return}
   if(d.nn){const c=C();gcSet(c,d.nn,t.value.trim());touch(c);setTimeout(soft,0);return}
   if(d.cc){const[i,f]=d.cc.split("|");db.cfg.ccs[+i][f]=t.value.trim();save();setTimeout(soft,0);return}
