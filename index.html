@@ -50,9 +50,9 @@ h1{margin:0 0 18px;text-align:center;font-size:30px;font-weight:800;color:var(--
 <div class="top"><div class="logo">TRANG QUẢN LÝ<small>CÔNG CỤ NỘI BỘ</small></div><button class="dsopen" id="dsOpen" aria-haspopup="dialog">Cập nhật DSSV</button></div>
 <main>
 <h1>Công cụ quản lý</h1>
-<input class="search" id="q" placeholder="Tìm công cụ: học bù, chính thức, ban cán sự, kỷ luật...">
+<input class="search" id="q" placeholder="Tìm công cụ: học bù, chính thức, ban cán sự, kỷ luật, khám mắt...">
 <div id="list"></div>
-<p class="foot">Dữ liệu của các công cụ lưu ngay trên trình duyệt của máy đang dùng (và file JSON bạn chọn đồng bộ), không gửi lên GitHub. Cập nhật lần cuối: 23/12/2026.</p>
+<p class="foot">Dữ liệu của các công cụ lưu ngay trên trình duyệt của máy đang dùng (và file JSON bạn chọn đồng bộ), riêng Khám mắt nằm trong Google Sheet của bạn. Không có gì gửi lên GitHub. Cập nhật lần cuối: 30/12/2026.</p>
 </main>
 <script>
 /* ================================================================
@@ -70,6 +70,9 @@ const MENU = [
   ]},
   { group: "Kỷ luật", items: [
     { name: "Kỷ luật người học", desc: "Hồ sơ vi phạm theo quy trình 9 bước, Hội đồng, nhắc hạn, tự soạn tờ trình, quyết định, biên bản, email và tải file Word.", link: "ky-luat.html", icon: "scale" }
+  ]},
+  { group: "Chăm sóc sức khỏe", items: [
+    { name: "Khám mắt sinh viên", desc: "Nối với Google Sheet đăng ký: xếp lịch theo khung giờ, công bố danh sách, quét thẻ check-in lấy số, thống kê.", link: "kham-mat.html", icon: "eye" }
   ]}
 ];
 
@@ -78,6 +81,7 @@ const ICONS = {
   check: '<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
   scale: '<path d="M12 3v17"/><path d="M8 20.5h8"/><path d="M5 6h14"/><path d="M5 6l-3 8M5 6l3 8M19 6l-3 8M19 6l3 8"/><path d="M1.5 14h7a3.5 3.5 0 0 1-7 0z"/><path d="M15.5 14h7a3.5 3.5 0 0 1-7 0z"/>',
+  eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>'
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
